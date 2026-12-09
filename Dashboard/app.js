@@ -1216,6 +1216,44 @@ function renderExecutive() {
     const prods = scope.prods;
     const isUnfiltered = !scope.isFiltered && !scope.hasSecondaryFilter;
 
+    // Update Executive Company Profile card dynamically with active scope
+    const cpName = document.getElementById('cpName');
+    const cpMono = document.getElementById('cpMonogram');
+    const cpInd = document.getElementById('cpIndustry');
+    const cpSku = document.getElementById('cpSkuCount');
+    const cpSkuSub = document.getElementById('cpSkuSub');
+    const cpMix = document.getElementById('cpMixCount');
+    const cpMixSub = document.getElementById('cpMixSub');
+    const cpReg = document.getElementById('cpRegionCount');
+    const cpRegSub = document.getElementById('cpRegionSub');
+    const cpCust = document.getElementById('cpCustCount');
+    if (cpName && D.company) cpName.textContent = D.company.name;
+    if (cpMono && D.company) cpMono.textContent = D.company.short_code;
+    if (cpInd && D.company) cpInd.textContent = D.company.industry;
+    if (cpSku) cpSku.textContent = `${prods.length} SKUs`;
+    if (cpSkuSub) {
+        const lCount = prods.filter(p => p.is_launched).length;
+        cpSkuSub.textContent = `${lCount} New • ${prods.length - lCount} Legacy`;
+    }
+    if (cpMix) {
+        const catCnt = new Set(prods.map(p => p.category)).size;
+        cpMix.textContent = `${catCnt} ${catCnt === 1 ? 'Category' : 'Categories'}`;
+    }
+    if (cpMixSub) {
+        const grpCnt = new Set(prods.map(p => p.group)).size;
+        cpMixSub.textContent = `${grpCnt} Relationship ${grpCnt === 1 ? 'Group' : 'Groups'}`;
+    }
+    if (cpReg && cpRegSub) {
+        const regs = scope.activeRegions || (D.regions || []).map(r => r.Region);
+        cpReg.textContent = `${regs.length} ${regs.length === 1 ? 'Region' : 'Regions'}`;
+        cpRegSub.textContent = regs.join(' • ');
+    }
+    if (cpCust) {
+        const custScale = (prods.length / D.products.length) * scope.scaleOther;
+        const custVal = isUnfiltered ? D.kpis.total_customers : Math.round(D.kpis.total_customers * custScale);
+        cpCust.textContent = fmtFull(custVal);
+    }
+
     // 1. Exact Total Sales & Total Revenue from active Scope Timeline
     const totalSales = scope.timeline.sales.reduce((a, b) => a + b, 0);
     const totalRevenue = scope.timeline.revenue.reduce((a, b) => a + b, 0);

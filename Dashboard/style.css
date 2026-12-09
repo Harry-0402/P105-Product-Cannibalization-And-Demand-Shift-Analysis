@@ -8111,6 +8111,237 @@ body.dark-theme .kpi-card.red .kpi-value-text {
     color: var(--dm-on-surface) !important;
 }
 
+/* ── Executive Bento Trend + Company Profile Row ─────────────────────────── */
+
+.exec-trend-bento-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+    margin-bottom: 24px !important;
+    width: 100% !important;
+}
+
+.exec-trend-bento-row > .chart-card {
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+.company-profile-card {
+    background: radial-gradient(circle at top right, rgba(119, 253, 145, 0.22), rgba(198, 255, 199, 0.08) 42%, var(--dm-surface-card) 80%) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--dm-outline-hairline) !important;
+    border-radius: 20px !important;
+    padding: 20px 22px !important;
+    box-shadow: var(--dm-shadow-card) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    min-width: 0 !important;
+}
+
+body.dark-theme .company-profile-card {
+    background: radial-gradient(circle at top right, rgba(107, 241, 135, 0.12), rgba(0, 167, 72, 0.05) 42%, #171C21 80%) !important;
+    border-color: rgba(68, 72, 68, 0.5) !important;
+}
+
+.company-profile-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+}
+
+.company-brand-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+}
+
+.company-monogram {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    border-radius: 12px !important;
+    background: var(--mint-accent) !important;
+    color: var(--mint-ink) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.company-title-wrap {
+    min-width: 0 !important;
+}
+
+.company-name {
+    font-family: var(--font-display) !important;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    color: var(--dm-on-surface) !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+
+.company-industry {
+    font-size: 11.5px !important;
+    color: var(--dm-outline) !important;
+    margin: 2px 0 0 0 !important;
+    line-height: 1.3 !important;
+}
+
+.company-hq-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 4px 9px !important;
+    border-radius: 9999px !important;
+    background: var(--dm-surface-low) !important;
+    border: 1px solid var(--dm-outline-hairline) !important;
+    color: var(--dm-on-surface-variant) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+.company-hq-pill svg {
+    width: 12px !important;
+    height: 12px !important;
+    stroke-width: 1.9px !important;
+    color: var(--dm-secondary) !important;
+}
+
+.company-summary {
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    color: var(--dm-on-surface-variant) !important;
+    margin: 0 !important;
+}
+
+.company-metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+.company-metric-tile {
+    background: var(--dm-surface-low) !important;
+    border: 1px solid var(--dm-outline-hairline) !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+}
+
+.cm-label {
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    color: var(--dm-outline) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+.cm-val {
+    font-family: var(--font-display) !important;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    color: var(--dm-on-surface) !important;
+    line-height: 1.25 !important;
+}
+
+.cm-sub {
+    font-size: 11px !important;
+    color: var(--dm-on-surface-variant) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.company-watch-strip {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    background: rgba(198, 255, 199, 0.45) !important;
+    border: 1px solid rgba(0, 110, 44, 0.18) !important;
+}
+
+body.dark-theme .company-watch-strip {
+    background: rgba(107, 241, 135, 0.12) !important;
+    border-color: rgba(107, 241, 135, 0.25) !important;
+}
+
+.company-watch-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+}
+
+.company-watch-kicker {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: var(--dm-secondary) !important;
+}
+
+.company-watch-text {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--dm-on-surface) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.company-watch-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 6px 12px !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    background: var(--dm-primary) !important;
+    color: var(--dm-on-primary) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    transition: transform 120ms cubic-bezier(0.2, 0, 0, 1),
+                background-color 120ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+.company-watch-btn:hover {
+    transform: translateY(-1px) !important;
+}
+
+.company-watch-btn svg {
+    width: 13px !important;
+    height: 13px !important;
+    stroke-width: 2px !important;
+}
+
+@media (max-width: 1180px) {
+    .exec-trend-bento-row {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        margin-bottom: 18px !important;
+    }
+}
+
 /* Tables */
 .data-table th {
     background: var(--dm-surface-low) !important;
