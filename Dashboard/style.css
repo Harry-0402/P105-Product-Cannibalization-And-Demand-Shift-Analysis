@@ -7850,7 +7850,7 @@ body.dark-theme .chip-remove {
     background: var(--dm-surface-card) !important;
     border: 1px solid var(--dm-outline-hairline) !important;
     border-radius: 18px !important;
-    padding: 12px 16px !important;
+    padding: 11px 16px !important;
     min-height: 0 !important;
     height: auto !important;
     gap: 12px !important;
@@ -7874,9 +7874,9 @@ body.dark-theme .chip-remove {
 .kpi-left-icon-box.amber,
 .kpi-left-icon-box.purple,
 .kpi-left-icon-box.pink {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
     border-radius: 12px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -7889,9 +7889,9 @@ body.dark-theme .chip-remove {
 }
 
 .kpi-left-icon-box.red {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
     border-radius: 12px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -7936,7 +7936,7 @@ body.dark-theme .kpi-left-icon-box.red {
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
-    gap: 3px !important;
+    gap: 2px !important;
     flex: 1 !important;
     min-width: 0 !important;
 }
@@ -7952,7 +7952,7 @@ body.dark-theme .kpi-left-icon-box.red {
 
 .kpi-title-text {
     font-family: var(--font-body) !important;
-    font-size: 12px !important;
+    font-size: 11.5px !important;
     font-weight: 500 !important;
     color: var(--dm-on-surface-variant) !important;
     margin: 0 !important;
@@ -7972,7 +7972,7 @@ body.dark-theme .kpi-left-icon-box.red {
 .kpi-card.green .kpi-value-text,
 .kpi-card.pink .kpi-value-text {
     font-family: var(--font-display) !important;
-    font-size: 22px !important;
+    font-size: 20px !important;
     font-weight: 600 !important;
     line-height: 1.15 !important;
     margin: 0 !important;
@@ -7982,7 +7982,7 @@ body.dark-theme .kpi-left-icon-box.red {
 
 .kpi-card.red .kpi-value-text {
     font-family: var(--font-display) !important;
-    font-size: 22px !important;
+    font-size: 20px !important;
     font-weight: 600 !important;
     line-height: 1.15 !important;
     margin: 0 !important;
