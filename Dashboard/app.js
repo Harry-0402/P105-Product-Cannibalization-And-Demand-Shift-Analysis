@@ -1,4 +1,99 @@
 
+function isMobileViewport() {
+    return window.innerWidth <= 640;
+}
+
+function compactAxisTick(val) {
+    if (typeof val !== 'number' || Number.isNaN(val)) return val;
+    const abs = Math.abs(val);
+    if (abs >= 1e6) return (val / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (abs >= 1e3) return (val / 1e3).toFixed(0) + 'k';
+    return val;
+}
+
+function applyResponsiveChartOptions(config) {
+    if (!config || !isMobileViewport()) return config;
+    const opts = config.options = config.options || {};
+    const type = config.type;
+    const isHorizontal = opts.indexAxis === 'y';
+    const labelCount = Array.isArray(config.data?.labels) ? config.data.labels.length : 0;
+
+    if (opts.maintainAspectRatio === undefined && opts.aspectRatio === undefined) {
+        if (type === 'doughnut' || type === 'pie') {
+            opts.aspectRatio = 1.05;
+        } else if (isHorizontal) {
+            opts.aspectRatio = labelCount > 14 ? 0.65 : (labelCount > 8 ? 0.85 : 1.15);
+        } else {
+            opts.aspectRatio = 1.22;
+        }
+    }
+
+    if (type === 'doughnut' || type === 'pie') {
+        opts.layout = { padding: 8, ...(opts.layout || {}) };
+    }
+
+    const plugins = opts.plugins = opts.plugins || {};
+    if (plugins.legend && plugins.legend.labels) {
+        plugins.legend.labels.padding = Math.min(plugins.legend.labels.padding || 12, 10);
+        plugins.legend.labels.boxWidth = 10;
+        plugins.legend.labels.font = { ...(plugins.legend.labels.font || {}), size: 11 };
+    }
+    if (plugins.datalabels) {
+        plugins.datalabels.font = { ...(plugins.datalabels.font || {}), size: 10, weight: '700' };
+    }
+
+    if (type !== 'doughnut' && type !== 'pie' && !isHorizontal) {
+        opts.scales = opts.scales || {};
+        opts.scales.x = opts.scales.x || {};
+        opts.scales.x.ticks = {
+            autoSkip: true,
+            maxTicksLimit: 6,
+            maxRotation: 40,
+            font: { size: 10 },
+            ...(opts.scales.x.ticks || {})
+        };
+        ['y', 'y1'].forEach(axisKey => {
+            if (!opts.scales[axisKey]) return;
+            if (opts.scales[axisKey].title) {
+                opts.scales[axisKey].title.display = false;
+            }
+            opts.scales[axisKey].ticks = {
+                maxTicksLimit: 5,
+                font: { size: 10 },
+                callback: (value) => compactAxisTick(value),
+                ...(opts.scales[axisKey].ticks || {})
+            };
+        });
+        if (!opts.scales.y) {
+            opts.scales.y = {
+                ticks: {
+                    maxTicksLimit: 5,
+                    font: { size: 10 },
+                    callback: (value) => compactAxisTick(value)
+                }
+            };
+        }
+    } else if (isHorizontal) {
+        opts.scales = opts.scales || {};
+        opts.scales.x = opts.scales.x || {};
+        opts.scales.x.ticks = {
+            autoSkip: true,
+            maxTicksLimit: 4,
+            font: { size: 10 },
+            callback: (value) => compactAxisTick(value),
+            ...(opts.scales.x.ticks || {})
+        };
+        opts.scales.y = opts.scales.y || {};
+        opts.scales.y.ticks = {
+            autoSkip: false,
+            font: { size: 10 },
+            ...(opts.scales.y.ticks || {})
+        };
+    }
+
+    return config;
+}
+
 function createChart(id, ctx, config) {
     if (!ctx) return null;
     if (typeof charts !== 'undefined' && charts[id]) {
@@ -15,6 +110,7 @@ function createChart(id, ctx, config) {
         }
     }
     try {
+        applyResponsiveChartOptions(config);
         const instance = new Chart(ctx, config);
         if (typeof charts !== 'undefined') {
             charts[id] = instance;
@@ -50,6 +146,7 @@ function createOrUpdateChart(canvasId, config) {
     if (!ctx) return null;
     
     try {
+        applyResponsiveChartOptions(config);
         const newChart = new Chart(ctx, config);
         activeCharts[canvasId] = newChart;
         return newChart;
@@ -92,8 +189,133 @@ function updateFilterHubPageHeader(pageId) {
     const info = PAGE_TITLES_MAP[pageId] || PAGE_TITLES_MAP.executive;
     const tEl = document.getElementById('filter-hub-page-title');
     const sEl = document.getElementById('filter-hub-page-subtitle');
+    const mEl = document.getElementById('mobilePageTitle');
     if (tEl) tEl.textContent = info.title;
     if (sEl) sEl.textContent = info.subtitle;
+    if (mEl) mEl.textContent = info.title;
+}
+
+function openMobileSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    if (sidebar) sidebar.classList.add('mobile-open');
+    if (backdrop) backdrop.classList.add('active');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('mobile-drawer-open');
+}
+
+function closeMobileSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    if (sidebar) sidebar.classList.remove('mobile-open');
+    if (backdrop) backdrop.classList.remove('active');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('mobile-drawer-open');
+}
+
+function syncMobileBottomNav(page) {
+    const nav = document.getElementById('mobileBottomNav');
+    if (!nav) return;
+    const primaryPages = new Set(['executive', 'sales', 'cannibalization', 'recommendations']);
+    const moreBtn = document.getElementById('mobileBottomMoreBtn');
+    nav.querySelectorAll('.mobile-bottom-btn[data-page]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === page);
+    });
+    if (moreBtn) {
+        moreBtn.classList.toggle('active', !primaryPages.has(page));
+    }
+}
+
+function initMobileNavigation() {
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const closeBtn = document.getElementById('mobileSidebarClose');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const mobileThemeBtn = document.getElementById('mobileThemeBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const filterToggle = document.getElementById('mobileFilterToggle');
+    const topFilterBtn = document.getElementById('mobileTopFilterBtn');
+    const filterHub = document.getElementById('filterControlHub');
+    const bottomNav = document.getElementById('mobileBottomNav');
+    const bottomMoreBtn = document.getElementById('mobileBottomMoreBtn');
+
+    if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && sidebar.classList.contains('mobile-open')) {
+                closeMobileSidebar();
+            } else {
+                openMobileSidebar();
+            }
+        });
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeMobileSidebar);
+    if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+
+    if (mobileThemeBtn && themeToggle) {
+        mobileThemeBtn.addEventListener('click', () => themeToggle.click());
+    }
+
+    if (filterToggle && filterHub) {
+        filterToggle.addEventListener('click', () => {
+            const isOpen = filterHub.classList.toggle('is-mobile-open');
+            filterToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+    }
+
+    if (topFilterBtn && filterHub) {
+        topFilterBtn.addEventListener('click', () => {
+            if (document.body.classList.contains('page-no-controls')) {
+                switchTab('executive');
+            }
+            const isOpen = filterHub.classList.toggle('is-mobile-open');
+            if (filterToggle) filterToggle.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    }
+
+    if (bottomNav) {
+        bottomNav.querySelectorAll('.mobile-bottom-btn[data-page]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const page = btn.dataset.page;
+                if (page) switchTab(page);
+            });
+        });
+    }
+
+    if (bottomMoreBtn) {
+        bottomMoreBtn.addEventListener('click', () => {
+            openMobileSidebar();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeMobileSidebar();
+            document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
+        }
+    });
+
+    let wasMobileChart = isMobileViewport();
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) {
+            closeMobileSidebar();
+        }
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            const nowMobileChart = isMobileViewport();
+            if (nowMobileChart !== wasMobileChart) {
+                wasMobileChart = nowMobileChart;
+                renderedPages.clear();
+                renderPage(window.currentPage || 'executive');
+            }
+        }, 180);
+    });
 }
 
 function switchTab(page) {
@@ -112,12 +334,19 @@ function switchTab(page) {
 
     document.body.classList.toggle('page-no-controls', page === 'creator' || page === 'recommendations');
     const creatorBtn = document.getElementById('sidebarCreatorBtn');
+    const mobileProfileBtn = document.getElementById('mobileProfileBtn');
     if (creatorBtn) creatorBtn.classList.toggle('is-active-page', page === 'creator');
+    if (mobileProfileBtn) mobileProfileBtn.classList.toggle('is-active', page === 'creator');
     window.__activeDockBtnId = (page === 'creator') ? 'sidebarCreatorBtn' : 'themeToggle';
     setDockFocus(window.__activeDockBtnId);
 
+    syncMobileBottomNav(page);
+    closeMobileSidebar();
     updateFilterHubPageHeader(page);
     renderPage(page);
+    if (window.innerWidth <= 900) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     if (window.lucide && window.lucide.createIcons) {
         window.lucide.createIcons();
     }
@@ -2160,6 +2389,16 @@ function renderSlicerPopover(id) {
     });
 }
 
+function positionSlicerPopover(box, popover) {
+    if (!box || !popover) return;
+    popover.classList.remove('align-right');
+    const boxRect = box.getBoundingClientRect();
+    const menuWidth = Math.max(popover.offsetWidth || 210, 210);
+    if (boxRect.left + menuWidth > window.innerWidth - 12 && boxRect.right - menuWidth >= 12) {
+        popover.classList.add('align-right');
+    }
+}
+
 function initSlicers() {
     const filterIds = [
         'filter-date', 'filter-category', 'filter-group', 'filter-product',
@@ -2185,6 +2424,7 @@ function initSlicers() {
             if (!wasOpen) {
                 renderSlicerPopover(id);
                 popover.classList.add('open');
+                positionSlicerPopover(box, popover);
             }
         });
     });
@@ -2297,8 +2537,79 @@ function updateSlicerCardIcons() {
     }
 }
 
+function updateActiveFilterBadge() {
+    const badge = document.getElementById('mobileFilterCount');
+    const topDot = document.getElementById('mobileTopFilterDot');
+    const topBtn = document.getElementById('mobileTopFilterBtn');
+    const hub = document.getElementById('filterControlHub');
+    const resetBtn = document.getElementById('globalResetBtn');
+    const strip = document.getElementById('activeFiltersStrip');
+    const state = window.multiSelectState || {};
+
+    const labelsMap = {
+        'filter-date': 'Year',
+        'filter-category': 'Category',
+        'filter-group': 'Group',
+        'filter-product': 'Product',
+        'filter-status': 'Status',
+        'filter-segment': 'Segment',
+        'filter-price': 'Price',
+        'filter-region': 'Region'
+    };
+
+    let activeCount = 0;
+    const chips = [];
+    Object.entries(state).forEach(([id, setObj]) => {
+        if (setObj && !setObj.has('All') && setObj.size > 0) {
+            activeCount++;
+            const valArr = Array.from(setObj);
+            const displayVal = valArr.length <= 2 ? valArr.join(', ') : `${valArr[0]} +${valArr.length - 1}`;
+            chips.push({ id, label: labelsMap[id] || id, value: displayVal });
+        }
+    });
+
+    if (badge) {
+        badge.textContent = String(activeCount);
+        badge.hidden = activeCount === 0;
+    }
+    if (topDot) topDot.hidden = activeCount === 0;
+    if (topBtn) topBtn.classList.toggle('is-active', activeCount > 0);
+    if (hub) hub.classList.toggle('has-active-filters', activeCount > 0);
+    if (resetBtn) resetBtn.classList.toggle('is-dimmed', activeCount === 0);
+
+    if (strip) {
+        if (chips.length === 0) {
+            strip.hidden = true;
+            strip.innerHTML = '';
+        } else {
+            strip.hidden = false;
+            strip.innerHTML = chips.map(c =>
+                `<span class="active-filter-pill" data-filter-id="${c.id}">
+                    <span class="pill-key">${c.label}:</span> ${c.value}
+                    <button type="button" class="pill-clear-btn" aria-label="Remove ${c.label} filter">&times;</button>
+                </span>`
+            ).join('');
+            strip.querySelectorAll('.pill-clear-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const pill = btn.closest('.active-filter-pill');
+                    const fId = pill?.dataset.filterId;
+                    if (!fId) return;
+                    window.multiSelectState[fId] = new Set(['All']);
+                    renderSlicerPopover(fId);
+                    if (['filter-category', 'filter-group', 'filter-status'].includes(fId)) {
+                        renderSlicerPopover('filter-product');
+                    }
+                    applyFilters();
+                });
+            });
+        }
+    }
+}
+
 function updateFilterUI(activePreset = null) {
     updateSlicerCardIcons();
+    updateActiveFilterBadge();
 }
 
 function isDefaultFilterState() {
@@ -2493,18 +2804,35 @@ function initTheme() {
     }
 
     let isLight = document.body.classList.contains('light-theme');
-    
+
+    function syncThemeControls(lightMode) {
+        const textSpan = toggle.querySelector('.theme-text');
+        if (textSpan) textSpan.textContent = lightMode ? 'Dark Mode' : 'Light Mode';
+        const iconName = lightMode ? 'moon' : 'sun';
+        const desktopIcon = toggle.querySelector('.theme-icon');
+        if (desktopIcon) desktopIcon.setAttribute('data-lucide', iconName);
+        const mobileBtn = document.getElementById('mobileThemeBtn');
+        if (mobileBtn) {
+            const mIcon = mobileBtn.querySelector('i, svg');
+            if (mIcon) {
+                mobileBtn.innerHTML = `<i data-lucide="${iconName}"></i>`;
+            }
+        }
+        if (window.lucide && window.lucide.createIcons) {
+            window.lucide.createIcons();
+        }
+    }
+
     Chart.defaults.color = isLight ? '#475569' : '#cbd5e1';
     Chart.defaults.borderColor = isLight ? '#f1f5f9' : 'rgba(255, 255, 255, 0.05)';
-    const textSpan = toggle.querySelector('.theme-text');
-    if (textSpan) textSpan.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+    syncThemeControls(isLight);
 
     toggle.addEventListener('click', () => {
         isLight = !isLight;
         document.body.classList.toggle('light-theme', isLight);
         document.body.classList.toggle('dark-theme', !isLight);
-        
-        if (textSpan) textSpan.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+
+        syncThemeControls(isLight);
 
         Chart.defaults.color = isLight ? '#475569' : '#cbd5e1';
         Chart.defaults.borderColor = isLight ? '#f1f5f9' : 'rgba(255, 255, 255, 0.05)';
@@ -2977,9 +3305,11 @@ function bootApp() {
     try {
         window.currentPage = window.currentPage || 'executive';
         initTheme();
+        initMobileNavigation();
         initSidebarActionDock();
         initSlicers();
         restoreFiltersFromURL();
+        updateActiveFilterBadge();
         initPBIBackgroundEngine();
         initAIEngine();
         initDocModalListeners();

@@ -18,12 +18,40 @@
 
 <body class="light-theme">
 
+    <!-- Mobile Top App Bar (visible <= 900px) -->
+    <header class="mobile-top-bar" id="mobileTopBar">
+        <button type="button" class="mobile-icon-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <i data-lucide="menu"></i>
+        </button>
+        <div class="mobile-brand-group">
+            <span class="sidebar-badge-pill">P105</span>
+            <span class="mobile-page-title" id="mobilePageTitle">Executive Overview</span>
+        </div>
+        <div class="mobile-top-actions">
+            <button type="button" class="mobile-icon-btn mobile-top-filter-btn" id="mobileTopFilterBtn" aria-label="Toggle filters" title="Filters">
+                <i data-lucide="sliders-horizontal"></i>
+                <span class="mobile-top-filter-dot" id="mobileTopFilterDot" hidden></span>
+            </button>
+            <button type="button" class="mobile-icon-btn" id="mobileThemeBtn" aria-label="Toggle color theme" title="Toggle Theme">
+                <i data-lucide="moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
     <!-- Sidebar Navigation -->
-    <nav class="sidebar" id="sidebar">
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation">
         <div class="sidebar-header">
-            <div class="sidebar-brand-box">
-                <span class="sidebar-badge-pill">P105</span>
-                <span class="sidebar-title">Analytics</span>
+            <div class="sidebar-header-top">
+                <div class="sidebar-brand-box">
+                    <span class="sidebar-badge-pill">P105</span>
+                    <span class="sidebar-title">Analytics</span>
+                </div>
+                <button type="button" class="sidebar-close-btn" id="mobileSidebarClose" aria-label="Close navigation menu">
+                    <i data-lucide="x"></i>
+                </button>
             </div>
             <div class="logo-sub">Product Cannibalization & Demand Shift Analysis</div>
         </div>
@@ -84,6 +112,12 @@
                         <h2 class="filter-page-title" id="filter-hub-page-title">Executive Overview</h2>
                     </div>
                     <div class="clear-filters-wrap">
+                        <button type="button" class="mobile-filter-toggle-btn" id="mobileFilterToggle" aria-expanded="false" aria-controls="filterSecGrid">
+                            <i data-lucide="sliders-horizontal"></i>
+                            <span>Filters</span>
+                            <span class="mobile-filter-count" id="mobileFilterCount" hidden>0</span>
+                            <i data-lucide="chevron-down" class="mobile-filter-chevron"></i>
+                        </button>
                         <button class="clear-filters-btn" id="globalResetBtn" title="Reset all active filters">
                             <i data-lucide="rotate-ccw"></i> Clear Filters
                         </button>
@@ -94,7 +128,7 @@
                 <div class="filter-divider"></div>
 
                 <!-- Section 2 (Right Panel): 2x4 Grid of 8 Slicers -->
-                <div class="filter-sec-grid">
+                <div class="filter-sec-grid" id="filterSecGrid">
                     <div class="filter-slicer-grid">
                         <div class="slicer-box">
                             <div class="slicer-badge purple"><i data-lucide="calendar"></i></div>
@@ -179,6 +213,7 @@
                     </div>
                 </div>
             </div>
+            <div class="active-filters-strip" id="activeFiltersStrip" hidden></div>
         </div>
 
         <section class="page active" id="page-executive">
@@ -635,6 +670,31 @@
         </section>
 
     </main>
+
+    <!-- Mobile Bottom Quick Navigation Bar (visible <= 768px) -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Quick mobile navigation">
+        <button type="button" class="mobile-bottom-btn active" data-page="executive">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Overview</span>
+        </button>
+        <button type="button" class="mobile-bottom-btn" data-page="sales">
+            <i data-lucide="trending-up"></i>
+            <span>Sales</span>
+        </button>
+        <button type="button" class="mobile-bottom-btn" data-page="cannibalization">
+            <i data-lucide="pie-chart"></i>
+            <span>Cannibal</span>
+        </button>
+        <button type="button" class="mobile-bottom-btn" data-page="recommendations">
+            <i data-lucide="sparkles"></i>
+            <span>Actions</span>
+        </button>
+        <button type="button" class="mobile-bottom-btn" id="mobileBottomMoreBtn" aria-label="More pages">
+            <i data-lucide="grid-2x2"></i>
+            <span>More</span>
+        </button>
+    </nav>
+
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="data.js"></script>
     <script src="app.js"></script>
