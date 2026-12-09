@@ -8,7 +8,8 @@
     <meta name="description"
         content="Interactive dashboard analyzing product cannibalization, demand shifts, and business KPIs">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&family=Source+Code+Pro:wght@500;600&display=swap"
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -503,11 +504,9 @@
                             Report</button>
                     </div>
                     <div class="doc-viewer" style="display: flex; flex-direction: column;">
-                        <div
-                            style="background: rgba(99, 102, 241, 0.1); color: var(--text-primary); padding: 10px 16px; font-size: 13.5px; text-align: center; border-bottom: 1px solid var(--border);">
+                        <div class="doc-viewer-note">
                             ⏳ <strong>Note:</strong> The document preview may take a few seconds to load from GitHub. If
-                            it stays blank, <a href="#" id="docRefreshBtn"
-                                style="color: var(--accent-blue); font-weight: 600; text-decoration: underline; margin-left: 4px;">click
+                            it stays blank, <a href="#" id="docRefreshBtn" class="doc-refresh-link">click
                                 here to refresh</a>.
                         </div>
                         <iframe id="docIframe" src="about:blank" frameborder="0" style="flex: 1; width: 100%;"></iframe>

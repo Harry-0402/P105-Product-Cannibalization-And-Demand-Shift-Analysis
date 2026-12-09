@@ -411,37 +411,35 @@ function updateChartTitles(scope) {
 const D = DASHBOARD_DATA;
 const charts = {};
 
-// ── Chart.js Global Config ──────────────────────────────────────────
+// ── Chart.js Global Config (Daxa Mint Theme) ────────────────────────
 
-Chart.defaults.color = '#cbd5e1';
-Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.05)';
-Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
-Chart.defaults.font.size = 11;
+Chart.defaults.color = '#444844';
+Chart.defaults.borderColor = 'rgba(197, 199, 195, 0.35)';
+Chart.defaults.font.family = "'Commissioner', -apple-system, BlinkMacSystemFont, sans-serif";
+Chart.defaults.font.size = 11.5;
 Chart.defaults.plugins.legend.labels.usePointStyle = true;
 Chart.defaults.plugins.legend.labels.pointStyle = 'circle';
 Chart.defaults.plugins.legend.labels.padding = 20;
 Chart.defaults.plugins.legend.labels.boxPadding = 8;
-Chart.defaults.animation.duration = 800;
-
-Chart.defaults.font.family = "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif";
+Chart.defaults.animation.duration = 650;
 
 Chart.defaults.plugins.tooltip = {
     enabled: true,
     mode: 'index',
     intersect: false,
-    backgroundColor: 'rgba(15, 23, 42, 0.92)',
-    titleColor: '#f8fafc',
-    bodyColor: '#e2e8f0',
-    borderColor: 'rgba(99, 102, 241, 0.4)',
+    backgroundColor: '#2C3136',
+    titleColor: '#EDF1F8',
+    bodyColor: '#DEE3E9',
+    borderColor: 'rgba(107, 241, 135, 0.35)',
     borderWidth: 1.5,
     padding: 14,
-    cornerRadius: 10,
+    cornerRadius: 12,
     boxPadding: 8,
     usePointStyle: true,
-    titleFont: { family: "'Plus Jakarta Sans', sans-serif", weight: '700', size: 12.5 },
-    bodyFont: { family: "'Plus Jakarta Sans', sans-serif", weight: '500', size: 12 },
-    footerFont: { family: "'Plus Jakarta Sans', sans-serif", weight: '600', size: 11 },
-    footerColor: '#818cf8',
+    titleFont: { family: "'Red Hat Display', sans-serif", weight: '600', size: 13 },
+    bodyFont: { family: "'Commissioner', sans-serif", weight: '500', size: 12 },
+    footerFont: { family: "'Commissioner', sans-serif", weight: '600', size: 11 },
+    footerColor: '#6BF187',
     footerMarginTop: 8,
     callbacks: {
         title: function(tooltipItems) {
@@ -491,11 +489,23 @@ Chart.defaults.plugins.tooltip = {
     }
 };
 
+function getContrastLabelColor(bgColors, index) {
+    const hex = Array.isArray(bgColors) ? bgColors[index % bgColors.length] : bgColors;
+    if (!hex || typeof hex !== 'string' || !hex.startsWith('#')) return '#FFFFFF';
+    const clean = hex.slice(1);
+    const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+    const r = parseInt(full.slice(0, 2), 16);
+    const g = parseInt(full.slice(2, 4), 16);
+    const b = parseInt(full.slice(4, 6), 16);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance > 0.62 ? '#003914' : '#FFFFFF';
+}
+
 if (typeof ChartDataLabels !== 'undefined') {
     Chart.register(ChartDataLabels);
     Chart.defaults.plugins.datalabels = {
-        color: '#ffffff',
-        font: { weight: '600', size: 11 },
+        color: (context) => getContrastLabelColor(context.dataset.backgroundColor, context.dataIndex),
+        font: { family: "'Commissioner', sans-serif", weight: '600', size: 11 },
         display: function(context) {
             return context.chart.config.type === 'doughnut' || context.chart.config.type === 'pie';
         },
@@ -509,15 +519,47 @@ if (typeof ChartDataLabels !== 'undefined') {
 }
 
 const COLORS = {
-    blue:   '#6366f1',  teal:   '#14b8a6',  amber:  '#f59e0b',
-    red:    '#ef4444',  green:  '#22c55e',  purple: '#a855f7',
-    pink:   '#ec4899',  cyan:   '#06b6d4',  orange: '#f97316',
-    blueBg: 'rgba(99,102,241,0.15)', tealBg: 'rgba(20,184,166,0.15)',
-    redBg:  'rgba(239,68,68,0.15)',  greenBg:'rgba(34,197,94,0.15)',
+    blue:   '#1B1C1B',  teal:   '#00A748',  amber:  '#D97706',
+    red:    '#BA1A1A',  green:  '#006E2C',  purple: '#007430',
+    pink:   '#444844',  cyan:   '#6BF187',  orange: '#757874',
+    blueBg: 'rgba(27,28,27,0.08)',   tealBg: 'rgba(107,241,135,0.24)',
+    redBg:  'rgba(186,26,26,0.14)',  greenBg:'rgba(119,253,145,0.24)',
 };
 
-const PALETTE = [COLORS.blue, COLORS.teal, COLORS.amber, COLORS.red, COLORS.green,
-                 COLORS.purple, COLORS.pink, COLORS.cyan, COLORS.orange];
+const PALETTE = ['#1B1C1B', '#6BF187', '#006E2C', '#757874', '#00A748',
+                 '#C6FFC7', '#444844', '#BA1A1A', '#2C3136'];
+
+function applyDaxaChartTheme(isLight) {
+    Chart.defaults.color = isLight ? '#444844' : '#C5C7C3';
+    Chart.defaults.borderColor = isLight ? 'rgba(197, 199, 195, 0.35)' : 'rgba(68, 72, 68, 0.45)';
+    if (Chart.defaults.plugins && Chart.defaults.plugins.tooltip) {
+        Chart.defaults.plugins.tooltip.backgroundColor = isLight ? '#2C3136' : '#0A0F13';
+        Chart.defaults.plugins.tooltip.titleColor = isLight ? '#EDF1F8' : '#DEE3E9';
+        Chart.defaults.plugins.tooltip.bodyColor = isLight ? '#DEE3E9' : '#C5C7C3';
+        Chart.defaults.plugins.tooltip.borderColor = isLight ? 'rgba(107, 241, 135, 0.35)' : 'rgba(107, 241, 135, 0.45)';
+        Chart.defaults.plugins.tooltip.footerColor = '#6BF187';
+    }
+
+    const themeColors = isLight ? {
+        blue:   '#1B1C1B',  teal:   '#00A748',  amber:  '#D97706',
+        red:    '#BA1A1A',  green:  '#006E2C',  purple: '#007430',
+        pink:   '#444844',  cyan:   '#6BF187',  orange: '#757874',
+        blueBg: 'rgba(27,28,27,0.08)',   tealBg: 'rgba(107,241,135,0.24)',
+        redBg:  'rgba(186,26,26,0.14)',  greenBg:'rgba(119,253,145,0.24)',
+    } : {
+        blue:   '#C7C6C4',  teal:   '#6BF187',  amber:  '#FBBF24',
+        red:    '#FFB4AB',  green:  '#59E078',  purple: '#77FD91',
+        pink:   '#8E918E',  cyan:   '#59E078',  orange: '#C5C7C3',
+        blueBg: 'rgba(199,198,196,0.12)', tealBg: 'rgba(107,241,135,0.18)',
+        redBg:  'rgba(255,180,171,0.16)', greenBg:'rgba(89,224,120,0.18)',
+    };
+    Object.assign(COLORS, themeColors);
+
+    const nextPalette = isLight
+        ? ['#1B1C1B', '#6BF187', '#006E2C', '#757874', '#00A748', '#C6FFC7', '#444844', '#BA1A1A', '#2C3136']
+        : ['#6BF187', '#C7C6C4', '#00A748', '#8E918E', '#59E078', '#30353A', '#DEE3E9', '#FFB4AB', '#77FD91'];
+    PALETTE.splice(0, PALETTE.length, ...nextPalette);
+}
 
 // ── Utility Functions ───────────────────────────────────────────────
 
@@ -547,7 +589,10 @@ function generateSparklineSVG(label, changeClass, color) {
         points: [15, 12, 13, 9, 10, 6, 5, 2] 
     };
     
-    const strokeColor = config.isUp ? '#10b981' : '#ef4444';
+    const isDark = document.body.classList.contains('dark-theme');
+    const strokeColor = config.isUp
+        ? (isDark ? '#6BF187' : '#00A748')
+        : (isDark ? '#FFB4AB' : '#BA1A1A');
     const gradId = `sparkGrad_${labelKey.replace(/[^A-Z]/g, '') || 'DEFAULT'}`;
     
     const pts = config.points;
@@ -1223,7 +1268,7 @@ function renderExecutive() {
                 datasets: [{
                     data: scope.categories.sales,
                     backgroundColor: PALETTE,
-                    borderColor: isDark ? '#1e293b' : '#ffffff',
+                    borderColor: isDark ? '#171C21' : '#FFFFFF',
                     borderWidth: 2
                 }]
             },
@@ -1236,8 +1281,8 @@ function renderExecutive() {
                         labels: { padding: 14, usePointStyle: true, pointStyle: 'circle', font: { size: 12, weight: '500' } }
                     },
                     datalabels: {
-                        color: '#ffffff',
-                        font: { weight: 'bold', size: 12 },
+                        color: (context) => getContrastLabelColor(context.dataset.backgroundColor, context.dataIndex),
+                        font: { family: "'Commissioner', sans-serif", weight: 'bold', size: 12 },
                         formatter: (value, context) => {
                             const dataArr = context.chart.data.datasets[0].data;
                             const sum = dataArr.reduce((a, b) => a + b, 0);
@@ -1260,7 +1305,7 @@ function renderExecutive() {
                 datasets: [{
                     data: scope.regions.sales,
                     backgroundColor: PALETTE,
-                    borderColor: isDark ? '#1e293b' : '#ffffff',
+                    borderColor: isDark ? '#171C21' : '#FFFFFF',
                     borderWidth: 2
                 }]
             },
@@ -1273,8 +1318,8 @@ function renderExecutive() {
                         labels: { padding: 14, usePointStyle: true, pointStyle: 'circle', font: { size: 12, weight: '500' } }
                     },
                     datalabels: {
-                        color: '#ffffff',
-                        font: { weight: 'bold', size: 12 },
+                        color: (context) => getContrastLabelColor(context.dataset.backgroundColor, context.dataIndex),
+                        font: { family: "'Commissioner', sans-serif", weight: 'bold', size: 12 },
                         formatter: (value, context) => {
                             const dataArr = context.chart.data.datasets[0].data;
                             const sum = dataArr.reduce((a, b) => a + b, 0);
@@ -1585,7 +1630,7 @@ function renderCannibalization() {
             datasets: [{
                 data: hasP6 ? [Math.round(m.switched * scope.scaleOther), Math.round(m.stayed * scope.scaleOther), Math.round(m.lost * scope.scaleOther)] : [0, 0, 0],
                 backgroundColor: [COLORS.red, COLORS.green, COLORS.amber],
-                borderColor: document.body.classList.contains('dark-theme') ? '#1e293b' : '#ffffff',
+                borderColor: document.body.classList.contains('dark-theme') ? '#171C21' : '#FFFFFF',
                 borderWidth: 2
             }]
         },
@@ -1598,8 +1643,8 @@ function renderCannibalization() {
                     labels: { padding: 14, usePointStyle: true, pointStyle: 'circle', font: { size: 12, weight: '500' } }
                 },
                 datalabels: {
-                    color: '#ffffff',
-                    font: { weight: 'bold', size: 12 },
+                    color: (context) => getContrastLabelColor(context.dataset.backgroundColor, context.dataIndex),
+                    font: { family: "'Commissioner', sans-serif", weight: 'bold', size: 12 },
                     formatter: (value, context) => {
                         const dataArr = context.chart.data.datasets[0].data;
                         const sum = dataArr.reduce((a, b) => a + b, 0);
@@ -1649,18 +1694,34 @@ function renderCannibalization() {
             monthIndices.forEach(idx => {
                 const v = r.pct_change[idx];
                 let bg, fg;
-                if (v <= -25) { bg = 'rgba(239, 68, 68, 0.78)'; fg = '#fff'; }
-                else if (v <= -10) { bg = 'rgba(239, 68, 68, 0.42)'; fg = isDark ? '#fff' : '#7f1d1d'; }
-                else if (v < 0) { bg = 'rgba(239, 68, 68, 0.16)'; fg = isDark ? '#fecaca' : '#991b1b'; }
-                else if (v >= 25) { bg = 'rgba(20, 184, 166, 0.78)'; fg = '#fff'; }
-                else if (v > 5) { bg = 'rgba(20, 184, 166, 0.35)'; fg = isDark ? '#fff' : '#115e59'; }
-                else { bg = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.14)'; fg = isDark ? '#cbd5e1' : '#475569'; }
+                if (v <= -25) {
+                    bg = isDark ? 'rgba(255, 180, 171, 0.78)' : 'rgba(186, 26, 26, 0.82)';
+                    fg = isDark ? '#690005' : '#FFFFFF';
+                } else if (v <= -10) {
+                    bg = isDark ? 'rgba(255, 180, 171, 0.42)' : 'rgba(186, 26, 26, 0.42)';
+                    fg = isDark ? '#FFDAD6' : '#690005';
+                } else if (v < 0) {
+                    bg = isDark ? 'rgba(255, 180, 171, 0.16)' : 'rgba(186, 26, 26, 0.14)';
+                    fg = isDark ? '#FFB4AB' : '#93000A';
+                } else if (v >= 25) {
+                    bg = isDark ? 'rgba(107, 241, 135, 0.78)' : 'rgba(0, 167, 72, 0.82)';
+                    fg = isDark ? '#003914' : '#FFFFFF';
+                } else if (v > 5) {
+                    bg = isDark ? 'rgba(107, 241, 135, 0.36)' : 'rgba(119, 253, 145, 0.48)';
+                    fg = isDark ? '#C6FFC7' : '#003914';
+                } else {
+                    bg = isDark ? 'rgba(142, 145, 142, 0.16)' : 'rgba(117, 120, 116, 0.12)';
+                    fg = isDark ? '#C5C7C3' : '#444844';
+                }
                 hHtml += `<td><div class="heatmap-cell" style="background:${bg};color:${fg}" title="${r.product} (${hm.months[idx]}): ${v > 0 ? '+' : ''}${v}%">${v > 0 ? '+' : ''}${Math.round(v)}%</div></td>`;
             });
             hHtml += '</tr>';
         });
         hHtml += '</tbody></table>';
-        hHtml += `<div class="heatmap-legend"><span><span class="heatmap-legend-swatch" style="background:rgba(239,68,68,0.75)"></span>Strong Drop (&le;-25%)</span><span><span class="heatmap-legend-swatch" style="background:rgba(148,163,184,0.2)"></span>Neutral</span><span><span class="heatmap-legend-swatch" style="background:rgba(20,184,166,0.75)"></span>Strong Gain (&ge;+25%)</span></div>`;
+        const dropSwatch = isDark ? 'rgba(255,180,171,0.78)' : 'rgba(186,26,26,0.82)';
+        const neutSwatch = isDark ? 'rgba(142,145,142,0.2)' : 'rgba(117,120,116,0.16)';
+        const gainSwatch = isDark ? 'rgba(107,241,135,0.78)' : 'rgba(0,167,72,0.82)';
+        hHtml += `<div class="heatmap-legend"><span><span class="heatmap-legend-swatch" style="background:${dropSwatch}"></span>Strong Drop (&le;-25%)</span><span><span class="heatmap-legend-swatch" style="background:${neutSwatch}"></span>Neutral</span><span><span class="heatmap-legend-swatch" style="background:${gainSwatch}"></span>Strong Gain (&ge;+25%)</span></div>`;
         hmWrap.innerHTML = hHtml;
     }
 }
@@ -1707,12 +1768,13 @@ function renderCustomers() {
     }
 
     const ctx1 = getCtx('chart-cust-region');
+    const isDarkCust = document.body.classList.contains('dark-theme');
     const regCust = scope.regions.customers;
     createChart('chart-cust-region', ctx1, {
         type: 'doughnut',
         data: {
             labels: scope.regions.labels,
-            datasets: [{ data: regCust, backgroundColor: PALETTE }]
+            datasets: [{ data: regCust, backgroundColor: PALETTE, borderColor: isDarkCust ? '#171C21' : '#FFFFFF', borderWidth: 2 }]
         },
         options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
     });
@@ -1727,7 +1789,7 @@ function renderCustomers() {
             datasets: [{
                 data: isUnfiltered ? [m.switched, m.stayed, m.lost] : [Math.round(m.switched * custScale), Math.round(m.stayed * custScale), Math.round(m.lost * custScale)],
                 backgroundColor: [COLORS.red, COLORS.green, COLORS.amber],
-                borderColor: document.body.classList.contains('dark-theme') ? '#1e293b' : '#ffffff',
+                borderColor: isDarkCust ? '#171C21' : '#FFFFFF',
                 borderWidth: 2
             }]
         },
@@ -1739,8 +1801,8 @@ function renderCustomers() {
                     labels: { padding: 14, usePointStyle: true, pointStyle: 'circle', font: { size: 12, weight: '500' } }
                 },
                 datalabels: {
-                    color: '#ffffff',
-                    font: { weight: 'bold', size: 12 },
+                    color: (context) => getContrastLabelColor(context.dataset.backgroundColor, context.dataIndex),
+                    font: { family: "'Commissioner', sans-serif", weight: 'bold', size: 12 },
                     formatter: (value, context) => {
                         const dataArr = context.chart.data.datasets[0].data;
                         const sum = dataArr.reduce((a, b) => a + b, 0);
@@ -1815,6 +1877,7 @@ function renderPricing() {
         const activeCats = new Set(prods.map(p => p.category));
         const boxData = D.price_boxplot.filter(b => activeCats.has(b.category));
         const hasBoxplotPlugin = !!(Chart.registry && Chart.registry.controllers && Chart.registry.controllers.get('boxplot'));
+        const isDarkBox = document.body.classList.contains('dark-theme');
         if (hasBoxplotPlugin) {
             createChart('chart-price-boxplot', ctxBox, {
                 type: 'boxplot',
@@ -1823,7 +1886,7 @@ function renderPricing() {
                     datasets: [{
                         label: 'Price Distribution (₹)',
                         data: boxData.map(b => ({ min: b.min, q1: b.q1, median: b.median, q3: b.q3, max: b.max, mean: b.mean })),
-                        backgroundColor: 'rgba(99, 102, 241, 0.35)',
+                        backgroundColor: isDarkBox ? 'rgba(107, 241, 135, 0.28)' : 'rgba(119, 253, 145, 0.45)',
                         borderColor: COLORS.blue,
                         borderWidth: 2,
                         medianColor: COLORS.red,
@@ -1838,7 +1901,7 @@ function renderPricing() {
                 data: {
                     labels: boxData.map(b => b.category),
                     datasets: [
-                        { label: 'IQR (Q1 - Q3)', data: boxData.map(b => [b.q1, b.q3]), backgroundColor: 'rgba(99, 102, 241, 0.45)', borderColor: COLORS.blue, borderWidth: 1.5, borderRadius: 4 },
+                        { label: 'IQR (Q1 - Q3)', data: boxData.map(b => [b.q1, b.q3]), backgroundColor: isDarkBox ? 'rgba(107, 241, 135, 0.35)' : 'rgba(119, 253, 145, 0.5)', borderColor: COLORS.blue, borderWidth: 1.5, borderRadius: 4 },
                         { label: 'Median Price', data: boxData.map(b => b.median), type: 'line', borderColor: COLORS.red, backgroundColor: COLORS.red, pointRadius: 6, showLine: false }
                     ]
                 },
@@ -2077,12 +2140,13 @@ function renderRegional() {
         });
     }
 
+    const isDarkReg = document.body.classList.contains('dark-theme');
     const ctx1 = getCtx('chart-reg-revenue');
     createChart('chart-reg-revenue', ctx1, {
         type: 'doughnut',
         data: {
             labels: scope.regions.labels,
-            datasets: [{ data: scope.regions.revenue, backgroundColor: PALETTE }]
+            datasets: [{ data: scope.regions.revenue, backgroundColor: PALETTE, borderColor: isDarkReg ? '#171C21' : '#FFFFFF', borderWidth: 2 }]
         },
         options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
     });
@@ -2126,9 +2190,13 @@ function renderRegional() {
             rHtml += `<tr><th class="row-head">${c}</th>`;
             regIndices.forEach(ri => {
                 const rev = Math.round((mat.revenue[ci][ri] || 0) * scope.segScale);
-                const intensity = Math.max(0.12, Math.min(0.88, rev / maxVal));
-                const bg = `rgba(99, 102, 241, ${intensity.toFixed(2)})`;
-                const fg = intensity > 0.45 ? '#ffffff' : (isDark ? '#e2e8f0' : '#1e293b');
+                const intensity = Math.max(0.14, Math.min(0.88, rev / maxVal));
+                const bg = isDark
+                    ? `rgba(107, 241, 135, ${intensity.toFixed(2)})`
+                    : `rgba(0, 167, 72, ${intensity.toFixed(2)})`;
+                const fg = isDark
+                    ? (intensity > 0.45 ? '#003914' : '#DEE3E9')
+                    : (intensity > 0.45 ? '#FFFFFF' : '#003914');
                 rHtml += `<td><div class="heatmap-cell" style="background:${bg};color:${fg}" title="${c} / ${mat.regions[ri]}: ₹${fmtFull(rev)}">₹${fmt(rev)}</div></td>`;
             });
             rHtml += '</tr>';
@@ -2823,8 +2891,7 @@ function initTheme() {
         }
     }
 
-    Chart.defaults.color = isLight ? '#475569' : '#cbd5e1';
-    Chart.defaults.borderColor = isLight ? '#f1f5f9' : 'rgba(255, 255, 255, 0.05)';
+    applyDaxaChartTheme(isLight);
     syncThemeControls(isLight);
 
     toggle.addEventListener('click', () => {
@@ -2833,9 +2900,8 @@ function initTheme() {
         document.body.classList.toggle('dark-theme', !isLight);
 
         syncThemeControls(isLight);
+        applyDaxaChartTheme(isLight);
 
-        Chart.defaults.color = isLight ? '#475569' : '#cbd5e1';
-        Chart.defaults.borderColor = isLight ? '#f1f5f9' : 'rgba(255, 255, 255, 0.05)';
         renderedPages.clear();
         renderPage(window.currentPage || 'executive');
     });
