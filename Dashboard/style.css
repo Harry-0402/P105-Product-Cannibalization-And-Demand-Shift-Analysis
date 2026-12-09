@@ -8991,7 +8991,44 @@ body.dark-theme .doc-viewer-note {
     display: none;
 }
 
+@keyframes filterPopupEnter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes filterPopupExit {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.95);
+    }
+}
+
+@keyframes filterBackdropEnter {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes filterBackdropExit {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
 @media (max-width: 900px) {
+    .mobile-top-bar,
+    .page.active {
+        transition: filter 220ms cubic-bezier(0.2, 0, 0, 1) !important;
+    }
+
     body.mobile-filter-open {
         overflow: hidden !important;
     }
@@ -9006,13 +9043,18 @@ body.dark-theme .doc-viewer-note {
         backdrop-filter: blur(12px) saturate(115%) !important;
         -webkit-backdrop-filter: blur(12px) saturate(115%) !important;
         z-index: 1150 !important;
+        animation: filterBackdropEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards !important;
+    }
+
+    .filter-popup-backdrop.is-closing {
+        animation: filterBackdropExit 160ms cubic-bezier(0.3, 0, 1, 1) forwards !important;
+        pointer-events: none !important;
     }
 
     body.mobile-filter-open .mobile-top-bar,
     body.mobile-filter-open .page.active {
         filter: blur(6px) !important;
         pointer-events: none !important;
-        transition: filter 160ms cubic-bezier(0.2, 0, 0, 1) !important;
     }
 
     /* Hide the inline filter bar on mobile when popup is closed */
@@ -9058,6 +9100,13 @@ body.dark-theme .doc-viewer-note {
         border: 1px solid var(--dm-outline-hairline) !important;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28) !important;
         z-index: 1200 !important;
+        animation: filterPopupEnter 240ms cubic-bezier(0.2, 0, 0, 1) forwards !important;
+        will-change: transform, opacity;
+    }
+
+    .filter-control-hub.is-mobile-closing {
+        animation: filterPopupExit 160ms cubic-bezier(0.3, 0, 1, 1) forwards !important;
+        pointer-events: none !important;
     }
 
     .filter-control-hub.is-mobile-open .mobile-filter-popup-header {
@@ -9092,15 +9141,28 @@ body.dark-theme .doc-viewer-note {
         width: 34px !important;
         height: 34px !important;
         border-radius: 9999px !important;
-        border: 1px solid var(--dm-outline-hairline) !important;
+        border: 1px solid var(--dm-outline-variant) !important;
         background: var(--dm-surface-low) !important;
         color: var(--dm-on-surface) !important;
         cursor: pointer !important;
+        flex-shrink: 0 !important;
+        transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+                    transform 120ms cubic-bezier(0.2, 0, 0, 1) !important;
+    }
+
+    .mobile-filter-close-btn:hover {
+        background: var(--dm-surface-container) !important;
+    }
+
+    .mobile-filter-close-btn:active {
+        transform: scale(0.95) !important;
     }
 
     .mobile-filter-close-btn svg {
         width: 16px !important;
         height: 16px !important;
+        stroke: currentColor !important;
+        display: block !important;
     }
 
     .filter-control-hub.is-mobile-open .filter-hub-container {

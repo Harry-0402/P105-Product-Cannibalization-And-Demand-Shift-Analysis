@@ -303,26 +303,62 @@ function syncMobileBottomNav(page) {
     // Bottom navigation bar removed; sidebar drawer handles mobile navigation
 }
 
+let filterPopupCloseTimer = null;
+
 function openMobileFilterPopup() {
     const filterHub = document.getElementById('filterControlHub');
     const backdrop = document.getElementById('mobileFilterBackdrop');
     const topFilterBtn = document.getElementById('mobileTopFilterBtn');
-    if (filterHub) filterHub.classList.add('is-mobile-open');
-    if (backdrop) backdrop.classList.add('active');
+    if (filterPopupCloseTimer) {
+        clearTimeout(filterPopupCloseTimer);
+        filterPopupCloseTimer = null;
+    }
+    if (filterHub) {
+        filterHub.classList.remove('is-mobile-closing');
+        filterHub.classList.add('is-mobile-open');
+    }
+    if (backdrop) {
+        backdrop.classList.remove('is-closing');
+        backdrop.classList.add('active');
+    }
     if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('mobile-filter-open');
+    if (window.lucide && window.lucide.createIcons) {
+        window.lucide.createIcons();
+    }
 }
 
-function closeMobileFilterPopup() {
+function closeMobileFilterPopup(immediate = false) {
     const filterHub = document.getElementById('filterControlHub');
     const backdrop = document.getElementById('mobileFilterBackdrop');
     const topFilterBtn = document.getElementById('mobileTopFilterBtn');
-    if (filterHub) filterHub.classList.remove('is-mobile-open');
-    if (backdrop) backdrop.classList.remove('active');
-    if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'false');
+    if (filterPopupCloseTimer) {
+        clearTimeout(filterPopupCloseTimer);
+        filterPopupCloseTimer = null;
+    }
+
+    const cleanup = () => {
+        if (filterHub) filterHub.classList.remove('is-mobile-open', 'is-mobile-closing');
+        if (backdrop) backdrop.classList.remove('active', 'is-closing');
+        if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('mobile-filter-open');
+        document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
+        resetEmptySlicersToAll();
+    };
+
+    if (immediate || !filterHub || !filterHub.classList.contains('is-mobile-open')) {
+        cleanup();
+        return;
+    }
+
     document.body.classList.remove('mobile-filter-open');
-    document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
-    resetEmptySlicersToAll();
+    if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'false');
+    filterHub.classList.add('is-mobile-closing');
+    if (backdrop) backdrop.classList.add('is-closing');
+    filterPopupCloseTimer = setTimeout(() => {
+        filterPopupCloseTimer = null;
+        cleanup();
+    }, 160);
 }
 
 function initMobileNavigation() {
@@ -372,9 +408,9 @@ function initMobileNavigation() {
         });
     }
 
-    if (filterBackdrop) filterBackdrop.addEventListener('click', closeMobileFilterPopup);
-    if (filterCloseBtn) filterCloseBtn.addEventListener('click', closeMobileFilterPopup);
-    if (filterDoneBtn) filterDoneBtn.addEventListener('click', closeMobileFilterPopup);
+    if (filterBackdrop) filterBackdrop.addEventListener('click', () => closeMobileFilterPopup(false));
+    if (filterCloseBtn) filterCloseBtn.addEventListener('click', () => closeMobileFilterPopup(false));
+    if (filterDoneBtn) filterDoneBtn.addEventListener('click', () => closeMobileFilterPopup(false));
     if (filterResetBtn && globalResetBtn) {
         filterResetBtn.addEventListener('click', () => globalResetBtn.click());
     }
@@ -391,7 +427,7 @@ function initMobileNavigation() {
     window.addEventListener('resize', () => {
         if (window.innerWidth > 900) {
             closeMobileSidebar();
-            closeMobileFilterPopup();
+            closeMobileFilterPopup(true);
         }
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
@@ -429,7 +465,7 @@ function switchTab(page) {
 
     syncMobileBottomNav(page);
     closeMobileSidebar();
-    closeMobileFilterPopup();
+    closeMobileFilterPopup(true);
     updateFilterHubPageHeader(page);
     renderPage(page);
     if (window.innerWidth <= 900) {
