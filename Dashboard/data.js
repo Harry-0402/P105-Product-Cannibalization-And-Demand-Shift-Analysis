@@ -1,5 +1,11 @@
 // Auto-generated dashboard data
 const DASHBOARD_DATA = {
+  "company": {
+    "name": "VedaFresh Consumer Goods",
+    "short_code": "VF",
+    "tagline": "Product Cannibalization & Demand Shift Analysis",
+    "industry": "FMCG & Everyday Consumer Staples"
+  },
   "kpis": {
     "total_sales": 1370037,
     "total_revenue": 165594778.0,
@@ -125,13 +131,14 @@ const DASHBOARD_DATA = {
   "products": [
     {
       "Product_ID": "P23",
+      "product_name": "Streak-Free Glass Cleaner",
       "total_sales": 58763,
       "total_revenue": 16421826.72,
       "avg_sales": 24.35,
       "avg_price": 291.76,
       "avg_rating": 4.03,
       "category": "Household",
-      "group": "G8",
+      "group": "Home & Surface Care",
       "avg_before": 24.23,
       "avg_after": 24.66,
       "sales_before": 41403,
@@ -147,13 +154,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P11",
+      "product_name": "Liquid Laundry Detergent",
       "total_sales": 58559,
       "total_revenue": 16185571.22,
       "avg_sales": 24.34,
       "avg_price": 287.47,
       "avg_rating": 3.99,
       "category": "Household",
-      "group": "G4",
+      "group": "Laundry Care",
       "avg_before": 24.36,
       "avg_after": 24.3,
       "sales_before": 41041,
@@ -169,13 +177,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P20",
+      "product_name": "Pine Fresh Floor Cleaner",
       "total_sales": 57844,
       "total_revenue": 16031232.72,
       "avg_sales": 24.22,
       "avg_price": 289.35,
       "avg_rating": 4.0,
       "category": "Household",
-      "group": "G7",
+      "group": "Home & Surface Care",
       "avg_before": 24.22,
       "avg_after": 24.24,
       "sales_before": 40465,
@@ -191,13 +200,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P17",
+      "product_name": "Lemon Sparkle Dishwash Gel",
       "total_sales": 57449,
       "total_revenue": 15899375.92,
       "avg_sales": 24.17,
       "avg_price": 288.73,
       "avg_rating": 4.01,
       "category": "Household",
-      "group": "G6",
+      "group": "Home & Surface Care",
       "avg_before": 24.21,
       "avg_after": 24.06,
       "sales_before": 40966,
@@ -213,13 +223,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P15",
+      "product_name": "Lavender Fabric Softener",
       "total_sales": 55825,
       "total_revenue": 15496049.75,
       "avg_sales": 24.14,
       "avg_price": 290.23,
       "avg_rating": 3.99,
       "category": "Household",
-      "group": "G5",
+      "group": "Laundry Care",
       "avg_before": 24.08,
       "avg_after": 24.28,
       "sales_before": 39680,
@@ -235,13 +246,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P12",
+      "product_name": "Argan Silk Daily Shampoo",
       "total_sales": 65078,
       "total_revenue": 10940127.17,
       "avg_sales": 26.58,
       "avg_price": 171.66,
       "avg_rating": 4.01,
       "category": "Personal Care",
-      "group": "G4",
+      "group": "Hair Care",
       "avg_before": 26.48,
       "avg_after": 26.86,
       "sales_before": 46810,
@@ -257,13 +269,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P9",
+      "product_name": "Aloe Exfoliating Scrub",
       "total_sales": 57827,
       "total_revenue": 9961477.04,
       "avg_sales": 23.56,
       "avg_price": 175.75,
       "avg_rating": 4.01,
       "category": "Personal Care",
-      "group": "G3",
+      "group": "Bath & Skin Cleansers",
       "avg_before": 26.64,
       "avg_after": 16.4,
       "sales_before": 45738,
@@ -279,13 +292,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P8",
+      "product_name": "Daily Shea Body Wash",
       "total_sales": 55405,
       "total_revenue": 9462170.26,
       "avg_sales": 23.51,
       "avg_price": 174.25,
       "avg_rating": 3.99,
       "category": "Personal Care",
-      "group": "G3",
+      "group": "Bath & Skin Cleansers",
       "avg_before": 26.41,
       "avg_after": 16.26,
       "sales_before": 44447,
@@ -301,13 +315,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P7",
+      "product_name": "Neem & Tulsi Face Wash",
       "total_sales": 55535,
       "total_revenue": 9301637.15,
       "avg_sales": 23.41,
       "avg_price": 171.56,
       "avg_rating": 3.98,
       "category": "Personal Care",
-      "group": "G3",
+      "group": "Bath & Skin Cleansers",
       "avg_before": 26.28,
       "avg_after": 16.31,
       "sales_before": 44414,
@@ -323,13 +338,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P1",
+      "product_name": "Bio-Enzyme Laundry Pods",
       "total_sales": 17342,
       "total_revenue": 4738805.13,
       "avg_sales": 24.32,
       "avg_price": 285.41,
       "avg_rating": 3.99,
       "category": "Household",
-      "group": "G1",
+      "group": "Laundry Care",
       "avg_before": 0.0,
       "avg_after": 24.32,
       "sales_before": 0,
@@ -345,13 +361,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P16",
+      "product_name": "Sparkling Ginger Fizz",
       "total_sales": 70319,
       "total_revenue": 4188626.01,
       "avg_sales": 28.83,
       "avg_price": 59.87,
       "avg_rating": 4.01,
       "category": "Beverages",
-      "group": "G6",
+      "group": "Hot & Refreshing Beverages",
       "avg_before": 28.81,
       "avg_after": 28.88,
       "sales_before": 49118,
@@ -367,13 +384,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P21",
+      "product_name": "Honey Lemon Green Tea",
       "total_sales": 67792,
       "total_revenue": 4073787.33,
       "avg_sales": 28.82,
       "avg_price": 60.45,
       "avg_rating": 4.01,
       "category": "Beverages",
-      "group": "G7",
+      "group": "Hot & Refreshing Beverages",
       "avg_before": 28.93,
       "avg_after": 28.57,
       "sales_before": 48278,
@@ -389,13 +407,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P14",
+      "product_name": "Assam Masala Chai Pack",
       "total_sales": 67833,
       "total_revenue": 3976047.08,
       "avg_sales": 28.9,
       "avg_price": 59.09,
       "avg_rating": 3.99,
       "category": "Beverages",
-      "group": "G5",
+      "group": "Hot & Refreshing Beverages",
       "avg_before": 28.84,
       "avg_after": 29.04,
       "sales_before": 46369,
@@ -411,13 +430,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P6",
+      "product_name": "Classic Cold Brew Bottle",
       "total_sales": 60934,
       "total_revenue": 3644438.82,
       "avg_sales": 25.43,
       "avg_price": 60.13,
       "avg_rating": 4.0,
       "category": "Beverages",
-      "group": "G2",
+      "group": "RTD Chilled Drinks",
       "avg_before": 28.7,
       "avg_after": 17.61,
       "sales_before": 48498,
@@ -433,13 +453,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P13",
+      "product_name": "Farm Fresh Toned Milk",
       "total_sales": 70531,
       "total_revenue": 3353029.44,
       "avg_sales": 28.92,
       "avg_price": 47.79,
       "avg_rating": 4.01,
       "category": "Dairy",
-      "group": "G5",
+      "group": "Daily Dairy Staples",
       "avg_before": 28.91,
       "avg_after": 28.95,
       "sales_before": 50037,
@@ -455,13 +476,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P22",
+      "product_name": "Salted Table Butter",
       "total_sales": 69554,
       "total_revenue": 3306971.83,
       "avg_sales": 29.01,
       "avg_price": 47.81,
       "avg_rating": 4.01,
       "category": "Dairy",
-      "group": "G8",
+      "group": "Daily Dairy Staples",
       "avg_before": 29.04,
       "avg_after": 28.91,
       "sales_before": 49055,
@@ -477,13 +499,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P18",
+      "product_name": "Malai Paneer Cubes",
       "total_sales": 68676,
       "total_revenue": 3224136.96,
       "avg_sales": 29.0,
       "avg_price": 47.17,
       "avg_rating": 3.99,
       "category": "Dairy",
-      "group": "G6",
+      "group": "Daily Dairy Staples",
       "avg_before": 28.98,
       "avg_after": 29.05,
       "sales_before": 49592,
@@ -499,13 +522,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P3",
+      "product_name": "Charcoal Mint 2-in-1 Wash",
       "total_sales": 18369,
       "total_revenue": 3155229.54,
       "avg_sales": 26.28,
       "avg_price": 176.04,
       "avg_rating": 4.03,
       "category": "Personal Care",
-      "group": "G1",
+      "group": "Bath & Skin Cleansers",
       "avg_before": 0.0,
       "avg_after": 26.28,
       "sales_before": 0,
@@ -521,13 +545,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P10",
+      "product_name": "Classic Plain Curd Cup",
       "total_sales": 61390,
       "total_revenue": 2913585.83,
       "avg_sales": 25.72,
       "avg_price": 47.86,
       "avg_rating": 4.01,
       "category": "Dairy",
-      "group": "G4",
+      "group": "Cultured Dairy & Curd",
       "avg_before": 28.96,
       "avg_after": 17.95,
       "sales_before": 48791,
@@ -543,13 +568,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P24",
+      "product_name": "Roasted Masala Makhana",
       "total_sales": 70647,
       "total_revenue": 2123898.03,
       "avg_sales": 29.41,
       "avg_price": 30.15,
       "avg_rating": 4.0,
       "category": "Snacks",
-      "group": "G8",
+      "group": "Savory & Roasted Snacks",
       "avg_before": 29.41,
       "avg_after": 29.41,
       "sales_before": 49440,
@@ -565,13 +591,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P25",
+      "product_name": "Peri-Peri Baked Pretzels",
       "total_sales": 71163,
       "total_revenue": 2118543.71,
       "avg_sales": 29.25,
       "avg_price": 29.87,
       "avg_rating": 3.99,
       "category": "Snacks",
-      "group": "G9",
+      "group": "Savory & Roasted Snacks",
       "avg_before": 29.32,
       "avg_after": 29.09,
       "sales_before": 49459,
@@ -587,13 +614,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P19",
+      "product_name": "Sea Salt Kettle Chips",
       "total_sales": 70470,
       "total_revenue": 2111684.1,
       "avg_sales": 29.36,
       "avg_price": 30.1,
       "avg_rating": 3.98,
       "category": "Snacks",
-      "group": "G7",
+      "group": "Savory & Roasted Snacks",
       "avg_before": 29.4,
       "avg_after": 29.27,
       "sales_before": 50421,
@@ -609,13 +637,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P2",
+      "product_name": "Greek High-Protein Dahi",
       "total_sales": 21534,
       "total_revenue": 1005603.35,
       "avg_sales": 29.1,
       "avg_price": 47.02,
       "avg_rating": 4.02,
       "category": "Dairy",
-      "group": "G1",
+      "group": "Cultured Dairy & Curd",
       "avg_before": 0.0,
       "avg_after": 29.1,
       "sales_before": 0,
@@ -631,13 +660,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P5",
+      "product_name": "Chilled Caf\u00e9 Milkshake",
       "total_sales": 20979,
       "total_revenue": 1000207.68,
       "avg_sales": 29.1,
       "avg_price": 47.95,
       "avg_rating": 3.99,
       "category": "Dairy",
-      "group": "G2",
+      "group": "RTD Chilled Drinks",
       "avg_before": 0.0,
       "avg_after": 29.1,
       "sales_before": 0,
@@ -653,13 +683,14 @@ const DASHBOARD_DATA = {
     },
     {
       "Product_ID": "P4",
+      "product_name": "Probiotic Mango Lassi",
       "total_sales": 20219,
       "total_revenue": 960715.2,
       "avg_sales": 29.18,
       "avg_price": 47.7,
       "avg_rating": 3.97,
       "category": "Dairy",
-      "group": "G2",
+      "group": "RTD Chilled Drinks",
       "avg_before": 0.0,
       "avg_after": 29.18,
       "sales_before": 0,
@@ -2201,7 +2232,9 @@ const DASHBOARD_DATA = {
       "rows": [
         {
           "product": "P23",
+          "product_name": "Streak-Free Glass Cleaner",
           "category": "Household",
+          "group": "Home & Surface Care",
           "is_launched": false,
           "pct_change": [
             -5.2,
@@ -2232,7 +2265,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P11",
+          "product_name": "Liquid Laundry Detergent",
           "category": "Household",
+          "group": "Laundry Care",
           "is_launched": false,
           "pct_change": [
             9.6,
@@ -2263,7 +2298,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P20",
+          "product_name": "Pine Fresh Floor Cleaner",
           "category": "Household",
+          "group": "Home & Surface Care",
           "is_launched": false,
           "pct_change": [
             7.1,
@@ -2294,7 +2331,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P17",
+          "product_name": "Lemon Sparkle Dishwash Gel",
           "category": "Household",
+          "group": "Home & Surface Care",
           "is_launched": false,
           "pct_change": [
             2.7,
@@ -2325,7 +2364,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P15",
+          "product_name": "Lavender Fabric Softener",
           "category": "Household",
+          "group": "Laundry Care",
           "is_launched": false,
           "pct_change": [
             30.7,
@@ -2356,7 +2397,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P12",
+          "product_name": "Argan Silk Daily Shampoo",
           "category": "Personal Care",
+          "group": "Hair Care",
           "is_launched": false,
           "pct_change": [
             -8.6,
@@ -2387,7 +2430,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P9",
+          "product_name": "Aloe Exfoliating Scrub",
           "category": "Personal Care",
+          "group": "Bath & Skin Cleansers",
           "is_launched": false,
           "pct_change": [
             -2.1,
@@ -2418,7 +2463,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P8",
+          "product_name": "Daily Shea Body Wash",
           "category": "Personal Care",
+          "group": "Bath & Skin Cleansers",
           "is_launched": false,
           "pct_change": [
             0.8,
@@ -2449,7 +2496,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P7",
+          "product_name": "Neem & Tulsi Face Wash",
           "category": "Personal Care",
+          "group": "Bath & Skin Cleansers",
           "is_launched": false,
           "pct_change": [
             7.9,
@@ -2480,7 +2529,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P1",
+          "product_name": "Bio-Enzyme Laundry Pods",
           "category": "Household",
+          "group": "Laundry Care",
           "is_launched": true,
           "pct_change": [
             0.0,
@@ -2511,7 +2562,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P16",
+          "product_name": "Sparkling Ginger Fizz",
           "category": "Beverages",
+          "group": "Hot & Refreshing Beverages",
           "is_launched": false,
           "pct_change": [
             5.1,
@@ -2542,7 +2595,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P21",
+          "product_name": "Honey Lemon Green Tea",
           "category": "Beverages",
+          "group": "Hot & Refreshing Beverages",
           "is_launched": false,
           "pct_change": [
             6.7,
@@ -2573,7 +2628,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P14",
+          "product_name": "Assam Masala Chai Pack",
           "category": "Beverages",
+          "group": "Hot & Refreshing Beverages",
           "is_launched": false,
           "pct_change": [
             -14.6,
@@ -2604,7 +2661,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P6",
+          "product_name": "Classic Cold Brew Bottle",
           "category": "Beverages",
+          "group": "RTD Chilled Drinks",
           "is_launched": false,
           "pct_change": [
             12.8,
@@ -2635,7 +2694,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P13",
+          "product_name": "Farm Fresh Toned Milk",
           "category": "Dairy",
+          "group": "Daily Dairy Staples",
           "is_launched": false,
           "pct_change": [
             2.9,
@@ -2666,7 +2727,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P22",
+          "product_name": "Salted Table Butter",
           "category": "Dairy",
+          "group": "Daily Dairy Staples",
           "is_launched": false,
           "pct_change": [
             10.4,
@@ -2697,7 +2760,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P18",
+          "product_name": "Malai Paneer Cubes",
           "category": "Dairy",
+          "group": "Daily Dairy Staples",
           "is_launched": false,
           "pct_change": [
             0.7,
@@ -2728,7 +2793,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P3",
+          "product_name": "Charcoal Mint 2-in-1 Wash",
           "category": "Personal Care",
+          "group": "Bath & Skin Cleansers",
           "is_launched": true,
           "pct_change": [
             0.0,
@@ -2759,7 +2826,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P10",
+          "product_name": "Classic Plain Curd Cup",
           "category": "Dairy",
+          "group": "Cultured Dairy & Curd",
           "is_launched": false,
           "pct_change": [
             -3.7,
@@ -2790,7 +2859,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P24",
+          "product_name": "Roasted Masala Makhana",
           "category": "Snacks",
+          "group": "Savory & Roasted Snacks",
           "is_launched": false,
           "pct_change": [
             -0.0,
@@ -2821,7 +2892,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P25",
+          "product_name": "Peri-Peri Baked Pretzels",
           "category": "Snacks",
+          "group": "Savory & Roasted Snacks",
           "is_launched": false,
           "pct_change": [
             0.1,
@@ -2852,7 +2925,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P19",
+          "product_name": "Sea Salt Kettle Chips",
           "category": "Snacks",
+          "group": "Savory & Roasted Snacks",
           "is_launched": false,
           "pct_change": [
             16.1,
@@ -2883,7 +2958,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P2",
+          "product_name": "Greek High-Protein Dahi",
           "category": "Dairy",
+          "group": "Cultured Dairy & Curd",
           "is_launched": true,
           "pct_change": [
             0.0,
@@ -2914,7 +2991,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P5",
+          "product_name": "Chilled Caf\u00e9 Milkshake",
           "category": "Dairy",
+          "group": "RTD Chilled Drinks",
           "is_launched": true,
           "pct_change": [
             0.0,
@@ -2945,7 +3024,9 @@ const DASHBOARD_DATA = {
         },
         {
           "product": "P4",
+          "product_name": "Probiotic Mango Lassi",
           "category": "Dairy",
+          "group": "RTD Chilled Drinks",
           "is_launched": true,
           "pct_change": [
             0.0,
@@ -3797,126 +3878,151 @@ const DASHBOARD_DATA = {
     {
       "product": "P20",
       "roi": 2.72,
+      "product_name": "Pine Fresh Floor Cleaner",
       "is_launched": false
     },
     {
       "product": "P15",
       "roi": 2.71,
+      "product_name": "Lavender Fabric Softener",
       "is_launched": false
     },
     {
       "product": "P23",
       "roi": 2.7,
+      "product_name": "Streak-Free Glass Cleaner",
       "is_launched": false
     },
     {
       "product": "P11",
       "roi": 2.68,
+      "product_name": "Liquid Laundry Detergent",
       "is_launched": false
     },
     {
       "product": "P17",
       "roi": 2.67,
+      "product_name": "Lemon Sparkle Dishwash Gel",
       "is_launched": false
     },
     {
       "product": "P1",
       "roi": 2.63,
+      "product_name": "Bio-Enzyme Laundry Pods",
       "is_launched": true
     },
     {
       "product": "P3",
       "roi": 1.81,
+      "product_name": "Charcoal Mint 2-in-1 Wash",
       "is_launched": true
     },
     {
       "product": "P12",
       "roi": 1.78,
+      "product_name": "Argan Silk Daily Shampoo",
       "is_launched": false
     },
     {
       "product": "P9",
       "roi": 1.64,
+      "product_name": "Aloe Exfoliating Scrub",
       "is_launched": false
     },
     {
       "product": "P7",
       "roi": 1.61,
+      "product_name": "Neem & Tulsi Face Wash",
       "is_launched": false
     },
     {
       "product": "P8",
       "roi": 1.59,
+      "product_name": "Daily Shea Body Wash",
       "is_launched": false
     },
     {
       "product": "P21",
       "roi": 0.69,
+      "product_name": "Honey Lemon Green Tea",
       "is_launched": false
     },
     {
       "product": "P16",
       "roi": 0.69,
+      "product_name": "Sparkling Ginger Fizz",
       "is_launched": false
     },
     {
       "product": "P14",
       "roi": 0.68,
+      "product_name": "Assam Masala Chai Pack",
       "is_launched": false
     },
     {
       "product": "P6",
       "roi": 0.62,
+      "product_name": "Classic Cold Brew Bottle",
       "is_launched": false
     },
     {
       "product": "P5",
       "roi": 0.57,
+      "product_name": "Chilled Caf\u00e9 Milkshake",
       "is_launched": true
     },
     {
       "product": "P13",
       "roi": 0.56,
+      "product_name": "Farm Fresh Toned Milk",
       "is_launched": false
     },
     {
       "product": "P22",
       "roi": 0.55,
+      "product_name": "Salted Table Butter",
       "is_launched": false
     },
     {
       "product": "P4",
       "roi": 0.54,
+      "product_name": "Probiotic Mango Lassi",
       "is_launched": true
     },
     {
       "product": "P2",
       "roi": 0.54,
+      "product_name": "Greek High-Protein Dahi",
       "is_launched": true
     },
     {
       "product": "P18",
       "roi": 0.54,
+      "product_name": "Malai Paneer Cubes",
       "is_launched": false
     },
     {
       "product": "P10",
       "roi": 0.49,
+      "product_name": "Classic Plain Curd Cup",
       "is_launched": false
     },
     {
       "product": "P24",
       "roi": 0.36,
+      "product_name": "Roasted Masala Makhana",
       "is_launched": false
     },
     {
       "product": "P19",
       "roi": 0.35,
+      "product_name": "Sea Salt Kettle Chips",
       "is_launched": false
     },
     {
       "product": "P25",
       "roi": 0.34,
+      "product_name": "Peri-Peri Baked Pretzels",
       "is_launched": false
     }
   ],
@@ -4002,103 +4108,128 @@ const DASHBOARD_DATA = {
     "oos_by_product": [
       {
         "product": "P12",
-        "oos_count": 264
+        "oos_count": 264,
+        "product_name": "Argan Silk Daily Shampoo"
       },
       {
         "product": "P13",
-        "oos_count": 257
+        "oos_count": 257,
+        "product_name": "Farm Fresh Toned Milk"
       },
       {
         "product": "P10",
-        "oos_count": 257
+        "oos_count": 257,
+        "product_name": "Classic Plain Curd Cup"
       },
       {
         "product": "P14",
-        "oos_count": 255
+        "oos_count": 255,
+        "product_name": "Assam Masala Chai Pack"
       },
       {
         "product": "P23",
-        "oos_count": 251
+        "oos_count": 251,
+        "product_name": "Streak-Free Glass Cleaner"
       },
       {
         "product": "P9",
-        "oos_count": 247
+        "oos_count": 247,
+        "product_name": "Aloe Exfoliating Scrub"
       },
       {
         "product": "P11",
-        "oos_count": 247
+        "oos_count": 247,
+        "product_name": "Liquid Laundry Detergent"
       },
       {
         "product": "P19",
-        "oos_count": 245
+        "oos_count": 245,
+        "product_name": "Sea Salt Kettle Chips"
       },
       {
         "product": "P25",
-        "oos_count": 244
+        "oos_count": 244,
+        "product_name": "Peri-Peri Baked Pretzels"
       },
       {
         "product": "P8",
-        "oos_count": 242
+        "oos_count": 242,
+        "product_name": "Daily Shea Body Wash"
       },
       {
         "product": "P22",
-        "oos_count": 235
+        "oos_count": 235,
+        "product_name": "Salted Table Butter"
       },
       {
         "product": "P17",
-        "oos_count": 235
+        "oos_count": 235,
+        "product_name": "Lemon Sparkle Dishwash Gel"
       },
       {
         "product": "P16",
-        "oos_count": 234
+        "oos_count": 234,
+        "product_name": "Sparkling Ginger Fizz"
       },
       {
         "product": "P6",
-        "oos_count": 234
+        "oos_count": 234,
+        "product_name": "Classic Cold Brew Bottle"
       },
       {
         "product": "P15",
-        "oos_count": 230
+        "oos_count": 230,
+        "product_name": "Lavender Fabric Softener"
       },
       {
         "product": "P7",
-        "oos_count": 229
+        "oos_count": 229,
+        "product_name": "Neem & Tulsi Face Wash"
       },
       {
         "product": "P18",
-        "oos_count": 228
+        "oos_count": 228,
+        "product_name": "Malai Paneer Cubes"
       },
       {
         "product": "P24",
-        "oos_count": 218
+        "oos_count": 218,
+        "product_name": "Roasted Masala Makhana"
       },
       {
         "product": "P20",
-        "oos_count": 215
+        "oos_count": 215,
+        "product_name": "Pine Fresh Floor Cleaner"
       },
       {
         "product": "P21",
-        "oos_count": 208
+        "oos_count": 208,
+        "product_name": "Honey Lemon Green Tea"
       },
       {
         "product": "P3",
-        "oos_count": 84
+        "oos_count": 84,
+        "product_name": "Charcoal Mint 2-in-1 Wash"
       },
       {
         "product": "P5",
-        "oos_count": 81
+        "oos_count": 81,
+        "product_name": "Chilled Caf\u00e9 Milkshake"
       },
       {
         "product": "P2",
-        "oos_count": 75
+        "oos_count": 75,
+        "product_name": "Greek High-Protein Dahi"
       },
       {
         "product": "P1",
-        "oos_count": 70
+        "oos_count": 70,
+        "product_name": "Bio-Enzyme Laundry Pods"
       },
       {
         "product": "P4",
-        "oos_count": 60
+        "oos_count": 60,
+        "product_name": "Probiotic Mango Lassi"
       }
     ],
     "oos_by_category": [
@@ -4135,8 +4266,25 @@ const DASHBOARD_DATA = {
     ]
   },
   "group_trends": {
-    "G1": {
+    "Bath & Skin Cleansers": {
       "months": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
         "2024-06",
         "2024-07",
         "2024-08",
@@ -4146,16 +4294,357 @@ const DASHBOARD_DATA = {
         "2024-12"
       ],
       "sales": [
-        8916,
-        8987,
-        8221,
-        7532,
-        8217,
-        7500,
-        7872
+        8090,
+        7527,
+        8540,
+        7777,
+        7350,
+        7366,
+        7936,
+        8035,
+        8287,
+        8204,
+        7711,
+        8233,
+        8497,
+        7740,
+        7729,
+        7828,
+        7749,
+        7650,
+        8184,
+        7116,
+        7280,
+        7898,
+        6942,
+        7467
       ]
     },
-    "G2": {
+    "Cultured Dairy & Curd": {
+      "months": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "sales": [
+        2763,
+        2788,
+        2890,
+        2696,
+        3429,
+        2891,
+        3496,
+        3406,
+        2760,
+        2713,
+        2632,
+        2576,
+        3030,
+        2502,
+        2802,
+        2896,
+        2521,
+        5485,
+        5413,
+        5198,
+        4147,
+        4941,
+        4151,
+        4798
+      ]
+    },
+    "Daily Dairy Staples": {
+      "months": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "sales": [
+        9152,
+        7539,
+        9397,
+        8615,
+        9261,
+        8540,
+        8080,
+        9249,
+        8817,
+        8883,
+        8065,
+        9259,
+        9257,
+        8803,
+        8571,
+        8616,
+        8580,
+        8493,
+        8418,
+        9955,
+        8356,
+        8833,
+        8030,
+        7992
+      ]
+    },
+    "Hair Care": {
+      "months": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "sales": [
+        2518,
+        2718,
+        3086,
+        2783,
+        2860,
+        2801,
+        2499,
+        2866,
+        2966,
+        2713,
+        2286,
+        3071,
+        2748,
+        2560,
+        2693,
+        2782,
+        2860,
+        2884,
+        2866,
+        2460,
+        2502,
+        2402,
+        2828,
+        2326
+      ]
+    },
+    "Home & Surface Care": {
+      "months": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "sales": [
+        7333,
+        5790,
+        6993,
+        8031,
+        7353,
+        6912,
+        7161,
+        7334,
+        7505,
+        6586,
+        7437,
+        7055,
+        8593,
+        6844,
+        7360,
+        7161,
+        7386,
+        7014,
+        7702,
+        6822,
+        8103,
+        7516,
+        7306,
+        6759
+      ]
+    },
+    "Hot & Refreshing Beverages": {
+      "months": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "sales": [
+        8397,
+        7220,
+        8319,
+        8150,
+        8026,
+        8191,
+        8440,
+        9139,
+        7689,
+        9071,
+        8534,
+        8100,
+        9381,
+        9404,
+        9077,
+        7629,
+        8998,
+        8666,
+        9237,
+        9253,
+        8202,
+        9289,
+        8211,
+        9321
+      ]
+    },
+    "Laundry Care": {
+      "months": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "sales": [
+        5696,
+        4501,
+        5056,
+        4859,
+        4676,
+        5044,
+        4981,
+        5202,
+        4769,
+        5361,
+        4311,
+        4122,
+        4703,
+        3744,
+        4256,
+        4461,
+        4979,
+        7042,
+        7921,
+        7573,
+        7391,
+        7156,
+        6610,
+        7312
+      ]
+    },
+    "RTD Chilled Drinks": {
       "months": [
         "2023-01",
         "2023-02",
@@ -4209,7 +4698,7 @@ const DASHBOARD_DATA = {
         6695
       ]
     },
-    "G3": {
+    "Savory & Roasted Snacks": {
       "months": [
         "2023-01",
         "2023-02",
@@ -4237,354 +4726,30 @@ const DASHBOARD_DATA = {
         "2024-12"
       ],
       "sales": [
-        8090,
-        7527,
-        8540,
-        7777,
-        7350,
-        7366,
-        7936,
-        8035,
-        8287,
-        8204,
-        7711,
-        8233,
-        8497,
-        7740,
-        7729,
-        7828,
-        7749,
-        4747,
-        5277,
-        4548,
-        5022,
-        5169,
-        4466,
-        4939
-      ]
-    },
-    "G4": {
-      "months": [
-        "2023-01",
-        "2023-02",
-        "2023-03",
-        "2023-04",
-        "2023-05",
-        "2023-06",
-        "2023-07",
-        "2023-08",
-        "2023-09",
-        "2023-10",
-        "2023-11",
-        "2023-12",
-        "2024-01",
-        "2024-02",
-        "2024-03",
-        "2024-04",
-        "2024-05",
-        "2024-06",
-        "2024-07",
-        "2024-08",
-        "2024-09",
-        "2024-10",
-        "2024-11",
-        "2024-12"
-      ],
-      "sales": [
-        7926,
-        7506,
-        8502,
-        7774,
-        8772,
-        8524,
-        8553,
-        8932,
-        8130,
-        8020,
-        7032,
-        7685,
-        8474,
-        7306,
-        7684,
-        7828,
-        7994,
-        7326,
-        7724,
-        7180,
-        6448,
-        6632,
-        6448,
-        6627
-      ]
-    },
-    "G5": {
-      "months": [
-        "2023-01",
-        "2023-02",
-        "2023-03",
-        "2023-04",
-        "2023-05",
-        "2023-06",
-        "2023-07",
-        "2023-08",
-        "2023-09",
-        "2023-10",
-        "2023-11",
-        "2023-12",
-        "2024-01",
-        "2024-02",
-        "2024-03",
-        "2024-04",
-        "2024-05",
-        "2024-06",
-        "2024-07",
-        "2024-08",
-        "2024-09",
-        "2024-10",
-        "2024-11",
-        "2024-12"
-      ],
-      "sales": [
-        8411,
-        7115,
-        8040,
-        7963,
-        8324,
-        7874,
-        7722,
-        9097,
-        8296,
-        8674,
-        7636,
-        7726,
-        7803,
-        6880,
-        8200,
-        7786,
-        8539,
-        8616,
-        8243,
-        8698,
-        7654,
-        8523,
-        7701,
-        8668
-      ]
-    },
-    "G6": {
-      "months": [
-        "2023-01",
-        "2023-02",
-        "2023-03",
-        "2023-04",
-        "2023-05",
-        "2023-06",
-        "2023-07",
-        "2023-08",
-        "2023-09",
-        "2023-10",
-        "2023-11",
-        "2023-12",
-        "2024-01",
-        "2024-02",
-        "2024-03",
-        "2024-04",
-        "2024-05",
-        "2024-06",
-        "2024-07",
-        "2024-08",
-        "2024-09",
-        "2024-10",
-        "2024-11",
-        "2024-12"
-      ],
-      "sales": [
-        8450,
-        6450,
-        8490,
-        8518,
-        8013,
-        7986,
-        7388,
-        8307,
-        7871,
-        8727,
-        8395,
-        7960,
-        9225,
-        9037,
-        8360,
-        8361,
-        8138,
-        7537,
-        7855,
-        8049,
-        8426,
-        8617,
-        8341,
-        7943
-      ]
-    },
-    "G7": {
-      "months": [
-        "2023-01",
-        "2023-02",
-        "2023-03",
-        "2023-04",
-        "2023-05",
-        "2023-06",
-        "2023-07",
-        "2023-08",
-        "2023-09",
-        "2023-10",
-        "2023-11",
-        "2023-12",
-        "2024-01",
-        "2024-02",
-        "2024-03",
-        "2024-04",
-        "2024-05",
-        "2024-06",
-        "2024-07",
-        "2024-08",
-        "2024-09",
-        "2024-10",
-        "2024-11",
-        "2024-12"
-      ],
-      "sales": [
-        9021,
-        7545,
-        8302,
-        7866,
-        7718,
-        7628,
-        8247,
-        8031,
-        7436,
-        8441,
-        8200,
-        8426,
-        9629,
-        8572,
-        8791,
-        6879,
-        8432,
-        7653,
-        8359,
-        8676,
-        8331,
-        8038,
-        7735,
-        8150
-      ]
-    },
-    "G8": {
-      "months": [
-        "2023-01",
-        "2023-02",
-        "2023-03",
-        "2023-04",
-        "2023-05",
-        "2023-06",
-        "2023-07",
-        "2023-08",
-        "2023-09",
-        "2023-10",
-        "2023-11",
-        "2023-12",
-        "2024-01",
-        "2024-02",
-        "2024-03",
-        "2024-04",
-        "2024-05",
-        "2024-06",
-        "2024-07",
-        "2024-08",
-        "2024-09",
-        "2024-10",
-        "2024-11",
-        "2024-12"
-      ],
-      "sales": [
-        8401,
-        7843,
-        8322,
-        8787,
-        7807,
-        8119,
-        8781,
-        8796,
-        8078,
-        7096,
-        8133,
-        8388,
-        8621,
-        8045,
-        7760,
-        8106,
-        8815,
-        8148,
-        9142,
-        8986,
-        8414,
-        9023,
-        7461,
-        7892
-      ]
-    },
-    "G9": {
-      "months": [
-        "2023-01",
-        "2023-02",
-        "2023-03",
-        "2023-04",
-        "2023-05",
-        "2023-06",
-        "2023-07",
-        "2023-08",
-        "2023-09",
-        "2023-10",
-        "2023-11",
-        "2023-12",
-        "2024-01",
-        "2024-02",
-        "2024-03",
-        "2024-04",
-        "2024-05",
-        "2024-06",
-        "2024-07",
-        "2024-08",
-        "2024-09",
-        "2024-10",
-        "2024-11",
-        "2024-12"
-      ],
-      "sales": [
-        2911,
-        2289,
-        2889,
-        3194,
-        2904,
-        3188,
-        2690,
-        2996,
-        3346,
-        2669,
-        3276,
-        3033,
-        3151,
-        2211,
-        2750,
-        2651,
-        3311,
-        3247,
-        2876,
-        3420,
-        2813,
-        3203,
-        3428,
-        2717
+        9261,
+        8192,
+        8804,
+        8968,
+        7933,
+        8940,
+        8724,
+        8963,
+        8651,
+        8300,
+        9407,
+        9035,
+        9191,
+        8194,
+        8786,
+        8066,
+        9905,
+        8956,
+        8722,
+        9401,
+        8659,
+        9387,
+        9002,
+        8833
       ]
     }
   },
@@ -4593,49 +4758,49 @@ const DASHBOARD_DATA = {
       "area": "Product Strategy",
       "priority": "High",
       "impact": "High",
-      "text": "Monitor P6 closely. Consider differentiating or phasing it out if decline continues. P4/P5 are cannibalizing its market share."
+      "text": "Monitor Classic Cold Brew Bottle (P6) closely within RTD Chilled Drinks. Differentiate its cold-brew positioning or introduce a multipack before Probiotic Mango Lassi (P4) and Chilled Caf\u00e9 Milkshake (P5) erode remaining share."
     },
     {
       "area": "Pricing Strategy",
       "priority": "High",
       "impact": "Medium",
-      "text": "Reposition P6 pricing to compete with P4/P5. Consider promotional pricing for P6 to retain existing customers."
+      "text": "Narrow the \u20b960 vs \u20b948 price gap between Classic Cold Brew Bottle (P6) and the new RTD Chilled Drinks launches (P4/P5) via targeted \u20b949\u2013\u20b952 promotional bundles."
     },
     {
       "area": "Marketing Focus",
       "priority": "Medium",
       "impact": "High",
-      "text": "Redirect marketing spend to support P6 retention while promoting P4/P5 to new customer segments."
+      "text": "Redirect retention campaigns toward Classic Cold Brew Bottle (P6) and Classic Plain Curd Cup (P10) buyers while positioning P4/P5 and Charcoal Mint 2-in-1 Wash (P3) to net-new segments."
     },
     {
       "area": "Inventory Planning",
       "priority": "Medium",
       "impact": "Medium",
-      "text": "Maintain strong stock availability. Stockouts compound cannibalization by pushing customers to alternatives."
+      "text": "Maintain >95% stock availability across Daily Dairy Staples and Hair Care. Stockouts on Argan Silk Daily Shampoo (P12) and Farm Fresh Toned Milk (P13) amplify unintended cross-switching."
     },
     {
       "area": "Customer Retention",
       "priority": "High",
       "impact": "High",
-      "text": "Implement loyalty programs for P6 customers. Target switchers with win-back campaigns."
+      "text": "Launch loyalty win-back offers for the 14.9% of Classic Cold Brew Bottle (P6) buyers who migrated to Probiotic Mango Lassi (P4) and Chilled Caf\u00e9 Milkshake (P5)."
     },
     {
       "area": "Launch Strategy",
       "priority": "Medium",
       "impact": "High",
-      "text": "For future launches, assess cannibalization risk BEFORE launch. Target new customer segments."
+      "text": "Run pre-launch substitute-overlap scoring inside each Product Group before introducing extensions like Greek High-Protein Dahi (P2) or Charcoal Mint 2-in-1 Wash (P3)."
     },
     {
       "area": "Growth Assessment",
       "priority": "High",
       "impact": "High",
-      "text": "Measure NET new revenue (growth minus cannibalized revenue) for accurate business assessment."
+      "text": "Evaluate VedaFresh launch ROI on NET incremental revenue (new RTD & Cultured Dairy gains minus legacy P6/P10/Bath & Skin Cleanser contraction) rather than gross launch volume."
     },
     {
       "area": "Regional Strategy",
       "priority": "Low",
       "impact": "Low",
-      "text": "Regional performance is balanced. Continue uniform distribution strategy."
+      "text": "Demand across North, South, East, and West is balanced; maintain uniform distribution while piloting RTD combo packs in high-volume South & West hubs."
     }
   ],
   "sales_histogram": {

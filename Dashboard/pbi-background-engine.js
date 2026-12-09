@@ -143,9 +143,9 @@ function detectAnomalies(prods) {
     const anomalies = [];
     prods.forEach(p => {
         if (p.growth_pct < -20) {
-            anomalies.push({ type: 'CRITICAL_DROP', product: p.Product_ID, dropPct: p.growth_pct });
+            anomalies.push({ type: 'CRITICAL_DROP', product: p.Product_ID, productName: p.product_name || p.Product_ID, dropPct: p.growth_pct });
         } else if (p.growth_pct > 20) {
-            anomalies.push({ type: 'HIGH_GROWTH', product: p.Product_ID, growthPct: p.growth_pct });
+            anomalies.push({ type: 'HIGH_GROWTH', product: p.Product_ID, productName: p.product_name || p.Product_ID, growthPct: p.growth_pct });
         }
     });
     return anomalies;

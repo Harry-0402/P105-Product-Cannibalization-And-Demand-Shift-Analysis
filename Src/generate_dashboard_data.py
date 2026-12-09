@@ -15,7 +15,12 @@ os.makedirs(DASH_DIR, exist_ok=True)
 
 LAUNCH_DATE = pd.Timestamp('2024-06-01')
 LAUNCHED_PRODUCTS = ['P1', 'P2', 'P3', 'P4', 'P5']
-AFFECTED_GROUPS = ['G1', 'G2']
+AFFECTED_GROUPS = [
+    'RTD Chilled Drinks',
+    'Cultured Dairy & Curd',
+    'Bath & Skin Cleansers',
+    'Laundry Care',
+]
 
 print("Generating dashboard data...")
 
@@ -25,7 +30,14 @@ df['Date'] = pd.to_datetime(df['Date'])
 before = df[df['Period_Flag'] == 'Before_Launch']
 after  = df[df['Period_Flag'] == 'After_Launch']
 
-data = {}
+data = {
+    'company': {
+        'name': 'VedaFresh Consumer Goods',
+        'short_code': 'VF',
+        'tagline': 'Product Cannibalization & Demand Shift Analysis',
+        'industry': 'FMCG & Everyday Consumer Staples',
+    }
+}
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # 1. KPI Cards
@@ -94,6 +106,7 @@ data['monthly_trends'] = {
 # ═══════════════════════════════════════════════════════════════════════════════
 
 prod = df.groupby('Product_ID').agg(
+    product_name=('Product_Name', 'first'),
     total_sales=('Sales', 'sum'),
     total_revenue=('Revenue', 'sum'),
     avg_sales=('Sales', 'mean'),
@@ -265,10 +278,13 @@ data['region_by_product'] = region_by_product
 # 7. Marketing Data
 # ═══════════════════════════════════════════════════════════════════════════════
 
+prod_name_map = dict(zip(prod['Product_ID'], prod['product_name']))
+
 mkt_by_product = df.groupby('Product_ID').apply(
     lambda x: round(x['Revenue'].sum() / x['Marketing_Spend'].sum(), 2) if x['Marketing_Spend'].sum() > 0 else 0
 ).reset_index()
 mkt_by_product.columns = ['product', 'roi']
+mkt_by_product['product_name'] = mkt_by_product['product'].map(prod_name_map)
 mkt_by_product['is_launched'] = mkt_by_product['product'].isin(LAUNCHED_PRODUCTS)
 data['marketing'] = mkt_by_product.sort_values('roi', ascending=False).to_dict(orient='records')
 
@@ -303,6 +319,7 @@ data['inventory'] = {
 
 oos_by_prod = df[df['Stock_Available']==0].groupby('Product_ID').size().sort_values(ascending=False).reset_index()
 oos_by_prod.columns = ['product', 'oos_count']
+oos_by_prod['product_name'] = oos_by_prod['product'].map(prod_name_map)
 data['inventory']['oos_by_product'] = oos_by_prod.to_dict(orient='records')
 
 oos_by_cat = df.groupby('Category').agg(
@@ -336,21 +353,21 @@ data['group_trends'] = grp_trends
 
 data['recommendations'] = [
     {'area': 'Product Strategy', 'priority': 'High', 'impact': 'High',
-     'text': 'Monitor P6 closely. Consider differentiating or phasing it out if decline continues. P4/P5 are cannibalizing its market share.'},
+     'text': 'Monitor Classic Cold Brew Bottle (P6) closely within RTD Chilled Drinks. Differentiate its cold-brew positioning or introduce a multipack before Probiotic Mango Lassi (P4) and Chilled Café Milkshake (P5) erode remaining share.'},
     {'area': 'Pricing Strategy', 'priority': 'High', 'impact': 'Medium',
-     'text': 'Reposition P6 pricing to compete with P4/P5. Consider promotional pricing for P6 to retain existing customers.'},
+     'text': 'Narrow the ₹60 vs ₹48 price gap between Classic Cold Brew Bottle (P6) and the new RTD Chilled Drinks launches (P4/P5) via targeted ₹49–₹52 promotional bundles.'},
     {'area': 'Marketing Focus', 'priority': 'Medium', 'impact': 'High',
-     'text': 'Redirect marketing spend to support P6 retention while promoting P4/P5 to new customer segments.'},
+     'text': 'Redirect retention campaigns toward Classic Cold Brew Bottle (P6) and Classic Plain Curd Cup (P10) buyers while positioning P4/P5 and Charcoal Mint 2-in-1 Wash (P3) to net-new segments.'},
     {'area': 'Inventory Planning', 'priority': 'Medium', 'impact': 'Medium',
-     'text': 'Maintain strong stock availability. Stockouts compound cannibalization by pushing customers to alternatives.'},
+     'text': 'Maintain >95% stock availability across Daily Dairy Staples and Hair Care. Stockouts on Argan Silk Daily Shampoo (P12) and Farm Fresh Toned Milk (P13) amplify unintended cross-switching.'},
     {'area': 'Customer Retention', 'priority': 'High', 'impact': 'High',
-     'text': 'Implement loyalty programs for P6 customers. Target switchers with win-back campaigns.'},
+     'text': 'Launch loyalty win-back offers for the 14.9% of Classic Cold Brew Bottle (P6) buyers who migrated to Probiotic Mango Lassi (P4) and Chilled Café Milkshake (P5).'},
     {'area': 'Launch Strategy', 'priority': 'Medium', 'impact': 'High',
-     'text': 'For future launches, assess cannibalization risk BEFORE launch. Target new customer segments.'},
+     'text': 'Run pre-launch substitute-overlap scoring inside each Product Group before introducing extensions like Greek High-Protein Dahi (P2) or Charcoal Mint 2-in-1 Wash (P3).'},
     {'area': 'Growth Assessment', 'priority': 'High', 'impact': 'High',
-     'text': 'Measure NET new revenue (growth minus cannibalized revenue) for accurate business assessment.'},
+     'text': 'Evaluate VedaFresh launch ROI on NET incremental revenue (new RTD & Cultured Dairy gains minus legacy P6/P10/Bath & Skin Cleanser contraction) rather than gross launch volume.'},
     {'area': 'Regional Strategy', 'priority': 'Low', 'impact': 'Low',
-     'text': 'Regional performance is balanced. Continue uniform distribution strategy.'}
+     'text': 'Demand across North, South, East, and West is balanced; maintain uniform distribution while piloting RTD combo packs in high-volume South & West hubs.'}
 ]
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -425,7 +442,9 @@ for p in data['products']:
             pct_row.append(100.0 if val > 0 else 0.0)
     heatmap_rows.append({
         'product': pid,
+        'product_name': p['product_name'],
         'category': p['category'],
+        'group': p['group'],
         'is_launched': p['is_launched'],
         'pct_change': pct_row
     })

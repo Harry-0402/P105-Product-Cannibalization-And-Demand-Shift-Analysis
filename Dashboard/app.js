@@ -437,9 +437,9 @@ function switchTab(page) {
 }
 
 
-function formatSetLabel(setObj) {
+function formatSetLabel(setObj, formatter = null) {
     if (!setObj || setObj.has('All') || setObj.size === 0) return null;
-    const arr = Array.from(setObj);
+    const arr = Array.from(setObj).map(v => (formatter ? formatter(v) : v));
     return arr.length <= 2 ? arr.join(', ') : `${arr.slice(0, 2).join(', ')} (+${arr.length - 2})`;
 }
 
@@ -450,7 +450,7 @@ function updateChartTitles(scope) {
     };
 
     const catLabel = formatSetLabel(window.multiSelectState?.['filter-category']);
-    const prodLabel = formatSetLabel(window.multiSelectState?.['filter-product']);
+    const prodLabel = formatSetLabel(window.multiSelectState?.['filter-product'], id => getProductName(id));
     const regLabel = formatSetLabel(window.multiSelectState?.['filter-region']);
     const priceLabel = formatSetLabel(window.multiSelectState?.['filter-price']);
 
@@ -494,6 +494,23 @@ function updateChartTitles(scope) {
 
 const D = DASHBOARD_DATA;
 const charts = {};
+const COMPANY_NAME = D.company?.name || 'VedaFresh Consumer Goods';
+const PRODUCT_NAME_MAP = {};
+(D.products || []).forEach(p => {
+    PRODUCT_NAME_MAP[p.Product_ID] = p.product_name || p.Product_ID;
+});
+
+function getProductName(pid, withSku = false) {
+    const name = PRODUCT_NAME_MAP[pid] || pid;
+    if (!withSku || name === pid) return name;
+    return `${pid} · ${name}`;
+}
+
+function getShortProductLabel(pid) {
+    const name = PRODUCT_NAME_MAP[pid] || pid;
+    if (name === pid) return pid;
+    return name.length > 22 ? `${name.slice(0, 20)}…` : name;
+}
 
 // ── Chart.js Global Config (Daxa Mint Theme) ────────────────────────
 
@@ -564,7 +581,7 @@ Chart.defaults.plugins.tooltip = {
             const activeProds = window.filteredProducts || D.products;
             if (activeProds.length < D.products.length) {
                 if (activeProds.length === 1) {
-                    return `🔍 Filter Scope: Product ${activeProds[0].Product_ID} (${activeProds[0].category})`;
+                    return `🔍 Filter Scope: ${getProductName(activeProds[0].Product_ID, true)} (${activeProds[0].category})`;
                 }
                 return `🔍 Filter Scope: ${activeProds.length} Products Selected`;
             }
@@ -1105,7 +1122,7 @@ function getFilteredDatasetScope() {
     let catSales = [];
 
     if (uniqueCats.length === 1 || prods.length <= 5) {
-        catLabels = prods.map(p => p.Product_ID);
+        catLabels = prods.map(p => getProductName(p.Product_ID));
         catSales = prods.map(p => Math.round(p.total_sales * scaleOther));
     } else {
         catLabels = uniqueCats;
@@ -1126,7 +1143,7 @@ function getFilteredDatasetScope() {
     let priceRevenue = [];
 
     if (activePrices) {
-        priceLabels = prods.map(p => p.Product_ID);
+        priceLabels = prods.map(p => getProductName(p.Product_ID));
         priceRevenue = prods.map(p => Math.round(p.total_revenue * scaleOther));
         priceAvgSales = prods.map(p => Number(((p.total_sales / 24) * scaleOther).toFixed(2)));
     } else {
@@ -1460,11 +1477,11 @@ function renderSales() {
     const uniqueCats = [...new Set(prods.map(p => p.category))];
     const isProdDrill = uniqueCats.length === 1 || prods.length <= 5;
     const catBefore = scope.categories.labels.map(lbl => {
-        const subset = isProdDrill ? prods.filter(p => p.Product_ID === lbl) : prods.filter(p => p.category === lbl);
+        const subset = isProdDrill ? prods.filter(p => getProductName(p.Product_ID) === lbl || p.Product_ID === lbl) : prods.filter(p => p.category === lbl);
         return Math.round(subset.reduce((sum, p) => sum + ((p.sales_before || 0) * scope.scaleOther), 0));
     });
     const catAfter = scope.categories.labels.map(lbl => {
-        const subset = isProdDrill ? prods.filter(p => p.Product_ID === lbl) : prods.filter(p => p.category === lbl);
+        const subset = isProdDrill ? prods.filter(p => getProductName(p.Product_ID) === lbl || p.Product_ID === lbl) : prods.filter(p => p.category === lbl);
         return Math.round(subset.reduce((sum, p) => sum + ((p.sales_after || 0) * scope.scaleOther), 0));
     });
     createChart('chart-sales-cat-ba', ctx2, {
@@ -1555,9 +1572,9 @@ function renderProducts() {
         const launchedCount = prods.filter(p => p.is_launched).length;
         prodGrid.innerHTML = '';
         prodGrid.appendChild(createKPI('Active Products', String(prods.length), null, 'blue', '', 'package', `${launchedCount} launched, ${existing.length} existing`));
-        prodGrid.appendChild(createKPI('Top Revenue Product', topProd ? topProd.Product_ID : 'N/A', null, 'teal', '', 'trophy', topProd ? `₹${fmt(topProd.total_revenue)} (${topProd.category})` : ''));
-        prodGrid.appendChild(createKPI('Fastest Growing', fastest ? fastest.Product_ID : 'N/A', fastest ? fastest.growth_pct : null, 'green', 'growth', 'trending-up', fastest ? null : 'No existing products'));
-        prodGrid.appendChild(createKPI('Most Cannibalized', worst ? worst.Product_ID : 'N/A', worst ? worst.growth_pct : null, 'red', 'growth', 'trending-down', worst ? null : 'No existing products'));
+        prodGrid.appendChild(createKPI('Top Revenue Product', topProd ? getShortProductLabel(topProd.Product_ID) : 'N/A', null, 'teal', '', 'trophy', topProd ? `${topProd.Product_ID} · ₹${fmt(topProd.total_revenue)}` : ''));
+        prodGrid.appendChild(createKPI('Fastest Growing', fastest ? getShortProductLabel(fastest.Product_ID) : 'N/A', fastest ? fastest.growth_pct : null, 'green', 'growth', 'trending-up', fastest ? null : 'No existing products'));
+        prodGrid.appendChild(createKPI('Most Cannibalized', worst ? getShortProductLabel(worst.Product_ID) : 'N/A', worst ? worst.growth_pct : null, 'red', 'growth', 'trending-down', worst ? null : 'No existing products'));
     }
 
     // Revenue bar
@@ -1565,7 +1582,7 @@ function renderProducts() {
     createChart('chart-prod-revenue', ctx1, {
         type: 'bar',
         data: {
-            labels: prods.map(p => p.Product_ID),
+            labels: prods.map(p => getProductName(p.Product_ID)),
             datasets: [
                 {
                     label: 'Existing Products',
@@ -1574,7 +1591,7 @@ function renderProducts() {
                     borderRadius: 4
                 },
                 {
-                    label: 'Newly Launched (P1-P5)',
+                    label: 'Newly Launched (P1–P5)',
                     data: prods.map(p => p.is_launched ? p.total_revenue : null),
                     backgroundColor: COLORS.red,
                     borderRadius: 4
@@ -1595,7 +1612,7 @@ function renderProducts() {
     createChart('chart-prod-growth', ctx2, {
         type: 'bar',
         data: {
-            labels: sorted.map(p => p.Product_ID),
+            labels: sorted.map(p => getProductName(p.Product_ID)),
             datasets: [{
                 label: 'Sales Growth %',
                 data: sorted.map(p => p.growth_pct),
@@ -1614,7 +1631,7 @@ function renderProducts() {
     const wrapper = document.getElementById('product-table-wrapper');
     let html = `<table class="data-table">
         <thead><tr>
-            <th>Product</th><th>Category</th><th>Group</th><th>Type</th>
+            <th>SKU</th><th>Product</th><th>Category</th><th>Group</th><th>Type</th>
             <th>Total Sales</th><th>Total Revenue</th><th>Avg Price</th>
             <th>Avg Rating</th><th>Growth %</th>
         </tr></thead><tbody>`;
@@ -1622,7 +1639,8 @@ function renderProducts() {
         const badge = p.is_launched ? '<span class="badge launched">Launched</span>' : '<span class="badge existing">Existing</span>';
         const growthClass = p.growth_pct < -5 ? 'negative' : p.growth_pct > 5 ? 'positive' : '';
         html += `<tr>
-            <td><strong>${p.Product_ID}</strong></td>
+            <td><span class="mono-id">${p.Product_ID}</span></td>
+            <td><strong>${getProductName(p.Product_ID)}</strong></td>
             <td>${p.category}</td><td>${p.group}</td><td>${badge}</td>
             <td>${fmtFull(p.total_sales)}</td><td>₹${fmt(p.total_revenue)}</td>
             <td>₹${p.avg_price.toFixed(0)}</td><td>${p.avg_rating.toFixed(1)}</td>
@@ -1671,8 +1689,8 @@ function renderCannibalization() {
     if (grid) {
         grid.innerHTML = '';
         grid.appendChild(createKPI('Cannibalization Rate', dynCannRate.toFixed(1) + '%', null, 'red', '', 'git-compare', isUnfiltered ? 'Portfolio Impact' : 'Filtered Scope Impact'));
-        grid.appendChild(createKPI('P6 Sales Lost', fmtFull(p6LossVal) + ' units', null, 'amber', '', 'trending-down', 'Impact on P6 Baseline'));
-        grid.appendChild(createKPI('P4+P5 Sales Gained', fmtFull(p4p5GainVal) + ' units', null, 'teal', '', 'trending-up', 'New Line Gain'));
+        grid.appendChild(createKPI('Cold Brew (P6) Lost', fmtFull(p6LossVal) + ' units', null, 'amber', '', 'trending-down', 'Classic Cold Brew Bottle'));
+        grid.appendChild(createKPI('RTD Launches Gained', fmtFull(p4p5GainVal) + ' units', null, 'teal', '', 'trending-up', 'Mango Lassi + Café Shake'));
         grid.appendChild(createKPI('Customer Switching', switchRateVal.toFixed(1) + '%', null, 'purple', '', 'refresh-cw', 'Switching Ratio'));
     }
 
@@ -1691,9 +1709,9 @@ function renderCannibalization() {
         data: {
             labels: p6Filt.months,
             datasets: [
-                { label: 'P6 (Cannibalized)', data: hasP6 ? p6Filt.data.map(v => Math.round(v * scope.scaleOther)) : p6Filt.data.map(() => 0), borderColor: COLORS.red, backgroundColor: COLORS.redBg, fill: true, tension: 0.3, borderWidth: 3 },
-                { label: 'P4 (Launched)', data: hasP4 ? padData(p4Filt.months, p4Filt.data.map(v => Math.round(v * scope.scaleOther)), p6Filt.months) : p6Filt.months.map(() => 0), borderColor: COLORS.blue, tension: 0.3, borderWidth: 2 },
-                { label: 'P5 (Launched)', data: hasP5 ? padData(p5Filt.months, p5Filt.data.map(v => Math.round(v * scope.scaleOther)), p6Filt.months) : p6Filt.months.map(() => 0), borderColor: COLORS.green, tension: 0.3, borderWidth: 2 }
+                { label: `${getProductName('P6')} (Legacy)`, data: hasP6 ? p6Filt.data.map(v => Math.round(v * scope.scaleOther)) : p6Filt.data.map(() => 0), borderColor: COLORS.red, backgroundColor: COLORS.redBg, fill: true, tension: 0.3, borderWidth: 3 },
+                { label: `${getProductName('P4')} (New)`, data: hasP4 ? padData(p4Filt.months, p4Filt.data.map(v => Math.round(v * scope.scaleOther)), p6Filt.months) : p6Filt.months.map(() => 0), borderColor: COLORS.blue, tension: 0.3, borderWidth: 2 },
+                { label: `${getProductName('P5')} (New)`, data: hasP5 ? padData(p5Filt.months, p5Filt.data.map(v => Math.round(v * scope.scaleOther)), p6Filt.months) : p6Filt.months.map(() => 0), borderColor: COLORS.green, tension: 0.3, borderWidth: 2 }
             ]
         },
         options: { responsive: true, scales: { y: { title: { display: true, text: 'Total Sales' } } } }
@@ -1705,7 +1723,7 @@ function renderCannibalization() {
     createChart('chart-cann-migration', ctx2, {
         type: 'doughnut',
         data: {
-            labels: ['Switched to P4/P5', 'Stayed with P6', 'Lost'],
+            labels: ['Switched to Lassi / Shake', 'Stayed with Cold Brew', 'Lost'],
             datasets: [{
                 data: hasP6 ? [Math.round(m.switched * scope.scaleOther), Math.round(m.stayed * scope.scaleOther), Math.round(m.lost * scope.scaleOther)] : [0, 0, 0],
                 backgroundColor: [COLORS.red, COLORS.green, COLORS.amber],
@@ -1742,7 +1760,7 @@ function renderCannibalization() {
     createChart('chart-cann-change', ctx3, {
         type: 'bar',
         data: {
-            labels: sorted.map(p => p.Product_ID),
+            labels: sorted.map(p => getProductName(p.Product_ID)),
             datasets: [{
                 label: 'Sales Change %',
                 data: sorted.map(p => p.growth_pct),
@@ -1769,7 +1787,8 @@ function renderCannibalization() {
         hHtml += '</tr></thead><tbody>';
 
         rows.forEach(r => {
-            hHtml += `<tr><th class="row-head">${r.product}</th>`;
+            const pLabel = getProductName(r.product, true);
+            hHtml += `<tr><th class="row-head" title="${pLabel}">${getShortProductLabel(r.product)}</th>`;
             monthIndices.forEach(idx => {
                 const v = r.pct_change[idx];
                 let bg, fg;
@@ -1864,7 +1883,7 @@ function renderCustomers() {
     createChart('chart-cust-switching', ctx2, {
         type: 'pie',
         data: {
-            labels: ['Switched to New Products', 'Stayed with P6', 'Churned'],
+            labels: ['Switched to New RTD Drinks', 'Stayed with Cold Brew (P6)', 'Churned'],
             datasets: [{
                 data: isUnfiltered ? [m.switched, m.stayed, m.lost] : [Math.round(m.switched * custScale), Math.round(m.stayed * custScale), Math.round(m.lost * custScale)],
                 backgroundColor: [COLORS.red, COLORS.green, COLORS.amber],
@@ -1932,7 +1951,7 @@ function renderPricing() {
     createChart('chart-price-product', ctx1, {
         type: 'bar',
         data: {
-            labels: prods.map(p => p.Product_ID),
+            labels: prods.map(p => getProductName(p.Product_ID)),
             datasets: [
                 {
                     label: 'Existing Products',
@@ -1941,7 +1960,7 @@ function renderPricing() {
                     borderRadius: 4
                 },
                 {
-                    label: 'Newly Launched (P1-P5)',
+                    label: 'Newly Launched (P1–P5)',
                     data: prods.map(p => p.is_launched ? p.avg_price : null),
                     backgroundColor: COLORS.red,
                     borderRadius: 4
@@ -2041,14 +2060,14 @@ function renderMarketing() {
         mGrid.appendChild(createKPI('Total Marketing Spend', `₹${fmt(totSpend)}`, null, 'blue', '', 'wallet', 'Campaign investment'));
         mGrid.appendChild(createKPI('Portfolio ROI', `${portRoi.toFixed(2)}x`, null, 'teal', '', 'target', 'Revenue per ₹1 spend'));
         mGrid.appendChild(createKPI('Launched Line ROI', lRoi ? `${lRoi.toFixed(2)}x` : 'N/A', null, 'amber', '', 'rocket', `${launched.length} new products`));
-        mGrid.appendChild(createKPI('Top ROI Product', topMkt ? topMkt.product : 'N/A', null, 'purple', '', 'award', topMkt ? `${topMkt.roi.toFixed(2)}x efficiency` : ''));
+        mGrid.appendChild(createKPI('Top ROI Product', topMkt ? getShortProductLabel(topMkt.product) : 'N/A', null, 'purple', '', 'award', topMkt ? `${topMkt.product} · ${topMkt.roi.toFixed(2)}x ROI` : ''));
     }
 
     const ctx = getCtx('chart-mkt-roi');
     createChart('chart-mkt-roi', ctx, {
         type: 'bar',
         data: {
-            labels: mkt.map(m => m.product),
+            labels: mkt.map(m => getProductName(m.product)),
             datasets: [
                 {
                     label: 'Existing Products',
@@ -2057,7 +2076,7 @@ function renderMarketing() {
                     borderRadius: 4
                 },
                 {
-                    label: 'Newly Launched (P1-P5)',
+                    label: 'Newly Launched (P1–P5)',
                     data: mkt.map(m => m.is_launched ? m.roi : null),
                     backgroundColor: COLORS.red,
                     borderRadius: 4
@@ -2077,7 +2096,7 @@ function renderMarketing() {
         createChart('chart-mkt-spend-rev', ctx2, {
             type: 'bar',
             data: {
-                labels: sortedP.map(p => p.Product_ID),
+                labels: sortedP.map(p => getProductName(p.Product_ID)),
                 datasets: [
                     { label: 'Marketing Spend', data: sortedP.map(p => Math.round((p.mkt_spend || 0) * scope.scaleOther)), backgroundColor: COLORS.amber, borderRadius: 3 },
                     { label: 'Total Revenue', data: sortedP.map(p => Math.round((p.total_revenue || 0) * scope.scaleOther)), backgroundColor: COLORS.teal, borderRadius: 3 }
@@ -2135,7 +2154,7 @@ function renderInventory() {
         iGrid.innerHTML = '';
         iGrid.appendChild(createKPI('Stock Availability', `${avgAvail.toFixed(1)}%`, null, 'green', '', 'boxes', isFiltered ? 'Filtered scope rate' : 'Portfolio in-stock rate'));
         iGrid.appendChild(createKPI('Out-of-Stock Events', fmtFull(totOos), null, 'red', '', 'alert-triangle', 'Total stockout records'));
-        iGrid.appendChild(createKPI('Highest OOS Product', worstProd ? worstProd.Product_ID : 'N/A', null, 'amber', '', 'package', worstProd ? `${fmtFull(worstProd.oos_count || 0)} OOS records` : ''));
+        iGrid.appendChild(createKPI('Highest OOS Product', worstProd ? getShortProductLabel(worstProd.Product_ID) : 'N/A', null, 'amber', '', 'package', worstProd ? `${worstProd.Product_ID} · ${fmtFull(worstProd.oos_count || 0)} OOS` : ''));
         iGrid.appendChild(createKPI('Post-Launch Avail.', `${postAvail.toFixed(1)}%`, null, 'blue', '', 'activity', 'Jun–Dec 2024 average'));
     }
 
@@ -2166,7 +2185,7 @@ function renderInventory() {
     createChart('chart-inv-oos', ctx2, {
         type: 'bar',
         data: {
-            labels: oos.map(o => o.product),
+            labels: oos.map(o => getProductName(o.product)),
             datasets: [{
                 label: 'OOS Records',
                 data: oos.map(o => o.oos_count),
@@ -2469,10 +2488,11 @@ function renderSlicerPopover(id) {
 
     availableOptions.forEach(opt => {
         const isChecked = !isAll && activeSet.has(opt);
+        const displayOpt = id === 'filter-product' ? getProductName(opt, true) : opt;
         popoverHTML += `
             <label class="slicer-option-item">
                 <input type="checkbox" value="${opt}" ${isChecked ? 'checked' : ''} />
-                <span>${opt}</span>
+                <span>${displayOpt}</span>
             </label>
         `;
     });
@@ -2497,12 +2517,13 @@ function renderSlicerPopover(id) {
     } else {
         const arr = Array.from(activeSet);
         selectEl.value = arr[0];
+        const fmtOpt = v => (id === 'filter-product' ? getProductName(v) : v);
         if (arr.length === 1) {
-            trigger.textContent = arr[0];
+            trigger.textContent = fmtOpt(arr[0]);
         } else if (arr.length === 2) {
-            trigger.textContent = `${arr[0]}, ${arr[1]}`;
+            trigger.textContent = `${fmtOpt(arr[0])}, ${fmtOpt(arr[1])}`;
         } else {
-            trigger.textContent = `${arr[0]}, ${arr[1]} (+${arr.length - 2})`;
+            trigger.textContent = `${fmtOpt(arr[0])}, ${fmtOpt(arr[1])} (+${arr.length - 2})`;
         }
     }
 
@@ -2626,7 +2647,7 @@ function applyPreset(preset) {
     } else if (preset === 'high-value') {
         window.multiSelectState['filter-segment'] = new Set(['High Value']);
     } else if (preset === 'g1-g2') {
-        window.multiSelectState['filter-group'] = new Set(['G1']);
+        window.multiSelectState['filter-group'] = new Set(['RTD Chilled Drinks', 'Cultured Dairy & Curd']);
     } else if (preset === 'ytd2024') {
         window.multiSelectState['filter-date'] = new Set(['2024']);
     }
@@ -2709,7 +2730,7 @@ function updateActiveFilterBadge() {
     Object.entries(state).forEach(([id, setObj]) => {
         if (setObj && !setObj.has('All') && setObj.size > 0) {
             activeCount++;
-            const valArr = Array.from(setObj);
+            const valArr = Array.from(setObj).map(v => (id === 'filter-product' ? getProductName(v, true) : v));
             const displayVal = valArr.length <= 2 ? valArr.join(', ') : `${valArr[0]} +${valArr.length - 1}`;
             chips.push({ id, label: labelsMap[id] || id, value: displayVal });
         }
@@ -3027,17 +3048,18 @@ async function queryOpenRouterAI(userMessage, prods) {
     const p6Growth = p6 ? p6.growth_pct : -38.62;
 
     const datasetContext = `
+Company: ${COMPANY_NAME} (FMCG Consumer Portfolio)
 Active Dataset Scope:
-- Products: ${prods.length} of 25 products.
+- Products: ${prods.length} of 25 products across 9 relationship groups.
 - Total Sales Volume: ${Math.round(totalSales)} units.
 - Total Revenue: ₹${totalRev.toLocaleString('en-IN')}.
-- Launched Products (P1-P5): ${launchedCount} products.
+- Newly Launched Products (June 2024): Bio-Enzyme Laundry Pods (P1), Greek High-Protein Dahi (P2), Charcoal Mint 2-in-1 Wash (P3), Probiotic Mango Lassi (P4), Chilled Café Milkshake (P5) — ${launchedCount} in scope.
 - Existing Products: ${existingCount} products.
-- P6 Sales Growth %: ${p6Growth}%.
+- Classic Cold Brew Bottle (P6) Sales Growth %: ${p6Growth}%.
 - Overall Cannibalization Rate: 18.3%.
 `;
 
-    const systemPrompt = `You are the P105 Executive Product Cannibalization & Market Shift AI Analyst. 
+    const systemPrompt = `You are the ${COMPANY_NAME} Executive Product Cannibalization & Market Shift AI Analyst. 
 Answer the user request concisely and accurately using the live dataset scope provided. Return response in clean GitHub markdown format.
 Dataset Context:
 ${datasetContext}`;
@@ -3142,7 +3164,7 @@ function generateAINarrative(prods) {
     }
 
     if (p6Drop !== null && p6Drop < 0) {
-        narrative += `• <strong>Cannibalization Alert:</strong> Legacy product <strong>P6</strong> experienced a <strong>${Math.abs(p6Drop).toFixed(1)}% sales volume drop</strong> after June 2024 due to customer migration towards new line variants P4 & P5.<br/>`;
+        narrative += `• <strong>Cannibalization Alert:</strong> Legacy beverage <strong>Classic Cold Brew Bottle (P6)</strong> experienced a <strong>${Math.abs(p6Drop).toFixed(1)}% sales volume drop</strong> after June 2024 due to customer migration toward new RTD launches Probiotic Mango Lassi (P4) &amp; Chilled Café Milkshake (P5).<br/>`;
     }
 
     const catTotals = {};
@@ -3161,15 +3183,15 @@ function processAIQuery(query) {
     const q = query.toLowerCase();
     const prods = window.filteredProducts || D.products;
     
-    if (q.includes('p6') || q.includes('cannibaliz')) {
-        return `📉 <strong>P6 Cannibalization Analysis:</strong><br/>Following the June 2024 launch of P4 and P5, Product P6 lost 7,533 sales units (-38.6% drop). 230 customer accounts switched directly to P4/P5, while 114 stayed with P6 and 1,202 churned. Overall portfolio cannibalization rate stands at 18.3%.`;
+    if (q.includes('p6') || q.includes('cold brew') || q.includes('cannibaliz')) {
+        return `📉 <strong>Classic Cold Brew Bottle (P6) Cannibalization Analysis:</strong><br/>Following the June 2024 launch of Probiotic Mango Lassi (P4) and Chilled Café Milkshake (P5) in RTD Chilled Drinks, Classic Cold Brew Bottle (P6) lost 7,533 sales units (-38.6% drop). 230 customer accounts switched directly to P4/P5, while 114 stayed with P6 and 1,202 churned. Overall portfolio cannibalization rate stands at 18.3%.`;
     }
     
     if (q.includes('launch') || q.includes('p1') || q.includes('new')) {
         const launched = D.products.filter(p => p.is_launched);
         const totalSales = launched.reduce((s, p) => s + p.total_sales, 0);
         const totalRev = launched.reduce((s, p) => s + p.total_revenue, 0);
-        return `🚀 <strong>Newly Launched Products (P1–P5) Overview:</strong><br/>Launched in June 2024 across Household (P1), Dairy (P2, P4, P5), and Personal Care (P3). Combined sales total <strong>${fmtFull(totalSales)} units</strong> (₹${fmt(totalRev)} revenue), successfully expanding net portfolio market share by +14.9%.`;
+        return `🚀 <strong>${COMPANY_NAME} Newly Launched Lines (P1–P5) Overview:</strong><br/>Launched in June 2024 across Laundry Care (Bio-Enzyme Laundry Pods · P1), Cultured Dairy &amp; RTD Chilled Drinks (Greek High-Protein Dahi · P2, Probiotic Mango Lassi · P4, Chilled Café Milkshake · P5), and Bath &amp; Skin Cleansers (Charcoal Mint 2-in-1 Wash · P3). Combined sales total <strong>${fmtFull(totalSales)} units</strong> (₹${fmt(totalRev)} revenue).`;
     }
 
     if (q.includes('category') || q.includes('top') || q.includes('highest')) {
@@ -3177,7 +3199,7 @@ function processAIQuery(query) {
     }
 
     if (q.includes('recommend') || q.includes('strategy') || q.includes('action')) {
-        return `🎯 <strong>AI Strategic Recommendations:</strong><br/>1. <strong>Reposition P6:</strong> Re-align P6 pricing (₹60.13) to target budget segment and reduce direct competition with P4/P5.<br/>2. <strong>Capitalize on P1/P3 Growth:</strong> Increase marketing allocation for High-ROI lines P1 (2.63x) and P20 (2.72x).<br/>3. <strong>OOS Mitigation:</strong> Resolve stockouts on P12 and P13 (250+ OOS events) to capture ~₹1.2M unfulfilled demand.`;
+        return `🎯 <strong>AI Strategic Recommendations:</strong><br/>1. <strong>Reposition Classic Cold Brew (P6):</strong> Narrow its ₹60.13 price gap against Probiotic Mango Lassi (P4) and Chilled Café Milkshake (P5) via ₹49–₹52 bundles.<br/>2. <strong>Scale High-ROI Lines:</strong> Increase allocation for Bio-Enzyme Laundry Pods (P1, 2.63x ROI) and Pine Fresh Floor Cleaner (P20, 2.72x ROI).<br/>3. <strong>OOS Mitigation:</strong> Resolve stockouts on Argan Silk Daily Shampoo (P12) and Farm Fresh Toned Milk (P13) to capture ~₹1.2M unfulfilled demand.`;
     }
 
     const narrative = generateAINarrative(prods);

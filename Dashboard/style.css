@@ -7766,6 +7766,7 @@ body.dark-theme .slicer-box.is-active .slicer-badge {
     border: 1px solid var(--dm-outline-hairline) !important;
     border-radius: 12px !important;
     box-shadow: var(--dm-shadow-hover) !important;
+    width: 265px !important;
 }
 
 .slicer-option-item {
