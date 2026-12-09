@@ -641,21 +641,16 @@ function createKPI(label, value, change, color, changeLabel, iconName = 'shoppin
     let targetIcon = iconName;
     if (label.toLowerCase().includes('sales')) targetIcon = 'shopping-cart';
 
-    const sparklineSVG = generateSparklineSVG(label, changeClass, color);
-
     card.innerHTML = `
         <div class="kpi-left-icon-box ${color || 'blue'}">
             <i data-lucide="${targetIcon}"></i>
         </div>
         <div class="kpi-right-content-col">
-            <div class="kpi-title-text" title="${label}">${label}</div>
-            <div class="kpi-value-text">${value}</div>
-            <div class="kpi-footer-flex">
-                <span class="kpi-growth-text ${changeClass}">${changeText}</span>
-                <div class="kpi-sparkline-box">
-                    ${sparklineSVG}
-                </div>
+            <div class="kpi-top-row">
+                <div class="kpi-title-text" title="${label}">${label}</div>
+                <span class="kpi-growth-text ${changeClass}" title="${changeText}">${changeText}</span>
             </div>
+            <div class="kpi-value-text">${value}</div>
         </div>
     `;
 
