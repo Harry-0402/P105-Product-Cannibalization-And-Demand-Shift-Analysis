@@ -9149,11 +9149,34 @@ body.dark-theme .doc-viewer-note {
 
     .sidebar-header {
         padding: 0 0 10px 0 !important;
-        margin-bottom: 6px !important;
+        margin-bottom: 8px !important;
     }
 
     .sidebar-header-top {
-        margin-bottom: 2px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .sidebar-brand-box {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .sidebar-badge-pill {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        line-height: 1 !important;
+    }
+
+    .sidebar-title {
+        line-height: 1.1 !important;
+        margin: 0 !important;
     }
 
     .logo-sub {
@@ -9162,7 +9185,7 @@ body.dark-theme .doc-viewer-note {
     }
 
     .nav-section-label {
-        margin: 2px 0 6px 10px !important;
+        margin: 2px 0 6px 12px !important;
         font-size: 9px !important;
     }
 
@@ -9172,17 +9195,32 @@ body.dark-theme .doc-viewer-note {
         flex-grow: 1 !important;
     }
 
-    .nav-link {
-        padding: 7px 12px !important;
-        min-height: 34px !important;
+    .sidebar .nav-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 12px !important;
         font-size: 13px !important;
         gap: 10px !important;
+        line-height: 1 !important;
     }
 
-    .nav-link svg,
-    .nav-link i {
-        width: 16px !important;
-        height: 16px !important;
+    .sidebar .nav-link svg,
+    .sidebar .nav-link i {
+        width: 17px !important;
+        height: 17px !important;
+        display: block !important;
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+    }
+
+    .sidebar .nav-text {
+        display: inline-flex !important;
+        align-items: center !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
     }
 
     .sidebar-footer {
@@ -9191,11 +9229,26 @@ body.dark-theme .doc-viewer-note {
         gap: 8px !important;
     }
 
+    #themeToggle {
+        display: none !important;
+    }
+
     .sidebar-action-dock {
         display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         flex-direction: row !important;
         gap: 8px !important;
+    }
+
+    .mobile-brand-group {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .mobile-page-title {
+        line-height: 1.1 !important;
+        margin: 0 !important;
     }
 
     .dock-btn,
