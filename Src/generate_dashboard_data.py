@@ -35,7 +35,7 @@ data = {
         'name': 'VedaFresh Consumer Goods',
         'short_code': 'VF',
         'tagline': 'Product Cannibalization & Demand Shift Analysis',
-        'industry': 'FMCG & Everyday Consumer Staples',
+        'industry': 'Everyday Food, Beverage & Home Goods',
     }
 }
 

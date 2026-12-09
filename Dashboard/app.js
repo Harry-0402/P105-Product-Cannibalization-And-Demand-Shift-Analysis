@@ -1230,10 +1230,10 @@ function renderExecutive() {
     if (cpName && D.company) cpName.textContent = D.company.name;
     if (cpMono && D.company) cpMono.textContent = D.company.short_code;
     if (cpInd && D.company) cpInd.textContent = D.company.industry;
-    if (cpSku) cpSku.textContent = `${prods.length} SKUs`;
+    if (cpSku) cpSku.textContent = `${prods.length} ${prods.length === 1 ? 'Product' : 'Products'}`;
     if (cpSkuSub) {
         const lCount = prods.filter(p => p.is_launched).length;
-        cpSkuSub.textContent = `${lCount} New • ${prods.length - lCount} Legacy`;
+        cpSkuSub.textContent = `${lCount} New • ${prods.length - lCount} Existing`;
     }
     if (cpMix) {
         const catCnt = new Set(prods.map(p => p.category)).size;
@@ -1241,7 +1241,7 @@ function renderExecutive() {
     }
     if (cpMixSub) {
         const grpCnt = new Set(prods.map(p => p.group)).size;
-        cpMixSub.textContent = `${grpCnt} Relationship ${grpCnt === 1 ? 'Group' : 'Groups'}`;
+        cpMixSub.textContent = `${grpCnt} Product ${grpCnt === 1 ? 'Group' : 'Groups'}`;
     }
     if (cpReg && cpRegSub) {
         const regs = scope.activeRegions || (D.regions || []).map(r => r.Region);
