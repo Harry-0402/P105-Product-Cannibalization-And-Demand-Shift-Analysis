@@ -7537,49 +7537,83 @@ body.dark-theme .nav-link.active i {
     color: #003914 !important;
 }
 
-/* Sidebar Footer & Expanding Action Dock */
+/* Sidebar Footer & Side-by-Side Icon Action Dock */
 .sidebar-footer {
     border-top: 1px solid var(--dm-outline-hairline) !important;
+    padding-top: 12px !important;
+    margin-top: auto !important;
+    gap: 8px !important;
+}
+
+.sidebar-action-dock {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
 }
 
 .dock-btn,
-a.dock-btn {
+a.dock-btn,
+.dock-btn.is-expanded,
+a.dock-btn.is-expanded {
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
     border-radius: 9999px !important;
     background: var(--dm-surface-low) !important;
     border: 1px solid var(--dm-outline-hairline) !important;
     color: var(--dm-on-surface-variant) !important;
+    box-shadow: none !important;
 }
 
-.dock-btn.is-expanded {
-    background: var(--dm-surface-card) !important;
+.dock-btn .dock-label {
+    display: none !important;
+}
+
+.dock-btn svg,
+.dock-btn i {
+    width: 16px !important;
+    height: 16px !important;
+    stroke-width: 1.9px !important;
+    display: block !important;
+}
+
+.dock-btn:hover {
+    background: var(--dm-surface-container) !important;
     border-color: var(--dm-outline-variant) !important;
-    color: var(--dm-on-surface) !important;
-    box-shadow: 0 2px 8px rgba(23, 28, 33, 0.05) !important;
-}
-
-.dock-btn:hover,
-.dock-btn.is-active-page {
-    border-color: var(--dm-secondary) !important;
     color: var(--dm-secondary) !important;
 }
 
+.dock-btn.is-active-page {
+    background: var(--dm-primary) !important;
+    border-color: var(--dm-primary) !important;
+    color: var(--mint-accent) !important;
+}
+
 body.dark-theme .dock-btn,
-body.dark-theme a.dock-btn {
+body.dark-theme a.dock-btn,
+body.dark-theme .dock-btn.is-expanded,
+body.dark-theme a.dock-btn.is-expanded {
     background: #1B2025 !important;
     border-color: rgba(68, 72, 68, 0.5) !important;
     color: #C5C7C3 !important;
 }
 
-body.dark-theme .dock-btn.is-expanded {
+body.dark-theme .dock-btn:hover {
     background: #252B30 !important;
     border-color: #444844 !important;
-    color: #DEE3E9 !important;
+    color: #6BF187 !important;
 }
 
-body.dark-theme .dock-btn:hover,
 body.dark-theme .dock-btn.is-active-page {
-    border-color: #6BF187 !important;
-    color: #6BF187 !important;
+    background: #C7C6C4 !important;
+    border-color: #C7C6C4 !important;
+    color: #003914 !important;
 }
 
 /* ── Filter Control Hub & Slicers ────────────────────────────────────────── */
@@ -8950,6 +8984,79 @@ body.dark-theme .doc-viewer-note {
 /* ── Mobile Navigation & Responsive Overrides ────────────────────────────── */
 
 @media (max-width: 900px) {
+    .sidebar {
+        padding: 14px 12px 12px !important;
+        overflow-y: hidden !important;
+        justify-content: space-between !important;
+    }
+
+    .sidebar-header {
+        padding: 0 0 10px 0 !important;
+        margin-bottom: 6px !important;
+    }
+
+    .sidebar-header-top {
+        margin-bottom: 2px !important;
+    }
+
+    .logo-sub {
+        font-size: 10.5px !important;
+        line-height: 1.25 !important;
+    }
+
+    .nav-section-label {
+        margin: 2px 0 6px 10px !important;
+        font-size: 9px !important;
+    }
+
+    .nav-links {
+        gap: 2px !important;
+        overflow-y: visible !important;
+        flex-grow: 1 !important;
+    }
+
+    .nav-link {
+        padding: 7px 12px !important;
+        min-height: 34px !important;
+        font-size: 13px !important;
+        gap: 10px !important;
+    }
+
+    .nav-link svg,
+    .nav-link i {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .sidebar-footer {
+        padding-top: 10px !important;
+        margin-top: 8px !important;
+        gap: 8px !important;
+    }
+
+    .sidebar-action-dock {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+    }
+
+    .dock-btn,
+    a.dock-btn,
+    .dock-btn.is-expanded,
+    a.dock-btn.is-expanded {
+        flex: none !important;
+        width: 100% !important;
+        height: 38px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        justify-content: center !important;
+    }
+
+    .dock-btn .dock-label {
+        display: none !important;
+    }
+
     .mobile-top-bar {
         background: rgba(255, 255, 255, 0.92) !important;
         border-bottom-color: var(--dm-outline-hairline) !important;

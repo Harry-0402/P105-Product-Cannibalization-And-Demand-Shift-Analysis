@@ -3029,17 +3029,16 @@ function initTheme() {
     let isLight = document.body.classList.contains('light-theme');
 
     function syncThemeControls(lightMode) {
-        const textSpan = toggle.querySelector('.theme-text');
-        if (textSpan) textSpan.textContent = lightMode ? 'Dark Mode' : 'Light Mode';
         const iconName = lightMode ? 'moon' : 'sun';
-        const desktopIcon = toggle.querySelector('.theme-icon');
-        if (desktopIcon) desktopIcon.setAttribute('data-lucide', iconName);
+        const labelText = lightMode ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+        toggle.title = labelText;
+        toggle.setAttribute('aria-label', labelText);
+        toggle.innerHTML = `<i data-lucide="${iconName}" class="theme-icon"></i>`;
         const mobileBtn = document.getElementById('mobileThemeBtn');
         if (mobileBtn) {
-            const mIcon = mobileBtn.querySelector('i, svg');
-            if (mIcon) {
-                mobileBtn.innerHTML = `<i data-lucide="${iconName}"></i>`;
-            }
+            mobileBtn.title = labelText;
+            mobileBtn.setAttribute('aria-label', labelText);
+            mobileBtn.innerHTML = `<i data-lucide="${iconName}"></i>`;
         }
         if (window.lucide && window.lucide.createIcons) {
             window.lucide.createIcons();
@@ -3470,55 +3469,12 @@ function initDocModalListeners() {
 
 window.__activeDockBtnId = 'themeToggle';
 
-function setDockFocus(targetId) {
-    const dock = document.getElementById('sidebarActionDock');
-    if (!dock) return;
-    dock.querySelectorAll('.dock-btn').forEach(btn => {
-        btn.classList.toggle('is-expanded', btn.id === targetId);
-    });
+function setDockFocus() {
+    // Action dock displays 3 equal side-by-side icon buttons without text expansion
 }
 
 function initSidebarActionDock() {
-    const dock = document.getElementById('sidebarActionDock');
-    if (!dock) return;
-    const dockOrder = ['themeToggle', 'sidebarRepoBtn', 'sidebarCreatorBtn'];
-    let dockIdx = 0;
-    let dockPaused = false;
-
-    const btns = dock.querySelectorAll('.dock-btn');
-    btns.forEach(btn => {
-        btn.addEventListener('mouseenter', () => {
-            dockPaused = true;
-            setDockFocus(btn.id);
-        });
-        btn.addEventListener('focus', () => {
-            dockPaused = true;
-            setDockFocus(btn.id);
-        });
-        btn.addEventListener('click', () => {
-            window.__activeDockBtnId = btn.id;
-            const foundIdx = dockOrder.indexOf(btn.id);
-            if (foundIdx !== -1) dockIdx = foundIdx;
-            setDockFocus(btn.id);
-        });
-    });
-
-    dock.addEventListener('mouseleave', () => {
-        dockPaused = false;
-        setDockFocus(window.__activeDockBtnId || dockOrder[dockIdx]);
-    });
-    dock.addEventListener('focusout', () => {
-        dockPaused = false;
-    });
-
-    if (!window.__dockAutoTimer) {
-        window.__dockAutoTimer = setInterval(() => {
-            if (dockPaused) return;
-            dockIdx = (dockIdx + 1) % dockOrder.length;
-            window.__activeDockBtnId = dockOrder[dockIdx];
-            setDockFocus(dockOrder[dockIdx]);
-        }, 3200);
-    }
+    // Static 3-column icon-only action dock
 }
 
 function bootApp() {
