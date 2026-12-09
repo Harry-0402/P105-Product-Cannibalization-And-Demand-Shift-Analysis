@@ -381,6 +381,7 @@ function initMobileNavigation() {
         if (e.key === 'Escape') {
             closeMobileSidebar();
             document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
+            resetEmptySlicersToAll();
         }
     });
 
@@ -2451,6 +2452,18 @@ function getSlicerOptions(id) {
     return [];
 }
 
+window.multiSelectEmpty = window.multiSelectEmpty || {};
+
+function resetEmptySlicersToAll() {
+    Object.keys(window.multiSelectEmpty || {}).forEach(id => {
+        if (window.multiSelectEmpty[id] && (!window.multiSelectState[id] || window.multiSelectState[id].size === 0)) {
+            window.multiSelectEmpty[id] = false;
+            window.multiSelectState[id] = new Set(['All']);
+            renderSlicerPopover(id);
+        }
+    });
+}
+
 function renderSlicerPopover(id) {
     const selectEl = document.getElementById(id);
     if (!selectEl) return;
@@ -2476,7 +2489,12 @@ function renderSlicerPopover(id) {
 
     const availableOptions = getSlicerOptions(id);
     const activeSet = window.multiSelectState[id] || new Set(['All']);
-    const isAll = activeSet.has('All') || activeSet.size === 0;
+    const isEmpty = !!window.multiSelectEmpty[id] && activeSet.size === 0;
+    const isAll = !isEmpty && (
+        activeSet.has('All') ||
+        activeSet.size === 0 ||
+        (availableOptions.length > 0 && availableOptions.every(opt => activeSet.has(opt)))
+    );
 
     let popoverHTML = `
         <label class="slicer-option-item select-all">
@@ -2487,7 +2505,7 @@ function renderSlicerPopover(id) {
     `;
 
     availableOptions.forEach(opt => {
-        const isChecked = !isAll && activeSet.has(opt);
+        const isChecked = isAll || (!isEmpty && activeSet.has(opt));
         const displayOpt = id === 'filter-product' ? getProductName(opt, true) : opt;
         popoverHTML += `
             <label class="slicer-option-item">
@@ -2511,7 +2529,10 @@ function renderSlicerPopover(id) {
         'filter-region': 'All Regions'
     };
 
-    if (isAll) {
+    if (isEmpty) {
+        trigger.textContent = defaultLabels[id] || 'All';
+        selectEl.value = 'All';
+    } else if (isAll) {
         trigger.textContent = defaultLabels[id] || 'All';
         selectEl.value = 'All';
     } else {
@@ -2533,16 +2554,29 @@ function renderSlicerPopover(id) {
             e.stopPropagation();
             const val = chk.value;
             if (val === 'All') {
-                window.multiSelectState[id] = new Set(['All']);
+                if (chk.checked) {
+                    window.multiSelectEmpty[id] = false;
+                    window.multiSelectEmpty[id] = false;
+                    window.multiSelectState[id] = new Set(['All']);
+                } else {
+                    window.multiSelectEmpty[id] = true;
+                    window.multiSelectState[id] = new Set();
+                }
             } else {
-                window.multiSelectState[id].delete('All');
+                window.multiSelectEmpty[id] = false;
+                if (window.multiSelectState[id].has('All')) {
+                    window.multiSelectState[id] = new Set(availableOptions);
+                }
                 if (chk.checked) {
                     window.multiSelectState[id].add(val);
                 } else {
                     window.multiSelectState[id].delete(val);
                 }
-                if (window.multiSelectState[id].size === 0 || window.multiSelectState[id].size === availableOptions.length) {
+                if (availableOptions.length > 0 && availableOptions.every(opt => window.multiSelectState[id].has(opt))) {
+                    window.multiSelectEmpty[id] = false;
                     window.multiSelectState[id] = new Set(['All']);
+                } else if (window.multiSelectState[id].size === 0) {
+                    window.multiSelectEmpty[id] = true;
                 }
             }
 
@@ -2588,6 +2622,7 @@ function initSlicers() {
 
             const wasOpen = popover.classList.contains('open');
             document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
+            resetEmptySlicersToAll();
 
             if (!wasOpen) {
                 renderSlicerPopover(id);
@@ -2601,6 +2636,7 @@ function initSlicers() {
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.slicer-box')) {
             document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
+            resetEmptySlicersToAll();
         }
     });
 
@@ -2610,6 +2646,8 @@ function initSlicers() {
         if (btn) {
             btn.addEventListener('click', () => {
                 filterIds.forEach(id => {
+                    window.multiSelectEmpty[id] = false;
+                    window.multiSelectEmpty[id] = false;
                     window.multiSelectState[id] = new Set(['All']);
                     renderSlicerPopover(id);
                 });
@@ -2638,7 +2676,10 @@ function applyPreset(preset) {
         'filter-date', 'filter-category', 'filter-group', 'filter-product',
         'filter-status', 'filter-segment', 'filter-price', 'filter-region'
     ];
-    filterIds.forEach(id => window.multiSelectState[id] = new Set(['All']));
+    filterIds.forEach(id => {
+        window.multiSelectEmpty[id] = false;
+        window.multiSelectState[id] = new Set(['All']);
+    });
 
     if (preset === 'launched') {
         window.multiSelectState['filter-status'] = new Set(['Post-Launch']);
@@ -2686,6 +2727,7 @@ function updateSlicerCardIcons() {
                 crossBtn.onclick = (e) => {
                     e.preventDefault();
                     e.stopPropagation();
+                    window.multiSelectEmpty[id] = false;
                     window.multiSelectState[id] = new Set(['All']);
                     renderSlicerPopover(id);
                     if (['filter-category', 'filter-group', 'filter-status'].includes(id)) {
@@ -2763,6 +2805,7 @@ function updateActiveFilterBadge() {
                     const pill = btn.closest('.active-filter-pill');
                     const fId = pill?.dataset.filterId;
                     if (!fId) return;
+                    window.multiSelectEmpty[fId] = false;
                     window.multiSelectState[fId] = new Set(['All']);
                     renderSlicerPopover(fId);
                     if (['filter-category', 'filter-group', 'filter-status'].includes(fId)) {
