@@ -8026,7 +8026,6 @@ body.dark-theme .kpi-card.red .kpi-value-text {
 .kpi-footer-flex {
     display: none !important;
 }
-.kpi-growth-text.neutral  { color: var(--dm-outline) !important; }
 
 /* ── Chart Cards, Tables & Heatmaps ──────────────────────────────────────── */
 
@@ -8042,6 +8041,64 @@ body.dark-theme .kpi-card.red .kpi-value-text {
 
 .chart-card:hover {
     border-color: var(--dm-outline-variant) !important;
+}
+
+.chart-card-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px 16px !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 14px !important;
+}
+
+.chart-card-header h3 {
+    margin: 0 !important;
+}
+
+.chart-inline-legend {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 8px 16px !important;
+    margin-left: auto !important;
+}
+
+.chart-legend-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 2px 4px !important;
+    border-radius: 9999px !important;
+    cursor: pointer !important;
+    font-family: var(--font-body) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--dm-on-surface-variant) !important;
+    transition: opacity 120ms cubic-bezier(0.2, 0, 0, 1),
+                color 120ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+.chart-legend-item:hover {
+    color: var(--dm-on-surface) !important;
+}
+
+.chart-legend-item.is-hidden {
+    opacity: 0.42 !important;
+    text-decoration: line-through !important;
+}
+
+.chart-legend-dot {
+    width: 11px !important;
+    height: 11px !important;
+    border-radius: 50% !important;
+    border-width: 1.8px !important;
+    border-style: solid !important;
+    display: inline-block !important;
+    flex-shrink: 0 !important;
 }
 
 .chart-card h3,
@@ -8797,6 +8854,21 @@ body.dark-theme .doc-viewer-note {
     .kpi-value-text,
     .kpi-card.red .kpi-value-text {
         font-size: 17px !important;
+    }
+
+    .chart-card-header {
+        margin-bottom: 10px !important;
+        gap: 6px 12px !important;
+    }
+
+    .chart-inline-legend {
+        justify-content: flex-start !important;
+        margin-left: 0 !important;
+        gap: 6px 12px !important;
+    }
+
+    .chart-legend-item {
+        font-size: 11px !important;
     }
 
     .mobile-filter-toggle-btn {

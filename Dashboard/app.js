@@ -94,6 +94,86 @@ function applyResponsiveChartOptions(config) {
     return config;
 }
 
+function prepareInlineHeaderLegend(ctx, config) {
+    if (!config) return null;
+    const type = config.type;
+    if (type === 'doughnut' || type === 'pie') return null;
+
+    const opts = config.options = config.options || {};
+    const plugins = opts.plugins = opts.plugins || {};
+    const legendOpts = plugins.legend || {};
+    if (legendOpts.display === false || legendOpts.position === 'bottom') return null;
+
+    const canvas = ctx?.canvas || (typeof ctx === 'string' ? document.getElementById(ctx) : null);
+    const card = canvas?.closest?.('.chart-card');
+    if (!card) return null;
+
+    let header = card.querySelector('.chart-card-header');
+    if (!header) {
+        const heading = card.querySelector('h3');
+        if (!heading) return null;
+        header = document.createElement('div');
+        header.className = 'chart-card-header';
+        heading.parentNode.insertBefore(header, heading);
+        header.appendChild(heading);
+    }
+
+    let legendContainer = header.querySelector('.chart-inline-legend');
+    if (!legendContainer) {
+        legendContainer = document.createElement('div');
+        legendContainer.className = 'chart-inline-legend';
+        header.appendChild(legendContainer);
+    }
+
+    plugins.legend = { ...legendOpts, display: false };
+    return legendContainer;
+}
+
+function renderInlineHeaderLegend(chart, container) {
+    if (!chart || !container) return;
+    const datasets = chart.data?.datasets || [];
+    container.innerHTML = '';
+
+    datasets.forEach((ds, idx) => {
+        if (!ds || !ds.label) return;
+        const visible = typeof chart.isDatasetVisible === 'function' ? chart.isDatasetVisible(idx) : !ds.hidden;
+        const strokeColor = typeof ds.borderColor === 'string'
+            ? ds.borderColor
+            : (Array.isArray(ds.borderColor) && ds.borderColor.length ? ds.borderColor[0]
+                : (typeof ds.backgroundColor === 'string' ? ds.backgroundColor
+                    : (Array.isArray(ds.backgroundColor) && ds.backgroundColor.length ? ds.backgroundColor[0] : COLORS.blue)));
+        const fillColor = typeof ds.backgroundColor === 'string'
+            ? ds.backgroundColor
+            : (Array.isArray(ds.backgroundColor) && ds.backgroundColor.length ? ds.backgroundColor[0] : strokeColor);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chart-legend-item${visible ? '' : ' is-hidden'}`;
+        btn.setAttribute('aria-pressed', String(visible));
+
+        const dot = document.createElement('span');
+        dot.className = 'chart-legend-dot';
+        dot.style.backgroundColor = fillColor;
+        dot.style.borderColor = strokeColor;
+
+        const lbl = document.createElement('span');
+        lbl.className = 'chart-legend-label';
+        lbl.textContent = ds.label;
+
+        btn.appendChild(dot);
+        btn.appendChild(lbl);
+        btn.addEventListener('click', () => {
+            if (typeof chart.isDatasetVisible === 'function' && typeof chart.setDatasetVisibility === 'function') {
+                const nextVis = !chart.isDatasetVisible(idx);
+                chart.setDatasetVisibility(idx, nextVis);
+                chart.update();
+                renderInlineHeaderLegend(chart, container);
+            }
+        });
+        container.appendChild(btn);
+    });
+}
+
 function createChart(id, ctx, config) {
     if (!ctx) return null;
     if (typeof charts !== 'undefined' && charts[id]) {
@@ -111,7 +191,11 @@ function createChart(id, ctx, config) {
     }
     try {
         applyResponsiveChartOptions(config);
+        const inlineLegendContainer = prepareInlineHeaderLegend(ctx, config);
         const instance = new Chart(ctx, config);
+        if (inlineLegendContainer) {
+            renderInlineHeaderLegend(instance, inlineLegendContainer);
+        }
         if (typeof charts !== 'undefined') {
             charts[id] = instance;
         }
