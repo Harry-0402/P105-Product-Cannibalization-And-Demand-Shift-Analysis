@@ -8340,6 +8340,10 @@ body.dark-theme .company-watch-strip {
         gap: 16px !important;
         margin-bottom: 18px !important;
     }
+
+    .exec-trend-bento-row > .company-profile-card {
+        order: -1 !important;
+    }
 }
 
 /* Tables */
@@ -9017,38 +9021,37 @@ body.dark-theme .doc-viewer-note {
 }
 
 @media (max-width: 768px) {
+    .main-content {
+        padding-bottom: 24px !important;
+    }
+
     .mobile-bottom-nav {
-        background: rgba(255, 255, 255, 0.94) !important;
-        border-top-color: var(--dm-outline-hairline) !important;
-    }
-
-    body.dark-theme .mobile-bottom-nav {
-        background: rgba(23, 28, 33, 0.95) !important;
-        border-top-color: rgba(68, 72, 68, 0.5) !important;
-    }
-
-    .mobile-bottom-btn {
-        color: var(--dm-outline) !important;
-        border-radius: 9999px !important;
-    }
-
-    .mobile-bottom-btn.active {
-        background: var(--dm-primary) !important;
-        color: var(--dm-on-primary) !important;
-    }
-
-    .mobile-bottom-btn.active svg,
-    .mobile-bottom-btn.active i {
-        color: var(--mint-accent) !important;
-    }
-
-    body.dark-theme .mobile-bottom-btn.active svg,
-    body.dark-theme .mobile-bottom-btn.active i {
-        color: #003914 !important;
+        display: none !important;
     }
 }
 
 @media (max-width: 640px) {
+    .main-content {
+        padding: 12px 12px 24px !important;
+    }
+
+    .kpi-card {
+        display: grid !important;
+        grid-template-columns: 36px minmax(0, 1fr) !important;
+        grid-template-areas:
+            "icon title"
+            "value value"
+            "growth growth" !important;
+        align-items: center !important;
+        gap: 6px 10px !important;
+        padding: 12px 13px !important;
+    }
+
+    .kpi-right-content-col,
+    .kpi-top-row {
+        display: contents !important;
+    }
+
     .kpi-left-icon-box,
     .kpi-left-icon-box.blue,
     .kpi-left-icon-box.teal,
@@ -9058,6 +9061,7 @@ body.dark-theme .doc-viewer-note {
     .kpi-left-icon-box.purple,
     .kpi-left-icon-box.pink,
     .kpi-left-icon-box.red {
+        grid-area: icon !important;
         width: 36px !important;
         height: 36px !important;
         min-width: 36px !important;
@@ -9071,12 +9075,17 @@ body.dark-theme .doc-viewer-note {
         height: 18px !important;
     }
 
-    .kpi-top-row {
-        flex-wrap: wrap !important;
-        row-gap: 2px !important;
+    .kpi-title-text {
+        grid-area: title !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.25 !important;
+        font-size: 11.5px !important;
     }
 
     .kpi-growth-text {
+        grid-area: growth !important;
         font-size: 10.5px !important;
         white-space: normal !important;
         text-align: left !important;
@@ -9084,7 +9093,15 @@ body.dark-theme .doc-viewer-note {
     }
 
     .kpi-value-text,
+    .kpi-card.blue .kpi-value-text,
+    .kpi-card.teal .kpi-value-text,
+    .kpi-card.amber .kpi-value-text,
+    .kpi-card.cyan .kpi-value-text,
+    .kpi-card.purple .kpi-value-text,
+    .kpi-card.green .kpi-value-text,
+    .kpi-card.pink .kpi-value-text,
     .kpi-card.red .kpi-value-text {
+        grid-area: value !important;
         font-size: 17px !important;
     }
 

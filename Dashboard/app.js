@@ -300,16 +300,7 @@ function closeMobileSidebar() {
 }
 
 function syncMobileBottomNav(page) {
-    const nav = document.getElementById('mobileBottomNav');
-    if (!nav) return;
-    const primaryPages = new Set(['executive', 'sales', 'cannibalization', 'recommendations']);
-    const moreBtn = document.getElementById('mobileBottomMoreBtn');
-    nav.querySelectorAll('.mobile-bottom-btn[data-page]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.page === page);
-    });
-    if (moreBtn) {
-        moreBtn.classList.toggle('active', !primaryPages.has(page));
-    }
+    // Bottom navigation bar removed; sidebar drawer handles mobile navigation
 }
 
 function initMobileNavigation() {
@@ -321,8 +312,6 @@ function initMobileNavigation() {
     const filterToggle = document.getElementById('mobileFilterToggle');
     const topFilterBtn = document.getElementById('mobileTopFilterBtn');
     const filterHub = document.getElementById('filterControlHub');
-    const bottomNav = document.getElementById('mobileBottomNav');
-    const bottomMoreBtn = document.getElementById('mobileBottomMoreBtn');
 
     if (menuBtn) {
         menuBtn.addEventListener('click', () => {
@@ -359,21 +348,6 @@ function initMobileNavigation() {
             if (isOpen) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-        });
-    }
-
-    if (bottomNav) {
-        bottomNav.querySelectorAll('.mobile-bottom-btn[data-page]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const page = btn.dataset.page;
-                if (page) switchTab(page);
-            });
-        });
-    }
-
-    if (bottomMoreBtn) {
-        bottomMoreBtn.addEventListener('click', () => {
-            openMobileSidebar();
         });
     }
 
