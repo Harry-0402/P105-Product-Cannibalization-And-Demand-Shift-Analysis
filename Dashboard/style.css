@@ -8983,6 +8983,163 @@ body.dark-theme .doc-viewer-note {
 
 /* ── Mobile Navigation & Responsive Overrides ────────────────────────────── */
 
+/* ── Mobile Filter Pop-up Modal & Responsive Overrides ───────────────────── */
+
+.filter-popup-backdrop,
+.mobile-filter-popup-header,
+.mobile-filter-popup-footer {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    body.mobile-filter-open {
+        overflow: hidden !important;
+    }
+
+    .filter-popup-backdrop.active {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(15, 20, 25, 0.55) !important;
+        backdrop-filter: blur(4px) !important;
+        -webkit-backdrop-filter: blur(4px) !important;
+        z-index: 1150 !important;
+    }
+
+    /* Hide the inline filter bar on mobile when popup is closed */
+    .filter-control-hub:not(.is-mobile-open) .filter-hub-container {
+        display: none !important;
+    }
+
+    .filter-control-hub:not(.is-mobile-open):not(.has-active-filters) {
+        display: none !important;
+    }
+
+    .filter-control-hub.has-active-filters:not(.is-mobile-open) {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .filter-control-hub.has-active-filters:not(.is-mobile-open) .active-filters-strip {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+    }
+
+    /* Pop-Up Modal State */
+    .filter-control-hub.is-mobile-open {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: calc(100vw - 24px) !important;
+        max-width: 480px !important;
+        max-height: 88dvh !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        border-radius: 20px !important;
+        background: var(--dm-surface-card) !important;
+        border: 1px solid var(--dm-outline-hairline) !important;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28) !important;
+        z-index: 1200 !important;
+    }
+
+    .filter-control-hub.is-mobile-open .mobile-filter-popup-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding-bottom: 12px !important;
+        border-bottom: 1px solid var(--dm-outline-hairline) !important;
+    }
+
+    .mobile-filter-popup-title-wrap {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        font-family: var(--font-display) !important;
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        color: var(--dm-on-surface) !important;
+    }
+
+    .mobile-filter-popup-title-wrap svg {
+        width: 17px !important;
+        height: 17px !important;
+        color: var(--dm-secondary) !important;
+    }
+
+    .mobile-filter-close-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 9999px !important;
+        border: 1px solid var(--dm-outline-hairline) !important;
+        background: var(--dm-surface-low) !important;
+        color: var(--dm-on-surface) !important;
+        cursor: pointer !important;
+    }
+
+    .mobile-filter-close-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .filter-control-hub.is-mobile-open .filter-hub-container {
+        display: block !important;
+    }
+
+    .filter-control-hub.is-mobile-open .filter-sec-left,
+    .filter-control-hub.is-mobile-open .filter-divider {
+        display: none !important;
+    }
+
+    .filter-control-hub.is-mobile-open .filter-sec-grid {
+        display: block !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+    }
+
+    .filter-control-hub.is-mobile-open .mobile-filter-popup-footer {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding-top: 12px !important;
+        border-top: 1px solid var(--dm-outline-hairline) !important;
+    }
+
+    .mobile-filter-done-btn {
+        flex: 1 !important;
+        height: 38px !important;
+        border-radius: 9999px !important;
+        border: none !important;
+        background: var(--dm-primary) !important;
+        color: var(--dm-on-primary) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+    }
+
+    .filter-control-hub.is-mobile-open .slicer-popover-menu {
+        z-index: 1250 !important;
+    }
+
+    .slicer-popover-menu.open-upward {
+        top: auto !important;
+        bottom: calc(100% + 6px) !important;
+    }
+}
+
 @media (max-width: 900px) {
     .sidebar {
         padding: 14px 12px 12px !important;
@@ -9227,16 +9384,22 @@ body.dark-theme .doc-viewer-note {
         font-size: 11px !important;
     }
 
-    .mobile-filter-toggle-btn {
-        background: var(--dm-surface-low) !important;
-        color: var(--dm-on-surface) !important;
-        border-color: var(--dm-outline-hairline) !important;
-        border-radius: 9999px !important;
-    }
-
     .mobile-filter-count {
         background: var(--dm-primary) !important;
         color: var(--dm-on-primary) !important;
+        border-radius: 9999px !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        min-width: 20px !important;
+        height: 20px !important;
+        padding: 0 6px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .mobile-filter-count[hidden] {
+        display: none !important;
     }
 
     .data-table th:first-child,

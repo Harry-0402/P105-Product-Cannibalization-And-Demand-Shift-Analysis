@@ -303,15 +303,41 @@ function syncMobileBottomNav(page) {
     // Bottom navigation bar removed; sidebar drawer handles mobile navigation
 }
 
+function openMobileFilterPopup() {
+    const filterHub = document.getElementById('filterControlHub');
+    const backdrop = document.getElementById('mobileFilterBackdrop');
+    const topFilterBtn = document.getElementById('mobileTopFilterBtn');
+    if (filterHub) filterHub.classList.add('is-mobile-open');
+    if (backdrop) backdrop.classList.add('active');
+    if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('mobile-filter-open');
+}
+
+function closeMobileFilterPopup() {
+    const filterHub = document.getElementById('filterControlHub');
+    const backdrop = document.getElementById('mobileFilterBackdrop');
+    const topFilterBtn = document.getElementById('mobileTopFilterBtn');
+    if (filterHub) filterHub.classList.remove('is-mobile-open');
+    if (backdrop) backdrop.classList.remove('active');
+    if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('mobile-filter-open');
+    document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
+    resetEmptySlicersToAll();
+}
+
 function initMobileNavigation() {
     const menuBtn = document.getElementById('mobileMenuBtn');
     const closeBtn = document.getElementById('mobileSidebarClose');
     const backdrop = document.getElementById('sidebarBackdrop');
     const mobileThemeBtn = document.getElementById('mobileThemeBtn');
     const themeToggle = document.getElementById('themeToggle');
-    const filterToggle = document.getElementById('mobileFilterToggle');
     const topFilterBtn = document.getElementById('mobileTopFilterBtn');
     const filterHub = document.getElementById('filterControlHub');
+    const filterBackdrop = document.getElementById('mobileFilterBackdrop');
+    const filterCloseBtn = document.getElementById('mobileFilterCloseBtn');
+    const filterDoneBtn = document.getElementById('mobileFilterDoneBtn');
+    const filterResetBtn = document.getElementById('mobileFilterResetBtn');
+    const globalResetBtn = document.getElementById('globalResetBtn');
 
     if (menuBtn) {
         menuBtn.addEventListener('click', () => {
@@ -319,6 +345,7 @@ function initMobileNavigation() {
             if (sidebar && sidebar.classList.contains('mobile-open')) {
                 closeMobileSidebar();
             } else {
+                closeMobileFilterPopup();
                 openMobileSidebar();
             }
         });
@@ -331,31 +358,31 @@ function initMobileNavigation() {
         mobileThemeBtn.addEventListener('click', () => themeToggle.click());
     }
 
-    if (filterToggle && filterHub) {
-        filterToggle.addEventListener('click', () => {
-            const isOpen = filterHub.classList.toggle('is-mobile-open');
-            filterToggle.setAttribute('aria-expanded', String(isOpen));
-        });
-    }
-
     if (topFilterBtn && filterHub) {
         topFilterBtn.addEventListener('click', () => {
             if (document.body.classList.contains('page-no-controls')) {
                 switchTab('executive');
             }
-            const isOpen = filterHub.classList.toggle('is-mobile-open');
-            if (filterToggle) filterToggle.setAttribute('aria-expanded', String(isOpen));
-            if (isOpen) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (filterHub.classList.contains('is-mobile-open')) {
+                closeMobileFilterPopup();
+            } else {
+                closeMobileSidebar();
+                openMobileFilterPopup();
             }
         });
+    }
+
+    if (filterBackdrop) filterBackdrop.addEventListener('click', closeMobileFilterPopup);
+    if (filterCloseBtn) filterCloseBtn.addEventListener('click', closeMobileFilterPopup);
+    if (filterDoneBtn) filterDoneBtn.addEventListener('click', closeMobileFilterPopup);
+    if (filterResetBtn && globalResetBtn) {
+        filterResetBtn.addEventListener('click', () => globalResetBtn.click());
     }
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeMobileSidebar();
-            document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
-            resetEmptySlicersToAll();
+            closeMobileFilterPopup();
         }
     });
 
@@ -364,6 +391,7 @@ function initMobileNavigation() {
     window.addEventListener('resize', () => {
         if (window.innerWidth > 900) {
             closeMobileSidebar();
+            closeMobileFilterPopup();
         }
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
@@ -401,6 +429,7 @@ function switchTab(page) {
 
     syncMobileBottomNav(page);
     closeMobileSidebar();
+    closeMobileFilterPopup();
     updateFilterHubPageHeader(page);
     renderPage(page);
     if (window.innerWidth <= 900) {
@@ -2605,11 +2634,14 @@ function renderSlicerPopover(id) {
 
 function positionSlicerPopover(box, popover) {
     if (!box || !popover) return;
-    popover.classList.remove('align-right');
+    popover.classList.remove('align-right', 'open-upward');
     const boxRect = box.getBoundingClientRect();
-    const menuWidth = Math.max(popover.offsetWidth || 210, 210);
+    const menuWidth = Math.max(popover.offsetWidth || 265, 265);
     if (boxRect.left + menuWidth > window.innerWidth - 12 && boxRect.right - menuWidth >= 12) {
         popover.classList.add('align-right');
+    }
+    if (boxRect.bottom + 240 > window.innerHeight - 16 && boxRect.top > 240) {
+        popover.classList.add('open-upward');
     }
 }
 

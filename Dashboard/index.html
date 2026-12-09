@@ -101,8 +101,21 @@
     <!-- Main Content -->
     <main class="main-content" id="mainContent">
 
-        <!-- Interactive Filter Control Hub (3-Section Layout Matching Mockup) -->
+        <!-- Mobile Filter Popup Backdrop -->
+        <div class="filter-popup-backdrop" id="mobileFilterBackdrop" aria-hidden="true"></div>
+
+        <!-- Interactive Filter Control Hub (3-Section Layout Desktop / Popup on Mobile) -->
         <div class="filter-control-hub" id="filterControlHub">
+            <div class="mobile-filter-popup-header">
+                <div class="mobile-filter-popup-title-wrap">
+                    <i data-lucide="sliders-horizontal"></i>
+                    <span>Filter Setup</span>
+                    <span class="mobile-filter-count" id="mobileFilterCount" hidden>0</span>
+                </div>
+                <button type="button" class="mobile-filter-close-btn" id="mobileFilterCloseBtn" aria-label="Close filters">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
             <div class="filter-hub-container">
                 <!-- Section 1 (Left Panel): Page Title + Clear Filters Button -->
                 <div class="filter-sec-left">
@@ -110,12 +123,6 @@
                         <h2 class="filter-page-title" id="filter-hub-page-title">Executive Overview</h2>
                     </div>
                     <div class="clear-filters-wrap">
-                        <button type="button" class="mobile-filter-toggle-btn" id="mobileFilterToggle" aria-expanded="false" aria-controls="filterSecGrid">
-                            <i data-lucide="sliders-horizontal"></i>
-                            <span>Filters</span>
-                            <span class="mobile-filter-count" id="mobileFilterCount" hidden>0</span>
-                            <i data-lucide="chevron-down" class="mobile-filter-chevron"></i>
-                        </button>
                         <button class="clear-filters-btn" id="globalResetBtn" title="Reset all active filters">
                             <i data-lucide="rotate-ccw"></i> Clear Filters
                         </button>
@@ -212,6 +219,14 @@
                 </div>
             </div>
             <div class="active-filters-strip" id="activeFiltersStrip" hidden></div>
+            <div class="mobile-filter-popup-footer">
+                <button type="button" class="clear-filters-btn mobile-popup-reset-btn" id="mobileFilterResetBtn">
+                    <i data-lucide="rotate-ccw"></i> Clear All
+                </button>
+                <button type="button" class="mobile-filter-done-btn" id="mobileFilterDoneBtn">
+                    Apply &amp; Close
+                </button>
+            </div>
         </div>
 
         <section class="page active" id="page-executive">
