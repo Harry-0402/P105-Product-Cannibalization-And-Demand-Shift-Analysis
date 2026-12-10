@@ -9509,11 +9509,6 @@ body.dark-theme .doc-viewer-note {
         white-space: nowrap !important;
     }
 
-    .exec-story-banner.is-mobile-open .exec-story-btn svg,
-    .exec-story-banner.is-mobile-open .exec-story-btn i {
-        display: none !important;
-    }
-
     .exec-story-banner.is-mobile-open .mobile-story-popup-footer {
         grid-area: close !important;
     }
