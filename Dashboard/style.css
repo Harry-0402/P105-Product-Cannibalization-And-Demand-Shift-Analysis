@@ -8322,6 +8322,10 @@ body.dark-theme .exec-story-col {
     color: var(--dm-on-surface-variant) !important;
 }
 
+.exec-story-body {
+    display: contents !important;
+}
+
 @media (max-width: 900px) {
     .exec-story-banner {
         padding: 15px 16px !important;
@@ -9172,11 +9176,15 @@ body.dark-theme .doc-viewer-note {
 
 /* ── Mobile Navigation & Responsive Overrides ────────────────────────────── */
 
-/* ── Mobile Filter Pop-up Modal & Responsive Overrides ───────────────────── */
+/* ── Mobile Filter & Story Pop-up Modals & Responsive Overrides ──────────── */
 
 .filter-popup-backdrop,
+.story-popup-backdrop,
 .mobile-filter-popup-header,
-.mobile-filter-popup-footer {
+.mobile-story-popup-header,
+.mobile-filter-popup-footer,
+.mobile-story-popup-footer,
+.exec-story-mobile-trigger {
     display: none;
 }
 
@@ -9214,15 +9222,23 @@ body.dark-theme .doc-viewer-note {
 
 @media (max-width: 900px) {
     .mobile-top-bar,
-    .page.active {
+    .page.active,
+    #page-executive > :not(#execStoryBanner) {
         transition: filter 220ms cubic-bezier(0.2, 0, 0, 1) !important;
     }
 
-    body.mobile-filter-open {
+    body.mobile-filter-open,
+    body.mobile-story-open {
         overflow: hidden !important;
     }
 
-    .filter-popup-backdrop.active {
+    body.mobile-story-open .page.active {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .filter-popup-backdrop.active,
+    .story-popup-backdrop.active {
         display: block !important;
         position: fixed !important;
         inset: 0 !important;
@@ -9235,18 +9251,86 @@ body.dark-theme .doc-viewer-note {
         animation: filterBackdropEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards !important;
     }
 
-    .filter-popup-backdrop.is-closing {
+    .filter-popup-backdrop.is-closing,
+    .story-popup-backdrop.is-closing {
         animation: filterBackdropExit 160ms cubic-bezier(0.3, 0, 1, 1) forwards !important;
         pointer-events: none !important;
     }
 
     body.mobile-filter-open .mobile-top-bar,
-    body.mobile-filter-open .page.active {
+    body.mobile-filter-open .page.active,
+    body.mobile-story-open .mobile-top-bar,
+    body.mobile-story-open #page-executive > :not(#execStoryBanner) {
         filter: blur(6px) !important;
         pointer-events: none !important;
     }
 
-    /* Hide the inline filter bar on mobile when popup is closed */
+    /* Compact Mobile Trigger for Business Problem & Purpose */
+    .exec-story-mobile-trigger {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        width: 100% !important;
+        text-align: left !important;
+        background: radial-gradient(circle at top right, rgba(119, 253, 145, 0.22), rgba(198, 255, 199, 0.08) 45%, var(--dm-surface-card) 82%) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border: 1px solid var(--dm-outline-hairline) !important;
+        border-radius: 16px !important;
+        padding: 12px 14px !important;
+        margin-bottom: 14px !important;
+        box-shadow: var(--dm-shadow-card) !important;
+        cursor: pointer !important;
+        transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms ease !important;
+    }
+
+    body.dark-theme .exec-story-mobile-trigger {
+        background: radial-gradient(circle at top right, rgba(107, 241, 135, 0.12), rgba(0, 167, 72, 0.05) 45%, #171C21 82%) !important;
+        border-color: rgba(68, 72, 68, 0.5) !important;
+    }
+
+    .exec-story-mobile-trigger:active {
+        transform: scale(0.99) !important;
+    }
+
+    .exec-story-trigger-left {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+        min-width: 0 !important;
+    }
+
+    .exec-story-trigger-sub {
+        display: none !important;
+    }
+
+    .exec-story-trigger-pill {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+        padding: 7px 12px !important;
+        border-radius: 9999px !important;
+        background: var(--dm-primary) !important;
+        color: var(--dm-on-primary) !important;
+        font-size: 11.5px !important;
+        font-weight: 600 !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    .exec-story-trigger-pill svg {
+        width: 13px !important;
+        height: 13px !important;
+        stroke-width: 2px !important;
+    }
+
+    /* Hide inline Business Problem banner & filter bar on mobile when popup is closed */
+    .exec-story-banner:not(.is-mobile-open):not(.is-mobile-closing) {
+        display: none !important;
+    }
+
     .filter-control-hub:not(.is-mobile-open) .filter-hub-container {
         display: none !important;
     }
@@ -9269,8 +9353,9 @@ body.dark-theme .doc-viewer-note {
         border-top: none !important;
     }
 
-    /* Pop-Up Modal State */
-    .filter-control-hub.is-mobile-open {
+    /* Pop-Up Modal State (Shared for Filter Hub & Story Banner) */
+    .filter-control-hub.is-mobile-open,
+    .exec-story-banner.is-mobile-open {
         display: flex !important;
         flex-direction: column !important;
         gap: 14px !important;
@@ -9293,21 +9378,36 @@ body.dark-theme .doc-viewer-note {
         will-change: transform, opacity;
     }
 
-    .filter-control-hub.is-mobile-closing {
+    .exec-story-banner.is-mobile-open {
+        max-height: 85dvh !important;
+        overflow: hidden !important;
+        background: radial-gradient(circle at top right, rgba(119, 253, 145, 0.18), rgba(198, 255, 199, 0.06) 40%, var(--dm-surface-card) 75%) !important;
+    }
+
+    body.dark-theme .exec-story-banner.is-mobile-open {
+        background: radial-gradient(circle at top right, rgba(107, 241, 135, 0.14), rgba(0, 167, 72, 0.05) 40%, #171C21 75%) !important;
+        border-color: rgba(68, 72, 68, 0.55) !important;
+    }
+
+    .filter-control-hub.is-mobile-closing,
+    .exec-story-banner.is-mobile-closing {
         animation: filterPopupExit 160ms cubic-bezier(0.3, 0, 1, 1) forwards !important;
         pointer-events: none !important;
     }
 
-    .filter-control-hub.is-mobile-open .mobile-filter-popup-header {
+    .filter-control-hub.is-mobile-open .mobile-filter-popup-header,
+    .exec-story-banner.is-mobile-open .mobile-story-popup-header {
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
         gap: 10px !important;
         padding-bottom: 12px !important;
         border-bottom: 1px solid var(--dm-outline-hairline) !important;
+        flex-shrink: 0 !important;
     }
 
-    .mobile-filter-popup-title-wrap {
+    .mobile-filter-popup-title-wrap,
+    .mobile-story-popup-title-wrap {
         display: inline-flex !important;
         align-items: center !important;
         gap: 8px !important;
@@ -9317,13 +9417,15 @@ body.dark-theme .doc-viewer-note {
         color: var(--dm-on-surface) !important;
     }
 
-    .mobile-filter-popup-title-wrap svg {
+    .mobile-filter-popup-title-wrap svg,
+    .mobile-story-popup-title-wrap svg {
         width: 17px !important;
         height: 17px !important;
         color: var(--dm-secondary) !important;
     }
 
-    .mobile-filter-close-btn {
+    .mobile-filter-close-btn,
+    .mobile-story-close-btn {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -9339,19 +9441,37 @@ body.dark-theme .doc-viewer-note {
                     transform 120ms cubic-bezier(0.2, 0, 0, 1) !important;
     }
 
-    .mobile-filter-close-btn:hover {
+    .mobile-filter-close-btn:hover,
+    .mobile-story-close-btn:hover {
         background: var(--dm-surface-container) !important;
     }
 
-    .mobile-filter-close-btn:active {
+    .mobile-filter-close-btn:active,
+    .mobile-story-close-btn:active {
         transform: scale(0.95) !important;
     }
 
-    .mobile-filter-close-btn svg {
+    .mobile-filter-close-btn svg,
+    .mobile-story-close-btn svg {
         width: 16px !important;
         height: 16px !important;
         stroke: currentColor !important;
         display: block !important;
+    }
+
+    .exec-story-banner.is-mobile-open .exec-story-body {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-right: 2px !important;
+    }
+
+    .exec-story-banner.is-mobile-open .exec-story-kicker {
+        display: none !important;
     }
 
     .filter-control-hub.is-mobile-open .filter-hub-container {
@@ -9369,16 +9489,19 @@ body.dark-theme .doc-viewer-note {
         border-top: none !important;
     }
 
-    .filter-control-hub.is-mobile-open .mobile-filter-popup-footer {
+    .filter-control-hub.is-mobile-open .mobile-filter-popup-footer,
+    .exec-story-banner.is-mobile-open .mobile-story-popup-footer {
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
         gap: 10px !important;
         padding-top: 12px !important;
         border-top: 1px solid var(--dm-outline-hairline) !important;
+        flex-shrink: 0 !important;
     }
 
-    .mobile-filter-done-btn {
+    .mobile-filter-done-btn,
+    .mobile-story-done-btn {
         flex: 1 !important;
         height: 38px !important;
         border-radius: 9999px !important;

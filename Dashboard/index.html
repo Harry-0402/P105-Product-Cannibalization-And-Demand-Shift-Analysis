@@ -101,8 +101,9 @@
     <!-- Main Content -->
     <main class="main-content" id="mainContent">
 
-        <!-- Mobile Filter Popup Backdrop -->
+        <!-- Mobile Filter & Story Popup Backdrops -->
         <div class="filter-popup-backdrop" id="mobileFilterBackdrop" aria-hidden="true"></div>
+        <div class="story-popup-backdrop" id="mobileStoryBackdrop" aria-hidden="true"></div>
 
         <!-- Interactive Filter Control Hub (3-Section Layout Desktop / Popup on Mobile) -->
         <div class="filter-control-hub" id="filterControlHub">
@@ -231,36 +232,63 @@
 
         <section class="page active" id="page-executive">
 
-            <div class="exec-story-banner" id="execStoryBanner" aria-label="Business Problem and Dashboard Purpose">
-                <div class="exec-story-top">
-                    <div class="exec-story-badges">
-                        <span class="exec-story-kicker"><i data-lucide="compass"></i> Business Problem &amp; Purpose</span>
-                        <span class="exec-story-tag">June 2024 Launch Reality Check</span>
+            <button type="button" class="exec-story-mobile-trigger" id="execStoryMobileTrigger" aria-label="Open Business Problem and Purpose brief" aria-expanded="false" aria-controls="execStoryBanner">
+                <div class="exec-story-trigger-left">
+                    <span class="exec-story-kicker"><i data-lucide="compass"></i> Business Problem &amp; Purpose</span>
+                    <span class="exec-story-trigger-sub">June 2024 Launch Reality Check</span>
+                </div>
+                <span class="exec-story-trigger-pill">
+                    <span>Read Brief</span>
+                    <i data-lucide="maximize-2"></i>
+                </span>
+            </button>
+
+            <div class="exec-story-banner" id="execStoryBanner" role="region" aria-label="Business Problem and Dashboard Purpose">
+                <div class="mobile-story-popup-header">
+                    <div class="mobile-story-popup-title-wrap">
+                        <i data-lucide="compass"></i>
+                        <span>Business Problem &amp; Purpose</span>
                     </div>
-                    <div class="exec-story-actions">
-                        <button type="button" class="exec-story-btn" onclick="switchTab('cannibalization')">
-                            <span>Explore Cannibalization</span>
-                            <i data-lucide="arrow-up-right"></i>
-                        </button>
-                        <button type="button" class="exec-story-btn secondary" onclick="switchTab('recommendations')">
-                            <span>View Action Plan</span>
-                            <i data-lucide="sparkles"></i>
-                        </button>
+                    <button type="button" class="mobile-story-close-btn" id="mobileStoryCloseBtn" aria-label="Close Business Problem and Purpose" title="Close">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <div class="exec-story-body">
+                    <div class="exec-story-top">
+                        <div class="exec-story-badges">
+                            <span class="exec-story-kicker"><i data-lucide="compass"></i> Business Problem &amp; Purpose</span>
+                            <span class="exec-story-tag">June 2024 Launch Reality Check</span>
+                        </div>
+                        <div class="exec-story-actions">
+                            <button type="button" class="exec-story-btn" onclick="switchTab('cannibalization')">
+                                <span>Explore Cannibalization</span>
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                            <button type="button" class="exec-story-btn secondary" onclick="switchTab('recommendations')">
+                                <span>View Action Plan</span>
+                                <i data-lucide="sparkles"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="exec-story-grid">
+                        <div class="exec-story-col">
+                            <h4 class="exec-story-heading">The Business Problem</h4>
+                            <p class="exec-story-text">
+                                When VedaFresh launched 5 new products in June 2024, monthly revenue climbed from <strong>&#8377;66.3L to &#8377;75.6L</strong> &mdash; making the launch look like an easy win. In reality, many loyal customers simply stopped buying older, higher-priced items like <em>Classic Cold Brew Bottle</em> (down <strong>38.6%</strong>) and switched to cheaper new drinks. Without separating brand-new growth from internal switching, the company risks celebrating fake growth while hurting per-order value (<strong>-9.83%</strong>) and mismanaging stock.
+                            </p>
+                        </div>
+                        <div class="exec-story-col">
+                            <h4 class="exec-story-heading">Why This Dashboard Exists</h4>
+                            <p class="exec-story-text">
+                                Think of this dashboard as a post-launch truth detector. It helps leaders look past headline sales numbers to see which existing products lost buyers to new launches, how much revenue was genuinely gained versus shifted, and which pricing, retention, and stock actions protect total profit.
+                            </p>
+                        </div>
                     </div>
                 </div>
-                <div class="exec-story-grid">
-                    <div class="exec-story-col">
-                        <h4 class="exec-story-heading">The Business Problem</h4>
-                        <p class="exec-story-text">
-                            When VedaFresh launched 5 new products in June 2024, monthly revenue climbed from <strong>&#8377;66.3L to &#8377;75.6L</strong> &mdash; making the launch look like an easy win. In reality, many loyal customers simply stopped buying older, higher-priced items like <em>Classic Cold Brew Bottle</em> (down <strong>38.6%</strong>) and switched to cheaper new drinks. Without separating brand-new growth from internal switching, the company risks celebrating fake growth while hurting per-order value (<strong>-9.83%</strong>) and mismanaging stock.
-                        </p>
-                    </div>
-                    <div class="exec-story-col">
-                        <h4 class="exec-story-heading">Why This Dashboard Exists</h4>
-                        <p class="exec-story-text">
-                            Think of this dashboard as a post-launch truth detector. It helps leaders look past headline sales numbers to see which existing products lost buyers to new launches, how much revenue was genuinely gained versus shifted, and which pricing, retention, and stock actions protect total profit.
-                        </p>
-                    </div>
+                <div class="mobile-story-popup-footer">
+                    <button type="button" class="mobile-story-done-btn" id="mobileStoryDoneBtn">
+                        Close
+                    </button>
                 </div>
             </div>
 

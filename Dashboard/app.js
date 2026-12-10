@@ -303,62 +303,104 @@ function syncMobileBottomNav(page) {
     // Bottom navigation bar removed; sidebar drawer handles mobile navigation
 }
 
-let filterPopupCloseTimer = null;
+/**
+ * Creates an open/close controller for a mobile modal pop-up with enter/exit animation and backdrop handling.
+ */
+function createMobilePopupController({ popupId, backdropId, triggerId, bodyClass, onCloseCleanup }) {
+    let closeTimer = null;
+
+    function open() {
+        const popup = document.getElementById(popupId);
+        const backdrop = document.getElementById(backdropId);
+        const trigger = document.getElementById(triggerId);
+        if (closeTimer) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+        }
+        if (popup) {
+            popup.classList.remove('is-mobile-closing');
+            popup.classList.add('is-mobile-open');
+        }
+        if (backdrop) {
+            backdrop.classList.remove('is-closing');
+            backdrop.classList.add('active');
+        }
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        document.body.classList.add(bodyClass);
+        if (window.lucide && window.lucide.createIcons) {
+            window.lucide.createIcons();
+        }
+    }
+
+    function close(immediate = false) {
+        const popup = document.getElementById(popupId);
+        const backdrop = document.getElementById(backdropId);
+        const trigger = document.getElementById(triggerId);
+        if (closeTimer) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+        }
+
+        const cleanup = () => {
+            if (popup) popup.classList.remove('is-mobile-open', 'is-mobile-closing');
+            if (backdrop) backdrop.classList.remove('active', 'is-closing');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            document.body.classList.remove(bodyClass);
+            if (typeof onCloseCleanup === 'function') onCloseCleanup();
+        };
+
+        if (immediate || !popup || !popup.classList.contains('is-mobile-open')) {
+            cleanup();
+            return;
+        }
+
+        document.body.classList.remove(bodyClass);
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        popup.classList.add('is-mobile-closing');
+        if (backdrop) backdrop.classList.add('is-closing');
+        closeTimer = setTimeout(() => {
+            closeTimer = null;
+            cleanup();
+        }, 160);
+    }
+
+    return { open, close };
+}
+
+const mobileFilterPopup = createMobilePopupController({
+    popupId: 'filterControlHub',
+    backdropId: 'mobileFilterBackdrop',
+    triggerId: 'mobileTopFilterBtn',
+    bodyClass: 'mobile-filter-open',
+    onCloseCleanup: () => {
+        document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
+        resetEmptySlicersToAll();
+    }
+});
+
+const mobileStoryPopup = createMobilePopupController({
+    popupId: 'execStoryBanner',
+    backdropId: 'mobileStoryBackdrop',
+    triggerId: 'execStoryMobileTrigger',
+    bodyClass: 'mobile-story-open'
+});
 
 function openMobileFilterPopup() {
-    const filterHub = document.getElementById('filterControlHub');
-    const backdrop = document.getElementById('mobileFilterBackdrop');
-    const topFilterBtn = document.getElementById('mobileTopFilterBtn');
-    if (filterPopupCloseTimer) {
-        clearTimeout(filterPopupCloseTimer);
-        filterPopupCloseTimer = null;
-    }
-    if (filterHub) {
-        filterHub.classList.remove('is-mobile-closing');
-        filterHub.classList.add('is-mobile-open');
-    }
-    if (backdrop) {
-        backdrop.classList.remove('is-closing');
-        backdrop.classList.add('active');
-    }
-    if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('mobile-filter-open');
-    if (window.lucide && window.lucide.createIcons) {
-        window.lucide.createIcons();
-    }
+    mobileStoryPopup.close(true);
+    mobileFilterPopup.open();
 }
 
 function closeMobileFilterPopup(immediate = false) {
-    const filterHub = document.getElementById('filterControlHub');
-    const backdrop = document.getElementById('mobileFilterBackdrop');
-    const topFilterBtn = document.getElementById('mobileTopFilterBtn');
-    if (filterPopupCloseTimer) {
-        clearTimeout(filterPopupCloseTimer);
-        filterPopupCloseTimer = null;
-    }
+    mobileFilterPopup.close(immediate);
+}
 
-    const cleanup = () => {
-        if (filterHub) filterHub.classList.remove('is-mobile-open', 'is-mobile-closing');
-        if (backdrop) backdrop.classList.remove('active', 'is-closing');
-        if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('mobile-filter-open');
-        document.querySelectorAll('.slicer-popover-menu').forEach(m => m.classList.remove('open'));
-        resetEmptySlicersToAll();
-    };
+function openMobileStoryPopup() {
+    mobileFilterPopup.close(true);
+    mobileStoryPopup.open();
+}
 
-    if (immediate || !filterHub || !filterHub.classList.contains('is-mobile-open')) {
-        cleanup();
-        return;
-    }
-
-    document.body.classList.remove('mobile-filter-open');
-    if (topFilterBtn) topFilterBtn.setAttribute('aria-expanded', 'false');
-    filterHub.classList.add('is-mobile-closing');
-    if (backdrop) backdrop.classList.add('is-closing');
-    filterPopupCloseTimer = setTimeout(() => {
-        filterPopupCloseTimer = null;
-        cleanup();
-    }, 160);
+function closeMobileStoryPopup(immediate = false) {
+    mobileStoryPopup.close(immediate);
 }
 
 function initMobileNavigation() {
@@ -374,6 +416,11 @@ function initMobileNavigation() {
     const filterDoneBtn = document.getElementById('mobileFilterDoneBtn');
     const filterResetBtn = document.getElementById('mobileFilterResetBtn');
     const globalResetBtn = document.getElementById('globalResetBtn');
+    const storyTriggerBtn = document.getElementById('execStoryMobileTrigger');
+    const storyBanner = document.getElementById('execStoryBanner');
+    const storyBackdrop = document.getElementById('mobileStoryBackdrop');
+    const storyCloseBtn = document.getElementById('mobileStoryCloseBtn');
+    const storyDoneBtn = document.getElementById('mobileStoryDoneBtn');
 
     if (menuBtn) {
         menuBtn.addEventListener('click', () => {
@@ -382,6 +429,7 @@ function initMobileNavigation() {
                 closeMobileSidebar();
             } else {
                 closeMobileFilterPopup();
+                closeMobileStoryPopup();
                 openMobileSidebar();
             }
         });
@@ -415,10 +463,26 @@ function initMobileNavigation() {
         filterResetBtn.addEventListener('click', () => globalResetBtn.click());
     }
 
+    if (storyTriggerBtn && storyBanner) {
+        storyTriggerBtn.addEventListener('click', () => {
+            if (storyBanner.classList.contains('is-mobile-open')) {
+                closeMobileStoryPopup();
+            } else {
+                closeMobileSidebar();
+                openMobileStoryPopup();
+            }
+        });
+    }
+
+    if (storyBackdrop) storyBackdrop.addEventListener('click', () => closeMobileStoryPopup(false));
+    if (storyCloseBtn) storyCloseBtn.addEventListener('click', () => closeMobileStoryPopup(false));
+    if (storyDoneBtn) storyDoneBtn.addEventListener('click', () => closeMobileStoryPopup(false));
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeMobileSidebar();
             closeMobileFilterPopup();
+            closeMobileStoryPopup();
         }
     });
 
@@ -428,6 +492,7 @@ function initMobileNavigation() {
         if (window.innerWidth > 900) {
             closeMobileSidebar();
             closeMobileFilterPopup(true);
+            closeMobileStoryPopup(true);
         }
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
@@ -466,6 +531,7 @@ function switchTab(page) {
     syncMobileBottomNav(page);
     closeMobileSidebar();
     closeMobileFilterPopup(true);
+    closeMobileStoryPopup(true);
     updateFilterHubPageHeader(page);
     renderPage(page);
     if (window.innerWidth <= 900) {
