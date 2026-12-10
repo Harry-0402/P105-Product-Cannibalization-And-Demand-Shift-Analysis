@@ -564,23 +564,42 @@ Chart.defaults.plugins.legend.labels.padding = 20;
 Chart.defaults.plugins.legend.labels.boxPadding = 8;
 Chart.defaults.animation.duration = 650;
 
+function formatTooltipTitle(rawLabel) {
+    const label = String(rawLabel || '').trim();
+    const ymMatch = /^(\d{4})-(\d{2})$/.exec(label);
+    if (ymMatch) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const mIdx = parseInt(ymMatch[2], 10) - 1;
+        const mName = months[mIdx] || ymMatch[2];
+        const phase = label >= '2024-06' ? 'Post-Launch' : 'Pre-Launch';
+        return `${mName} ${ymMatch[1]}  ·  ${phase}`;
+    }
+    return label;
+}
+
 Object.assign(Chart.defaults.plugins.tooltip, {
     enabled: true,
     mode: 'index',
     intersect: false,
-    backgroundColor: '#2C3136',
-    titleColor: '#EDF1F8',
-    bodyColor: '#DEE3E9',
-    borderColor: 'rgba(107, 241, 135, 0.35)',
-    borderWidth: 1.5,
-    padding: 14,
-    cornerRadius: 12,
-    boxPadding: 8,
+    backgroundColor: 'rgba(23, 28, 33, 0.95)',
+    titleColor: '#F3F6FA',
+    bodyColor: '#D6DCE3',
+    borderColor: 'rgba(107, 241, 135, 0.28)',
+    borderWidth: 1,
+    padding: { top: 11, right: 14, bottom: 11, left: 14 },
+    cornerRadius: 10,
+    boxWidth: 8,
+    boxHeight: 8,
+    boxPadding: 7,
+    bodySpacing: 6,
+    titleMarginBottom: 8,
     usePointStyle: true,
-    titleFont: { family: "'Red Hat Display', sans-serif", weight: '600', size: 13 },
+    caretSize: 6,
+    caretPadding: 6,
+    titleFont: { family: "'Red Hat Display', sans-serif", weight: '600', size: 12.5 },
     bodyFont: { family: "'Commissioner', sans-serif", weight: '500', size: 12 },
-    footerFont: { family: "'Commissioner', sans-serif", weight: '600', size: 11 },
-    footerColor: '#6BF187',
+    footerFont: { family: "'Commissioner', sans-serif", weight: '500', size: 10.5 },
+    footerColor: '#98A6A0',
     footerMarginTop: 8
 });
 
@@ -588,8 +607,7 @@ Object.assign(Chart.defaults.plugins.tooltip.callbacks, {
     title: function(tooltipItems) {
         if (!tooltipItems.length) return '';
         const item = tooltipItems[0];
-        const label = item.label || item.xLabel || '';
-        return `📅 Period / Dimension: ${label}`;
+        return formatTooltipTitle(item.label || item.xLabel || '');
     },
     label: function(context) {
         const datasetLabel = context.dataset.label || '';
@@ -607,7 +625,7 @@ Object.assign(Chart.defaults.plugins.tooltip.callbacks, {
                 const dataArr = context.dataset.data;
                 const total = dataArr.reduce((a, b) => a + (b || 0), 0);
                 const pct = total ? ((value / total) * 100).toFixed(1) : '0.0';
-                formattedVal = `${fmtFull(Math.round(value))} units (${pct}% share)`;
+                formattedVal = `${fmtFull(Math.round(value))} units (${pct}%)`;
             } else if (labelText.includes('roi')) {
                 formattedVal = value.toFixed(2) + 'x';
             } else if (labelText.includes('%') || labelText.includes('rate')) {
@@ -619,17 +637,17 @@ Object.assign(Chart.defaults.plugins.tooltip.callbacks, {
             formattedVal = value;
         }
 
-        return ` 📊 ${datasetLabel || 'Value'}: ${formattedVal}`;
+        return ` ${datasetLabel || 'Value'}: ${formattedVal}`;
     },
-    footer: function(tooltipItems) {
+    footer: function() {
         const activeProds = window.filteredProducts || D.products;
         if (activeProds.length < D.products.length) {
             if (activeProds.length === 1) {
-                return `🔍 Filter Scope: ${getProductName(activeProds[0].Product_ID, true)} (${activeProds[0].category})`;
+                return `Filtered: ${getProductName(activeProds[0].Product_ID, true)} (${activeProds[0].category})`;
             }
-            return `🔍 Filter Scope: ${activeProds.length} Products Selected`;
+            return `Filtered: ${activeProds.length} products selected`;
         }
-        return `⚡ Filter Scope: Full Portfolio Dataset`;
+        return `Scope: Full portfolio (${D.products.length} products)`;
     }
 });
 
@@ -734,11 +752,11 @@ function applyDaxaChartTheme(isLight) {
     Chart.defaults.color = isLight ? '#444844' : '#C5C7C3';
     Chart.defaults.borderColor = isLight ? 'rgba(197, 199, 195, 0.35)' : 'rgba(68, 72, 68, 0.45)';
     if (Chart.defaults.plugins && Chart.defaults.plugins.tooltip) {
-        Chart.defaults.plugins.tooltip.backgroundColor = isLight ? '#2C3136' : '#0A0F13';
-        Chart.defaults.plugins.tooltip.titleColor = isLight ? '#EDF1F8' : '#DEE3E9';
-        Chart.defaults.plugins.tooltip.bodyColor = isLight ? '#DEE3E9' : '#C5C7C3';
-        Chart.defaults.plugins.tooltip.borderColor = isLight ? 'rgba(107, 241, 135, 0.35)' : 'rgba(107, 241, 135, 0.45)';
-        Chart.defaults.plugins.tooltip.footerColor = '#6BF187';
+        Chart.defaults.plugins.tooltip.backgroundColor = isLight ? 'rgba(23, 28, 33, 0.95)' : 'rgba(12, 16, 20, 0.96)';
+        Chart.defaults.plugins.tooltip.titleColor = isLight ? '#F3F6FA' : '#E6ECF2';
+        Chart.defaults.plugins.tooltip.bodyColor = isLight ? '#D6DCE3' : '#C5C7C3';
+        Chart.defaults.plugins.tooltip.borderColor = isLight ? 'rgba(107, 241, 135, 0.28)' : 'rgba(107, 241, 135, 0.35)';
+        Chart.defaults.plugins.tooltip.footerColor = isLight ? '#98A6A0' : '#8FA099';
     }
 
     const themeColors = isLight ? {
