@@ -271,6 +271,7 @@
             <div class="exec-trend-bento-row">
                 <div class="chart-card">
                     <h3>Monthly Sales & Revenue Trend</h3>
+                    <p class="chart-sub">Revenue (bars) jumped after the June 2024 launch, while unit volume (line) grew faster because new drinks cost less per unit.</p>
                     <canvas id="chart-exec-trend"></canvas>
                 </div>
 
@@ -379,11 +380,16 @@
             <div class="chart-row">
                 <div class="chart-card">
                     <h3>Total Revenue by Product</h3>
-                    <canvas id="chart-prod-revenue"></canvas>
+                    <div class="tall-chart-wrap">
+                        <canvas id="chart-prod-revenue"></canvas>
+                    </div>
                 </div>
                 <div class="chart-card">
                     <h3>Sales Growth % (After vs Before)</h3>
-                    <canvas id="chart-prod-growth"></canvas>
+                    <p class="chart-sub">Only 5 existing products dropped sharply (~-38%); the other 15 stayed flat (-1.2% to +1.8%).</p>
+                    <div class="tall-chart-wrap">
+                        <canvas id="chart-prod-growth"></canvas>
+                    </div>
                 </div>
             </div>
 
@@ -417,7 +423,8 @@
                     <canvas id="chart-cann-migration"></canvas>
                 </div>
                 <div class="chart-card">
-                    <h3>Product Sales Change — After Launch</h3>
+                    <h3>Affected Legacy vs. New Launches (Avg Monthly Units)</h3>
+                    <p class="chart-sub">Compares monthly unit pace before vs. after June 2024 for the 5 declining items and 5 new launches.</p>
                     <canvas id="chart-cann-change"></canvas>
                 </div>
             </div>
@@ -495,6 +502,7 @@
                 </div>
                 <div class="chart-card">
                     <h3>Monthly Marketing Spend vs. ROI</h3>
+                    <p class="chart-sub">Promo spend (bars) surged ~25% after the June 2024 launch, pulling ROI (line) down from ~1.34x to ~1.20x.</p>
                     <canvas id="chart-mkt-trend"></canvas>
                 </div>
             </div>

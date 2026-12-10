@@ -7,7 +7,7 @@ function compactAxisTick(val) {
     if (typeof val !== 'number' || Number.isNaN(val)) return val;
     const abs = Math.abs(val);
     if (abs >= 1e6) return (val / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
-    if (abs >= 1e3) return (val / 1e3).toFixed(0) + 'k';
+    if (abs >= 1e3) return (val / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
     return val;
 }
 
@@ -564,7 +564,7 @@ Chart.defaults.plugins.legend.labels.padding = 20;
 Chart.defaults.plugins.legend.labels.boxPadding = 8;
 Chart.defaults.animation.duration = 650;
 
-Chart.defaults.plugins.tooltip = {
+Object.assign(Chart.defaults.plugins.tooltip, {
     enabled: true,
     mode: 'index',
     intersect: false,
@@ -581,54 +581,57 @@ Chart.defaults.plugins.tooltip = {
     bodyFont: { family: "'Commissioner', sans-serif", weight: '500', size: 12 },
     footerFont: { family: "'Commissioner', sans-serif", weight: '600', size: 11 },
     footerColor: '#6BF187',
-    footerMarginTop: 8,
-    callbacks: {
-        title: function(tooltipItems) {
-            if (!tooltipItems.length) return '';
-            const item = tooltipItems[0];
-            const label = item.label || item.xLabel || '';
-            return `📅 Period / Dimension: ${label}`;
-        },
-        label: function(context) {
-            const datasetLabel = context.dataset.label || '';
-            const value = context.raw;
-            if (value === null || value === undefined) return '';
+    footerMarginTop: 8
+});
 
-            let formattedVal = '';
-            if (typeof value === 'number') {
-                const labelText = (datasetLabel || '').toLowerCase();
-                const xLabel = (context.chart.data.labels[context.dataIndex] || '').toString().toLowerCase();
+Object.assign(Chart.defaults.plugins.tooltip.callbacks, {
+    title: function(tooltipItems) {
+        if (!tooltipItems.length) return '';
+        const item = tooltipItems[0];
+        const label = item.label || item.xLabel || '';
+        return `📅 Period / Dimension: ${label}`;
+    },
+    label: function(context) {
+        const datasetLabel = context.dataset.label || '';
+        const value = context.raw;
+        if (value === null || value === undefined) return '';
 
-                if (labelText.includes('revenue') || xLabel.includes('revenue')) {
-                    formattedVal = '₹' + fmtFull(Math.round(value));
-                } else if (context.chart.config.type === 'doughnut' || context.chart.config.type === 'pie') {
-                    const dataArr = context.dataset.data;
-                    const total = dataArr.reduce((a, b) => a + (b || 0), 0);
-                    const pct = total ? ((value / total) * 100).toFixed(1) : '0.0';
-                    formattedVal = `${fmtFull(Math.round(value))} units (${pct}% share)`;
-                } else if (labelText.includes('%') || labelText.includes('rate') || labelText.includes('roi')) {
-                    formattedVal = value.toFixed(1) + (labelText.includes('roi') ? 'x' : '%');
-                } else {
-                    formattedVal = `${fmtFull(Math.round(value))} units`;
-                }
+        let formattedVal = '';
+        if (typeof value === 'number') {
+            const labelText = (datasetLabel || '').toLowerCase();
+            const xLabel = (context.chart.data.labels[context.dataIndex] || '').toString().toLowerCase();
+
+            if (labelText.includes('revenue') || labelText.includes('spend') || xLabel.includes('revenue')) {
+                formattedVal = '₹' + fmtFull(Math.round(value));
+            } else if (context.chart.config.type === 'doughnut' || context.chart.config.type === 'pie') {
+                const dataArr = context.dataset.data;
+                const total = dataArr.reduce((a, b) => a + (b || 0), 0);
+                const pct = total ? ((value / total) * 100).toFixed(1) : '0.0';
+                formattedVal = `${fmtFull(Math.round(value))} units (${pct}% share)`;
+            } else if (labelText.includes('roi')) {
+                formattedVal = value.toFixed(2) + 'x';
+            } else if (labelText.includes('%') || labelText.includes('rate')) {
+                formattedVal = (value > 0 && labelText.includes('growth') ? '+' : '') + value.toFixed(1) + '%';
             } else {
-                formattedVal = value;
+                formattedVal = `${fmtFull(Math.round(value))} units`;
             }
-
-            return ` 📊 ${datasetLabel || 'Value'}: ${formattedVal}`;
-        },
-        footer: function(tooltipItems) {
-            const activeProds = window.filteredProducts || D.products;
-            if (activeProds.length < D.products.length) {
-                if (activeProds.length === 1) {
-                    return `🔍 Filter Scope: ${getProductName(activeProds[0].Product_ID, true)} (${activeProds[0].category})`;
-                }
-                return `🔍 Filter Scope: ${activeProds.length} Products Selected`;
-            }
-            return `⚡ Filter Scope: Full Portfolio Dataset`;
+        } else {
+            formattedVal = value;
         }
+
+        return ` 📊 ${datasetLabel || 'Value'}: ${formattedVal}`;
+    },
+    footer: function(tooltipItems) {
+        const activeProds = window.filteredProducts || D.products;
+        if (activeProds.length < D.products.length) {
+            if (activeProds.length === 1) {
+                return `🔍 Filter Scope: ${getProductName(activeProds[0].Product_ID, true)} (${activeProds[0].category})`;
+            }
+            return `🔍 Filter Scope: ${activeProds.length} Products Selected`;
+        }
+        return `⚡ Filter Scope: Full Portfolio Dataset`;
     }
-};
+});
 
 function getContrastLabelColor(bgColors, index) {
     const hex = Array.isArray(bgColors) ? bgColors[index % bgColors.length] : bgColors;
@@ -658,6 +661,63 @@ if (typeof ChartDataLabels !== 'undefined') {
         }
     };
 }
+
+// Reusable vertical launch divider plugin for monthly timelines ('2024-06')
+const launchMarkerPlugin = {
+    id: 'launchMarker',
+    afterDatasetsDraw(chart) {
+        const labels = chart.data?.labels || [];
+        const launchIdx = labels.indexOf('2024-06');
+        if (launchIdx === -1) return;
+        const xScale = chart.scales?.x;
+        const { top, bottom } = chart.chartArea || {};
+        if (!xScale || top === undefined || bottom === undefined) return;
+
+        const xPos = xScale.getPixelForValue(launchIdx);
+        const isDark = document.body.classList.contains('dark-theme');
+        const lineColor = isDark ? 'rgba(107, 241, 135, 0.72)' : 'rgba(0, 110, 44, 0.68)';
+        const pillBg = isDark ? 'rgba(16, 24, 20, 0.92)' : 'rgba(232, 252, 236, 0.96)';
+        const pillText = isDark ? '#77FD91' : '#005A23';
+
+        const ctx = chart.ctx;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = lineColor;
+        ctx.moveTo(xPos, top + 18);
+        ctx.lineTo(xPos, bottom);
+        ctx.stroke();
+
+        const labelText = 'Jun 2024 Launch';
+        ctx.font = "600 10.5px 'Commissioner', sans-serif";
+        const textW = ctx.measureText(labelText).width;
+        const padX = 7;
+        const boxW = textW + padX * 2;
+        const boxH = 18;
+        const boxX = Math.min(Math.max(xPos - boxW / 2, chart.chartArea.left + 2), chart.chartArea.right - boxW - 2);
+        const boxY = top + 2;
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = pillBg;
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(boxX, boxY, boxW, boxH, 9);
+        } else {
+            ctx.rect(boxX, boxY, boxW, boxH);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = pillText;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(labelText, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+        ctx.restore();
+    }
+};
 
 const COLORS = {
     blue:   '#1B1C1B',  teal:   '#00A748',  amber:  '#D97706',
@@ -1400,34 +1460,61 @@ function renderExecutive() {
 
     const ctx = getCtx('chart-exec-trend');
     if (ctx) {
+        const launchIdx = scope.timeline.months.indexOf('2024-06');
+        const revBarBg = scope.timeline.months.map((m, i) =>
+            (launchIdx > -1 && i >= launchIdx)
+                ? (isDark ? 'rgba(107, 241, 135, 0.45)' : 'rgba(0, 167, 72, 0.36)')
+                : (isDark ? 'rgba(107, 241, 135, 0.20)' : 'rgba(0, 167, 72, 0.16)')
+        );
+        const revBarBorder = scope.timeline.months.map((m, i) =>
+            (launchIdx > -1 && i >= launchIdx) ? COLORS.teal : 'rgba(0, 167, 72, 0.55)'
+        );
         createChart('chart-exec-trend', ctx, {
-            type: 'line',
+            type: 'bar',
             data: {
                 labels: scope.timeline.months,
                 datasets: [{
-                    label: 'Sales',
+                    type: 'line',
+                    label: 'Sales (Units)',
                     data: scope.timeline.sales,
                     borderColor: COLORS.blue,
-                    backgroundColor: COLORS.blueBg,
-                    fill: true,
-                    tension: 0.4,
+                    backgroundColor: COLORS.blue,
+                    fill: false,
+                    tension: 0.32,
+                    borderWidth: 2.5,
+                    pointRadius: 2.5,
+                    pointHoverRadius: 5,
+                    order: 1,
                     yAxisID: 'y'
                 }, {
-                    label: 'Revenue',
+                    type: 'bar',
+                    label: 'Revenue (₹)',
                     data: scope.timeline.revenue,
-                    borderColor: COLORS.teal,
-                    backgroundColor: COLORS.tealBg,
-                    fill: true,
-                    tension: 0.4,
+                    backgroundColor: revBarBg,
+                    borderColor: revBarBorder,
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    order: 2,
                     yAxisID: 'y1'
                 }]
             },
+            plugins: [launchMarkerPlugin],
             options: {
                 responsive: true,
                 interaction: { mode: 'index', intersect: false },
                 scales: {
-                    y:  { position: 'left',  title: { display: true, text: 'Sales (Units)' } },
-                    y1: { position: 'right', title: { display: true, text: 'Revenue (₹)' }, grid: { drawOnChartArea: false } }
+                    x: { ticks: { maxRotation: 45, autoSkip: true, maxTicksLimit: 12 } },
+                    y: {
+                        position: 'left',
+                        title: { display: true, text: 'Sales (Units)' },
+                        ticks: { maxTicksLimit: 6, callback: v => compactAxisTick(v) }
+                    },
+                    y1: {
+                        position: 'right',
+                        title: { display: true, text: 'Revenue (₹)' },
+                        grid: { drawOnChartArea: false },
+                        ticks: { maxTicksLimit: 6, callback: v => '₹' + compactAxisTick(v) }
+                    }
                 }
             }
         });
@@ -1679,13 +1766,18 @@ function renderProducts() {
         options: {
             indexAxis: 'y',
             responsive: true,
-            scales: { x: { stacked: true }, y: { stacked: true } },
+            maintainAspectRatio: false,
+            scales: {
+                x: { stacked: true, ticks: { callback: v => '₹' + compactAxisTick(v) } },
+                y: { stacked: true, ticks: { autoSkip: false, font: { size: 11 } } }
+            },
             plugins: { legend: { display: true } }
         }
     });
 
-    // Growth chart
+    // Growth chart (all existing products shown with non-skipped labels & % formatting)
     const sorted = [...dataSource].filter(p => !p.is_launched).sort((a, b) => a.growth_pct - b.growth_pct);
+    const isDarkTheme = document.body.classList.contains('dark-theme');
     const ctx2 = getCtx('chart-prod-growth');
     createChart('chart-prod-growth', ctx2, {
         type: 'bar',
@@ -1694,14 +1786,41 @@ function renderProducts() {
             datasets: [{
                 label: 'Sales Growth %',
                 data: sorted.map(p => p.growth_pct),
-                backgroundColor: sorted.map(p => p.growth_pct >= 0 ? COLORS.green : COLORS.red),
+                backgroundColor: sorted.map(p => p.growth_pct < -5 ? COLORS.red : (p.growth_pct > 0 ? COLORS.green : 'rgba(117, 120, 116, 0.45)')),
                 borderRadius: 4
             }]
         },
         options: {
             indexAxis: 'y',
             responsive: true,
-            plugins: { legend: { display: false } }
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    suggestedMin: -48,
+                    suggestedMax: 8,
+                    ticks: { callback: v => (v > 0 ? '+' : '') + v + '%' }
+                },
+                y: {
+                    ticks: { autoSkip: false, font: { size: 11 } }
+                }
+            },
+            plugins: {
+                legend: { display: false },
+                datalabels: {
+                    display: (context) => {
+                        const val = context.dataset.data[context.dataIndex];
+                        return Math.abs(val) >= 1.0;
+                    },
+                    anchor: 'end',
+                    align: (context) => context.dataset.data[context.dataIndex] < 0 ? 'left' : 'right',
+                    offset: 6,
+                    color: (context) => context.dataset.data[context.dataIndex] <= -10
+                        ? (isDarkTheme ? '#690005' : '#FFFFFF')
+                        : (isDarkTheme ? '#DEE3E9' : '#2C3136'),
+                    font: { family: "'Commissioner', sans-serif", weight: '600', size: 10 },
+                    formatter: (v) => (v > 0 ? '+' : '') + v.toFixed(1) + '%'
+                }
+            }
         }
     });
 
@@ -1832,20 +1951,74 @@ function renderCannibalization() {
         }
     });
 
-    // Product change bar
-    const sorted = [...prods].filter(p => !p.is_launched).sort((a, b) => a.growth_pct - b.growth_pct);
+    // Affected Legacy vs. New Launches (Avg Monthly Units Before vs After Launch)
+    const keyIds = ['P6', 'P10', 'P7', 'P8', 'P9', 'P4', 'P5', 'P2', 'P3', 'P1'];
+    const keyProds = prods.filter(p => keyIds.includes(p.Product_ID));
+    const displayProds = (keyProds.length > 0 ? keyProds : prods)
+        .sort((a, b) => {
+            const ia = keyIds.indexOf(a.Product_ID);
+            const ib = keyIds.indexOf(b.Product_ID);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            return a.growth_pct - b.growth_pct;
+        })
+        .slice(0, 10);
+
+    const allMonthsList = D.monthly_trends?.months || [];
+    const preIdx = [];
+    const postIdx = [];
+    allMonthsList.forEach((m, i) => {
+        if (m < '2024-06') preIdx.push(i);
+        else postIdx.push(i);
+    });
+
+    const avgPreMonthly = displayProds.map(p => {
+        if (p.is_launched || !preIdx.length) return 0;
+        const pm = D.monthly_by_product?.[p.Product_ID]?.sales || [];
+        const sum = preIdx.reduce((acc, idx) => acc + (pm[idx] || 0), 0);
+        return Math.round((sum / preIdx.length) * scope.scaleOther);
+    });
+    const avgPostMonthly = displayProds.map(p => {
+        if (!postIdx.length) return 0;
+        const pm = D.monthly_by_product?.[p.Product_ID]?.sales || [];
+        const sum = postIdx.reduce((acc, idx) => acc + (pm[idx] || 0), 0);
+        return Math.round((sum / postIdx.length) * scope.scaleOther);
+    });
+
     const ctx3 = getCtx('chart-cann-change');
     createChart('chart-cann-change', ctx3, {
         type: 'bar',
         data: {
-            labels: sorted.map(p => getProductName(p.Product_ID)),
-            datasets: [{
-                label: 'Sales Change %',
-                data: sorted.map(p => p.growth_pct),
-                backgroundColor: sorted.map(p => p.growth_pct >= 0 ? COLORS.green : COLORS.red)
-            }]
+            labels: displayProds.map(p => `${p.Product_ID} · ${getShortProductLabel(p.Product_ID)}`),
+            datasets: [
+                {
+                    label: 'Before Launch (Avg/Mo)',
+                    data: avgPreMonthly,
+                    backgroundColor: 'rgba(117, 120, 116, 0.55)',
+                    borderRadius: 3
+                },
+                {
+                    label: 'After Launch (Avg/Mo)',
+                    data: avgPostMonthly,
+                    backgroundColor: displayProds.map(p => p.is_launched ? COLORS.teal : COLORS.red),
+                    borderRadius: 3
+                }
+            ]
         },
-        options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: { callback: v => compactAxisTick(v) }
+                },
+                y: {
+                    ticks: { autoSkip: false, font: { size: 11 } }
+                }
+            },
+            plugins: { legend: { display: true } }
+        }
     });
 
     // Product x Month Demand Shift Heatmap
@@ -2190,21 +2363,68 @@ function renderMarketing() {
         const prodRatio = prods.reduce((s, p) => s + (p.mkt_spend || 0), 0) / (D.products.reduce((s, p) => s + (p.mkt_spend || 0), 0) || 1);
         const scaledSpend = spendFilt.data.map(v => Math.round(v * prodRatio * scope.scaleOther));
         const monthlyRoi = scope.timeline.revenue.map((rev, i) => scaledSpend[i] > 0 ? Number((rev / scaledSpend[i]).toFixed(2)) : 0);
+        const mktLaunchIdx = scope.timeline.months.indexOf('2024-06');
+        const isDarkMkt = document.body.classList.contains('dark-theme');
+        const spendBarBg = scope.timeline.months.map((m, i) =>
+            (mktLaunchIdx > -1 && i >= mktLaunchIdx)
+                ? (isDarkMkt ? 'rgba(251, 191, 36, 0.45)' : 'rgba(217, 119, 6, 0.36)')
+                : (isDarkMkt ? 'rgba(251, 191, 36, 0.22)' : 'rgba(217, 119, 6, 0.18)')
+        );
+        const spendBarBorder = scope.timeline.months.map((m, i) =>
+            (mktLaunchIdx > -1 && i >= mktLaunchIdx) ? COLORS.amber : 'rgba(217, 119, 6, 0.55)'
+        );
         createChart('chart-mkt-trend', ctx3, {
-            type: 'line',
+            type: 'bar',
             data: {
                 labels: scope.timeline.months,
                 datasets: [
-                    { label: 'Marketing Spend', data: scaledSpend, borderColor: COLORS.amber, backgroundColor: 'rgba(245,158,11,0.12)', fill: true, tension: 0.35, yAxisID: 'y' },
-                    { label: 'Monthly ROI (x)', data: monthlyRoi, borderColor: COLORS.purple, tension: 0.35, borderWidth: 2.5, yAxisID: 'y1' }
+                    {
+                        type: 'line',
+                        label: 'Monthly ROI (x)',
+                        data: monthlyRoi,
+                        borderColor: COLORS.green,
+                        backgroundColor: COLORS.green,
+                        fill: false,
+                        tension: 0.32,
+                        borderWidth: 2.5,
+                        pointRadius: 3,
+                        pointHoverRadius: 5,
+                        order: 1,
+                        yAxisID: 'y1'
+                    },
+                    {
+                        type: 'bar',
+                        label: 'Marketing Spend (₹)',
+                        data: scaledSpend,
+                        backgroundColor: spendBarBg,
+                        borderColor: spendBarBorder,
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        order: 2,
+                        yAxisID: 'y'
+                    }
                 ]
             },
+            plugins: [launchMarkerPlugin],
             options: {
                 responsive: true,
                 interaction: { mode: 'index', intersect: false },
                 scales: {
-                    y: { position: 'left', title: { display: true, text: 'Spend (₹)' } },
-                    y1: { position: 'right', title: { display: true, text: 'ROI (x)' }, grid: { drawOnChartArea: false } }
+                    x: { ticks: { maxRotation: 45, autoSkip: true, maxTicksLimit: 12 } },
+                    y: {
+                        position: 'left',
+                        beginAtZero: true,
+                        title: { display: true, text: 'Spend (₹)' },
+                        ticks: { maxTicksLimit: 6, callback: v => '₹' + compactAxisTick(v) }
+                    },
+                    y1: {
+                        position: 'right',
+                        suggestedMin: 1.0,
+                        suggestedMax: 1.45,
+                        title: { display: true, text: 'ROI (x)' },
+                        grid: { drawOnChartArea: false },
+                        ticks: { maxTicksLimit: 6, callback: v => v.toFixed(2) + 'x' }
+                    }
                 }
             }
         });

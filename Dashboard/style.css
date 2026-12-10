@@ -8145,6 +8145,41 @@ body.dark-theme .kpi-card.red .kpi-value-text {
     color: var(--dm-on-surface) !important;
 }
 
+.chart-sub {
+    margin: -6px 0 14px 0 !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    color: var(--dm-outline) !important;
+}
+
+.chart-card {
+    min-width: 0 !important;
+}
+
+.tall-chart-wrap {
+    position: relative !important;
+    width: 100% !important;
+    height: 500px !important;
+}
+
+#chart-prod-revenue,
+#chart-prod-growth {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 500px !important;
+}
+
+@media (max-width: 900px) {
+    .tall-chart-wrap {
+        height: 440px !important;
+    }
+
+    #chart-prod-revenue,
+    #chart-prod-growth {
+        max-height: 440px !important;
+    }
+}
+
 /* ── Executive Business Problem & Purpose Callout ──────────────────────── */
 
 .exec-story-banner {
