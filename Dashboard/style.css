@@ -9470,7 +9470,9 @@ body.dark-theme .doc-viewer-note {
         padding-right: 2px !important;
     }
 
-    .exec-story-banner.is-mobile-open .exec-story-kicker {
+    .exec-story-banner.is-mobile-open .exec-story-badges,
+    .exec-story-banner.is-mobile-open .exec-story-kicker,
+    .exec-story-tag {
         display: none !important;
     }
 
