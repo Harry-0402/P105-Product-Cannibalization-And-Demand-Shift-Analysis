@@ -581,11 +581,11 @@ Object.assign(Chart.defaults.plugins.tooltip, {
     enabled: true,
     mode: 'index',
     intersect: false,
-    backgroundColor: 'rgba(23, 28, 33, 0.95)',
-    titleColor: '#F3F6FA',
-    bodyColor: '#D6DCE3',
-    borderColor: 'rgba(107, 241, 135, 0.28)',
-    borderWidth: 1,
+    backgroundColor: '#FFFFFF',
+    titleColor: '#111815',
+    bodyColor: '#242D28',
+    borderColor: 'rgba(0, 110, 44, 0.28)',
+    borderWidth: 1.2,
     padding: { top: 11, right: 14, bottom: 11, left: 14 },
     cornerRadius: 10,
     boxWidth: 8,
@@ -599,7 +599,7 @@ Object.assign(Chart.defaults.plugins.tooltip, {
     titleFont: { family: "'Red Hat Display', sans-serif", weight: '600', size: 12.5 },
     bodyFont: { family: "'Commissioner', sans-serif", weight: '500', size: 12 },
     footerFont: { family: "'Commissioner', sans-serif", weight: '500', size: 10.5 },
-    footerColor: '#98A6A0',
+    footerColor: '#4B5751',
     footerMarginTop: 8
 });
 
@@ -752,11 +752,11 @@ function applyDaxaChartTheme(isLight) {
     Chart.defaults.color = isLight ? '#444844' : '#C5C7C3';
     Chart.defaults.borderColor = isLight ? 'rgba(197, 199, 195, 0.35)' : 'rgba(68, 72, 68, 0.45)';
     if (Chart.defaults.plugins && Chart.defaults.plugins.tooltip) {
-        Chart.defaults.plugins.tooltip.backgroundColor = isLight ? 'rgba(23, 28, 33, 0.95)' : 'rgba(12, 16, 20, 0.96)';
-        Chart.defaults.plugins.tooltip.titleColor = isLight ? '#F3F6FA' : '#E6ECF2';
-        Chart.defaults.plugins.tooltip.bodyColor = isLight ? '#D6DCE3' : '#C5C7C3';
-        Chart.defaults.plugins.tooltip.borderColor = isLight ? 'rgba(107, 241, 135, 0.28)' : 'rgba(107, 241, 135, 0.35)';
-        Chart.defaults.plugins.tooltip.footerColor = isLight ? '#98A6A0' : '#8FA099';
+        Chart.defaults.plugins.tooltip.backgroundColor = isLight ? '#FFFFFF' : '#12181D';
+        Chart.defaults.plugins.tooltip.titleColor = isLight ? '#111815' : '#EDF2F7';
+        Chart.defaults.plugins.tooltip.bodyColor = isLight ? '#242D28' : '#C5C7C3';
+        Chart.defaults.plugins.tooltip.borderColor = isLight ? 'rgba(0, 110, 44, 0.28)' : 'rgba(107, 241, 135, 0.32)';
+        Chart.defaults.plugins.tooltip.footerColor = isLight ? '#4B5751' : '#8FA099';
     }
 
     const themeColors = isLight ? {
