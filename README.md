@@ -6,15 +6,10 @@
 
 ---
 
-## 📌 The Business Problem
-When companies launch new products, they often celebrate the resulting revenue spike. However, a critical analytical blind spot is **Product Cannibalization**—when a newly launched product "steals" sales and customers away from an older, often more profitable, existing product within the same company. 
+## 📌 The Business Problem & Dashboard Purpose
+When **VedaFresh Consumer Goods** launched 5 new products in June 2024, monthly revenue climbed from **₹66.3L to ₹75.6L**—making the launch look like an easy win. In reality, many loyal customers simply stopped buying older, higher-priced items like **Classic Cold Brew Bottle (P6)** (down **38.6%**) and switched to cheaper new drinks (**Probiotic Mango Lassi** and **Chilled Café Milkshake**). Without separating **brand-new growth** from **customers just switching between our own products**, the company risks celebrating fake growth while hurting per-order value (**-9.83%**) and mismanaging stock.
 
-Without measuring cannibalization, businesses suffer from:
-1. **Artificial Growth**: Misinterpreting a shift in demand as true market expansion.
-2. **Margin Erosion**: Customers abandoning high-margin flagship products for cheaper new alternatives.
-3. **Inventory Mismanagement**: Overstocking the old product because demand forecasting didn't account for the internal shift.
-
-**The Objective:** Build a data-driven system to detect, measure, and visualize cannibalization, providing actionable recommendations to executive stakeholders to recover lost margins.
+**Why This Dashboard Exists:** Think of this dashboard as a post-launch truth detector—showing which existing products lost buyers to new launches, how much revenue was genuinely gained versus shifted, and what actions (pricing, bundles, retention, and stock control) protect total profit.
 
 ---
 
@@ -36,20 +31,20 @@ The core analysis was conducted in Python via Jupyter Notebooks, structured into
 3. **Feature Engineering**: Segmented the timeline into `Before_Launch` and `After_Launch` periods and grouped products logically.
 4. **Product Performance**: Ranked products by total revenue and growth percentage to identify baseline anomalies.
 5. **Cannibalization Analysis (Core)**: 
-   - Identified the specific cannibalization of **Product P6** by the newly launched **Products P4 & P5**.
-   - Proved that 14.9% of P6's historical customers actively migrated to the new products.
-6. **Customer, Pricing & Inventory Analysis**: Analyzed how the average selling price drop (₹131.92) impacted overall marketing ROI (1.29x).
+   - Identified the specific cannibalization of **Classic Cold Brew Bottle (P6)** by the newly launched **Probiotic Mango Lassi (P4)** and **Chilled Café Milkshake (P5)**.
+   - Proved that **14.9%** of P6's historical customers actively migrated to the new RTD chilled drinks.
+6. **Customer, Pricing & Inventory Analysis**: Analyzed how lower launch price points (~₹48 vs. ₹60.13 for P6 and ₹131.92 portfolio average) pulled per-transaction revenue down **-9.83%**, alongside a **1.29x** marketing ROI and **90.0%** stock availability.
 7. **KPIs & Business Recommendations**: Formulated strategic interventions to recover high-margin sales.
 
 ---
 
 ## 📈 Key Findings & Business Impact
 
-The analysis uncovered a hidden profitability leak disguised as growth:
-* **Cannibalization Rate**: **18.3%** of the new products' sales volume was cannibalized directly from the legacy product (P6).
-* **Customer Migration**: **14.9%** of P6's loyal customer base abandoned it to purchase the cheaper new products.
-* **Margin Impact**: Because the new products were priced lower, the overall total revenue of the portfolio actually experienced a **-9.83% revenue growth contraction**, despite high sales volumes of the new launch.
-* **Action Taken**: Recommended a geographic bundling strategy and targeted promotions for the legacy product, projected to recover 8% of the lost revenue while maintaining the new product's acquired market share.
+The analysis uncovered a hidden demand shift beneath rising headline revenue (`₹66.3L` → `₹75.6L/month`):
+* **Cannibalization Rate**: **18.3%** of the new RTD chilled drinks' (`P4 + P5`) sales volume was cannibalized directly from the existing **Classic Cold Brew Bottle (P6)**, whose average sales fell **-38.64%**.
+* **Customer Migration**: **14.9%** of P6's loyal customer base switched over to purchase the cheaper new RTD drinks (`₹48` vs. `₹60`).
+* **Per-Order Revenue Contraction**: Because the new launches were priced lower, average revenue per transaction contracted by **-9.83%** (and average units per transaction by **-7.32%**), even though overall monthly revenue increased.
+* **Action Taken**: Recommended closing the `₹60` vs. `₹48` price gap with targeted `₹49–₹52` bundles, launching retention win-back offers for P6 buyers, and maintaining >95% stock availability on staple lines.
 
 ---
 
