@@ -644,7 +644,7 @@ function formatTooltipTitle(rawLabel) {
 }
 
 Object.assign(Chart.defaults.plugins.tooltip, {
-    enabled: true,
+    enabled: false,
     mode: 'index',
     intersect: false,
     backgroundColor: '#FFFFFF',
